@@ -24,7 +24,7 @@ ECOS 일별 자료는 1995년 1월부터다. 그 앞은 원천이 없어서 기�
 대조해서 어긋나면 아무것도 쓰지 않고 멈춘다. 원천이 바뀐 것을 모르고 조용히
 덮는 것이 가장 나쁘기 때문이다.
 """
-import argparse, datetime, json, os, urllib.request
+import argparse, calendar, datetime, json, os, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -90,8 +90,27 @@ def month_end():
             if m not in out or t >= out[m][0]:
                 out[m] = (t, float(v))
     # 진행 중인 달은 뺀다. 아직 월말 종가가 아니다.
-    now = now.strftime("%Y-%m")
-    return {m: v for m, (_, v) in out.items() if m < now}
+    #   다만 그 달의 마지막 평일까지 자료가 왔으면 월말로 인정한다.
+    #   오늘이 그 달의 마지막 거래일이면 종가는 이미 확정인데 달이
+    #   끝나지 않았다는 이유로 빼면 차트가 한 달 묵은 채로 걸린다.
+    #   마지막 평일이 공휴일이어서 휴장했으면 인정하지 않고 다음 달
+    #   자료가 나올 때까지 기다린다. 늦게 들어오는 쪽이 틀린 값을
+    #   월말이라고 적는 쪽보다 안전하다.
+    cur = now.strftime("%Y-%m")
+    keep = {}
+    for m, (t, v) in out.items():
+        if m < cur:
+            keep[m] = v
+            continue
+        y, mo = int(m[:4]), int(m[5:7])
+        d = datetime.date(y, mo, calendar.monthrange(y, mo)[1])
+        while d.weekday() >= 5:
+            d -= datetime.timedelta(days=1)
+        if t >= d.strftime("%Y%m%d"):
+            keep[m] = v
+            print(f"  {m} 은 마지막 평일({d}) 종가가 들어와 월말로 "
+                  f"인정했다: {v}")
+    return keep
 
 
 def main():
@@ -164,6 +183,10 @@ def main():
                    "달을 1년차 첫 칸에 두고 임기 끝까지. 1995년 이전은 기존 팩트북 "
                    "계열. 단위: p.")
     o["sourceUrl"] = "https://ecos.bok.or.kr/#/Short/7a6d1c"
+    vals = [v for ser in o["series"] for v in ser if v is not None]
+    lo, hi = min(vals), max(vals)
+    have2 = sorted(kospi)
+    lastm, lastv = have2[-1], kospi[have2[-1]]
     o["notes"] = [
         "가로축은 날짜가 아니라 취임 뒤 몇 번째 달입니다. 임기가 겹치지 않는 "
         "정부들을 같은 출발선에 세워 견주려는 것입니다. 같은 칸이라도 정부마다 "
@@ -173,10 +196,14 @@ def main():
         "탄핵과 파면 뒤 권한대행 기간은 어느 쪽에도 넣지 않았습니다. 2017년 4월과 "
         "2025년 5월이 비어 있습니다. 그래서 박근혜 정부는 50점, 윤석열 정부는 "
         "36점에서 끊깁니다.",
-        "지수의 절대 수준이 정부마다 크게 다릅니다. 노태우 정부의 600선과 이재명 "
-        "정부의 5000선을 같은 축에 놓으면 앞쪽 정부들의 등락은 거의 평평하게 "
-        "보입니다. 상승률로 견주려면 역대 정부 코스피 상승률 쪽을 보십시오.",
-        "월말 종가입니다. 임기 중 꼭지와 바닥은 이 선에 드러나지 않습니다.",
+        (f"지수의 절대 수준이 정부마다 크게 다릅니다. 가장 낮은 칸 "
+         f"{lo:,.0f}과 가장 높은 칸 {hi:,.0f}을 같은 축에 놓으면 앞쪽 "
+         f"정부들의 등락은 거의 평평하게 보입니다. 상승률로 견주려면 "
+         f"역대 정부 코스피 상승률 쪽을 보십시오."),
+        (f"월말 종가입니다. 임기 중 꼭지와 바닥은 이 선에 드러나지 "
+         f"않습니다. 가장 오른쪽 점은 {lastm} 종가 {lastv:,.2f}입니다. "
+         f"그 달의 마지막 거래일 종가가 들어온 뒤에 칸이 늘어나기 "
+         f"때문에, 달이 바뀌기 전에는 전달까지만 그려집니다."),
         "1995년 이전 값은 기존 팩트북 계열을 그대로 두었습니다. 한국은행 ECOS 의 "
         "KOSPI 일별 자료가 1995년 1월부터여서 그 앞은 대조할 원천이 없습니다. "
         "노태우 정부 전체와 김영삼 정부 앞부분이 여기에 해당합니다.",
