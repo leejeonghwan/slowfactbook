@@ -74,7 +74,8 @@
     "name": "강남권역",
     "objL1": "a702"
    }
-  ]
+  ],
+  "tblScan": true
  },
  "api-0004": {
   "origin": "api",
@@ -107,7 +108,8 @@
     "name": "강북권역",
     "objL1": "a701"
    }
-  ]
+  ],
+  "tblScan": true
  },
  "api-0005": {
   "origin": "api",
@@ -132,7 +134,8 @@
     "objL1": "a7"
    }
   ],
-  "prefix": "api-0005.json"
+  "prefix": "api-0005.json",
+  "tblScan": true
  },
  "api-0006": {
   "origin": "api",
@@ -160,7 +163,8 @@
   ],
   "prefix": "api-0006.json",
   "prefixMode": "abs",
-  "prefixTol": 0.03
+  "prefixTol": 0.03,
+  "tblScan": true
  },
  "api-0007": {
   "origin": "api",
@@ -196,7 +200,8 @@
     "name": "강남권역",
     "objL1": "a702"
    }
-  ]
+  ],
+  "tblScan": true
  },
  "api-0008": {
   "origin": "api",
@@ -232,7 +237,8 @@
     "name": "강남권역",
     "objL1": "a702"
    }
-  ]
+  ],
+  "tblScan": true
  },
  "api-0009": {
   "origin": "api",

@@ -21,7 +21,7 @@ API 에 없는 옛 구간을 앞에 붙일 수 있다 ("prefix": "api-0005.json"
 계열이 여럿인 차트는 등록부에 "series" 를 둔다. 각 원소는 기본 spec 위에 덮어쓰는 조각이다.
   "series": [{"name": "서울", "objL1": "a7"}, {"name": "강남권역", "objL1": "a702"}]
 """
-import os, sys, json, time, datetime, urllib.parse, urllib.request
+import os, re, sys, json, time, datetime, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -58,6 +58,48 @@ def kosis_series(spec):
             last = e
             time.sleep(1 + t)
     raise RuntimeError(str(last)[:100])
+
+
+_TBL_CACHE = {}
+
+
+def resolve_tbl(spec):
+    """기준 시점이 바뀔 때마다 새 표가 생기는 계열을 따라간다.
+
+    한국부동산원 주간 표가 그렇다. 기준을 바꾸면 KOSIS 에 새 표를 만들고
+    옛 표는 그 자리에서 멈춰 둔다. 실제로 DT_304004_WEEK_001_A 는 2026년
+    2월, _B 는 7월에서 멈췄고 살아 있는 것은 _C 다. 등록부에 표 번호를
+    박아 두면 다음 개편 때 차트가 조용히 멈춘다. 그래서 등록부에
+    "tblScan": true 를 달면 뒤 접미사를 세 칸까지 찔러 보고 더 최근
+    시점을 가진 표로 갈아탄다.
+
+    등록부 파일은 고치지 않는다. 빌드마다 다시 훑으므로 사람이 손댈
+    일이 없고, 표가 그대로면 아무 일도 일어나지 않는다.
+    """
+    tbl = spec.get("tblId", "")
+    m = re.match(r"^(.*_)([A-Z])$", tbl)
+    if not m:
+        return tbl
+    stem, cur = m.group(1), m.group(2)
+    ck = (spec.get("orgId"), stem, spec.get("itmId"), spec.get("objL1"))
+    if ck in _TBL_CACHE:
+        return _TBL_CACHE[ck]
+    best, bestend = None, ""
+    for off in range(4):
+        c = chr(ord(cur) + off)
+        if c > "Z":
+            break
+        try:
+            rows = kosis_series({**spec, "tblId": stem + c})
+        except Exception:                            # noqa: BLE001
+            continue
+        if rows and rows[-1][0] > bestend:
+            best, bestend = stem + c, rows[-1][0]
+    out = best or tbl
+    if out != tbl:
+        print(f"    [tblScan] {tbl} 가 멈췄다 -> {out} (끝 {bestend})")
+    _TBL_CACHE[ck] = out
+    return out
 
 
 def ecos_series(spec):
@@ -166,6 +208,12 @@ def main():
             print(f"  · {key} 건너뜀 (KOSIS 연속 실패)")
             errs += 1
             continue
+        if c.get("tblScan") and c.get("provider") != "ecos":
+            t2 = resolve_tbl(c)
+            if t2 != c.get("tblId"):
+                c = {**c, "tblId": t2,
+                     "sourceUrl": re.sub(r"tblId=[A-Za-z0-9_]+", "tblId=" + t2,
+                                         c.get("sourceUrl", ""))}
         parts = c.get("series") or [{"name": c["title"]}]
         fetched = []
         try:
