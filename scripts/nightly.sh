@@ -73,6 +73,7 @@ run "정부 R&D 예산"      python3 scripts/govt_rnd.py --apply
 run "연구개발비 비율"    python3 scripts/rnd_ratio.py --apply
 run "KB부동산"            python3 scripts/kbapi_update.py --apply
 run "아파트 거래량"      python3 scripts/apt_transactions.py --apply
+run "주간 아파트 지수"    python3 scripts/apt_price_weekly.py --apply
 run "노동 차트 보정"    python3 scripts/labor_fix.py --apply
 run "한국은행 고용"    python3 scripts/bok_employment.py --apply
 run "고용센터 구인구직" python3 scripts/jobcenter_vacancy.py --apply
@@ -92,6 +93,7 @@ run "월별 출생과 혼인"  python3 scripts/vitals_month.py --apply
 run "지구 기온(C3S)"    python3 scripts/climate_c3s.py --apply
 run "사이드카 일별"     python3 scripts/sidecar_daily.py --apply
 run "산업별 취업자 증감" python3 scripts/industry_jobs.py --apply
+run "가계부채"            python3 scripts/household_debt.py --apply
 run "주택분 종부세"     python3 scripts/jongbu.py --apply
 run "10대 20대 자살률"  python3 scripts/suicide_youth.py --apply
 run "가계동향 소득"     python3 scripts/household_income.py --apply

@@ -20,6 +20,7 @@
 """
 import argparse
 import datetime
+import decimal
 import json
 import os
 import sys
@@ -38,6 +39,21 @@ URL = ("https://kosis.kr/statHtml/statHtml.do?orgId=101"
 UP, DOWN = "#2a5ca8", "#c0322f"
 # 차트 id: (산업코드, 산업이름, 계열이 시작하는 달)
 CHARTS = {"c0053": ("10", "제조업", "2014-01")}
+# 증감률이 아니라 취업자 수 자체를 그리는 차트.
+# 차트 id: (산업코드, 산업이름, 계열이 시작하는 달)
+LEVELS = {"c0056": ("41", "건설업", "2013-01")}
+
+
+def half_up(x, nd=1):
+    """천 명을 만 명으로 고칠 때 다섯은 올리는 쪽으로 맞춘다.
+
+    파이썬 round() 는 .5 를 짝수로 보내서 1,898.5천 명이 189.8만 명이
+    된다. 원래 차트에는 189.9 로 적혀 있었다. 이 반올림을 쓰면 기존
+    152달이 하나도 어긋나지 않는다.
+    """
+    q = decimal.Decimal(1).scaleb(-nd)
+    return float(decimal.Decimal(repr(x)).quantize(
+        q, rounding=decimal.ROUND_HALF_UP))
 
 
 def envkey(k):
@@ -118,18 +134,30 @@ def main():
             return 1
         oL = [str(x) for x in o["labels"]]
         pos = {l: i for i, l in enumerate(labs)}
+
+        def stored(i):
+            """한 계열이면 그 값, 증가와 감소로 갈려 있으면 그 합이다.
+
+            처음 이 어댑터를 붙일 때 기존 차트는 한 계열이었다. 한 번
+            반영한 뒤로는 증가와 감소 두 계열이 돼서, 계열 하나만 보면
+            줄어든 달이 모두 어긋난 것으로 잡힌다. 두 경우를 다 받는다.
+            """
+            xs = [ser[i] for ser in o["series"] if i < len(ser)]
+            xs = [x for x in xs if x is not None]
+            return sum(xs) if xs else None
+
         hit = tot = 0
         gap = []
         for i, l in enumerate(oL):
-            if l not in pos or o["series"][0][i] is None:
+            x = stored(i)
+            if l not in pos or x is None:
                 continue
             tot += 1
             j = pos[l]
-            if abs(o["series"][0][i] - (up[j] + dn[j])) < 0.08:
+            if abs(x - (up[j] + dn[j])) < 0.08:
                 hit += 1
             elif len(gap) < 4:
-                gap.append((l, o["series"][0][i],
-                            round(up[j] + dn[j], 2)))
+                gap.append((l, x, round(up[j] + dn[j], 2)))
         if not tot or hit / tot < 0.98:
             print(f"  검산 실패: {cid} 기존 값과 {hit}/{tot} 만 일치 "
                   f"{gap}")
@@ -163,6 +191,77 @@ def main():
                 "경제활동인구조사의 산업 분류는 2024년에 개정됐습니다. "
                 "분류가 바뀐 자리에서는 증감률을 읽을 때 조심해야 "
                 "합니다.",
+            ],
+            "updated": ymd,
+        }
+
+    for cid, (code, name, start) in LEVELS.items():
+        v = pull(key, code)
+        ks = sorted(v)
+        print(f"    받음: {name} {len(ks)}개월 {ks[0]}~{ks[-1]} "
+              f"(끝달 {v[ks[-1]]:,.0f}천 명)")
+
+        labs, vals = [], []
+        for k in ks:
+            lab = f"{k[:4]}-{k[4:]}"
+            if lab < start:
+                continue
+            labs.append(lab)
+            vals.append(half_up(v[k] / 10))
+
+        # 검산. 기존 차트의 값이 그대로 재현되는가.
+        #   가로축에 연도가 해마다 한 칸만 적혀 있어 라벨을 쓸 수 없다.
+        #   2013년 1월부터 한 달도 빠지지 않은 달별 계열로 보고 맞춘다.
+        #   이 가정이 틀렸으면 값이 어긋나므로 검산이 대신 걸러 준다.
+        o = old.get(cid)
+        if not o:
+            print(f"  검산 실패: {cid} 를 찾지 못했다")
+            return 1
+        oS = o["series"][0]
+        oL = [f"{2013 + i // 12}-{i % 12 + 1:02d}" for i in range(len(oS))]
+        pos = {l: i for i, l in enumerate(labs)}
+        hit = tot = 0
+        gap = []
+        for l, x in zip(oL, oS):
+            if x is None or l not in pos:
+                continue
+            tot += 1
+            if abs(vals[pos[l]] - x) < 0.051:
+                hit += 1
+            elif len(gap) < 4:
+                gap.append((l, x, vals[pos[l]]))
+        if tot < 140 or hit != tot:
+            print(f"  검산 실패: {cid} 기존 {hit}/{tot} 만 일치 {gap}")
+            return 1
+        print(f"    검산 재현: {cid} 기존 {tot}달이 모두 일치 "
+              f"({oL[-1]} -> {labs[-1]})")
+
+        top = max(range(len(labs)), key=lambda i: vals[i])
+        out[cid] = {
+            "labels": labs, "series": [vals],
+            "seriesNames": [f"{name} 취업자"],
+            "unit": "만 명", "vizType": "line",
+            "source": (f"국가데이터처 경제활동인구조사 산업별 취업자"
+                       f"(KOSIS 101/{TBL}). {name}({code}~42) 취업자 수, "
+                       f"{labs[0]}~{labs[-1]}. 단위: 만 명."),
+            "sourceUrl": URL,
+            "notes": [
+                f"{labs[-1]} {name} 취업자는 {vals[-1]:,.1f}만 명입니다. "
+                f"가장 많았던 {labs[top]}의 {vals[top]:,.1f}만 명보다 "
+                f"{vals[top] - vals[-1]:,.1f}만 명 적습니다.",
+                "원 표의 단위는 천 명입니다. 만 명으로 고칠 때 소수점 "
+                "한 자리에서 반올림했습니다.",
+                "계절을 보정하지 않은 값입니다. 건설업은 겨울에 줄고 "
+                "봄과 가을에 늘기 때문에 인접한 달끼리 견주면 계절 "
+                "차이를 추세로 잘못 읽을 수 있습니다. 한 해 전 같은 "
+                "달과 견주는 것이 안전합니다.",
+                "경제활동인구조사의 산업 분류는 2024년에 11차로 "
+                "개정됐습니다. 건설업의 범위는 크게 달라지지 않았지만 "
+                "개정 전후를 잇는 구간에서는 조심해야 합니다.",
+                "취업자는 조사 기간에 수입을 목적으로 한 시간 이상 "
+                "일한 사람입니다. 일거리가 줄어도 일을 아주 놓지 "
+                "않았으면 취업자로 남기 때문에 일감의 감소보다는 "
+                "덜 움직입니다.",
             ],
             "updated": ymd,
         }
