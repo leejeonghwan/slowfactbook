@@ -77,6 +77,30 @@ def main():
     import generate_site
     items = generate_site.build(DATA, os.path.join(SITE, "index.html"))
     report["site_items"] = len(items)
+
+    # 같은 id 가 둘 이상 나오면 알린다.
+    #   load_items 는 data/*.json 을 전부 읽는다. 그래서 누가 manual.json
+    #   의 사본을 data/ 에 떨어뜨리면(실제로 data/manual-1.json 이 그랬다)
+    #   같은 차트가 두 벌로 들어온다. 내용이 똑같으면 조용히 합쳐지지만,
+    #   어댑터가 한쪽만 갱신하는 순간 값이 갈라져 목록에 두 줄로 뜨고
+    #   site/embed 는 나중 것으로 덮인다. 에러가 안 나서 알아채기 어렵다.
+    seen_id = {}
+    for it in items:
+        if it.get("id"):
+            seen_id.setdefault(it["id"], []).append(it)
+    dups = {k: v for k, v in seen_id.items() if len(v) > 1}
+    report["dup_ids"] = [
+        {"id": k,
+         "title": v[0].get("title", ""),
+         "slides": [x.get("slide") for x in v],
+         "ends": [str((x.get("labels") or ["-"])[-1]) for x in v]}
+        for k, v in sorted(dups.items())]
+    for d in report["dup_ids"]:
+        print(f"  ! 같은 id 가 둘 이상: {d['id']} {d['title'][:30]} "
+              f"{d['slides']} 끝 {d['ends']}")
+    if dups:
+        print(f"  ! data/*.json 에 사본 파일이 섞여 있는지 보라 "
+              f"({len(dups)}개). data/_report.json 의 dup_ids 참고.")
     # pages/*.html : 차트 목록과 별개인 단독 페이지(코호트 분석 등)를 그대로 사이트에 싣는다
     pages = os.path.join(ROOT, "pages")
     if os.path.isdir(pages):
@@ -92,7 +116,9 @@ def main():
     json.dump(review, open(os.path.join(DATA, "_title_review.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
     print(f"\nDONE. charts={report['total_charts']} site_items={len(items)} "
-          f"needs_attention={len(report['needs_attention'])} title_review={len(review)}")
+          f"needs_attention={len(report['needs_attention'])} "
+          f"dup_ids={len(report.get('dup_ids') or [])} "
+          f"title_review={len(review)}")
     print("See data/_report.json (charts) and data/_title_review.json (uncertain titles).")
 
 if __name__ == "__main__":
