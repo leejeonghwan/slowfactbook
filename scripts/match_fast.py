@@ -35,6 +35,12 @@ def _load_cache():
 
 _cache = _load_cache()
 _n = 0
+# NOCACHE 는 '파일 캐시를 읽지도 쓰지도 않는다'는 뜻이다.
+#   예전에는 읽기만 막혀 있었다. 그래서 NOCACHE 로 돌리면 빈 캐시로
+#   시작한 뒤 30번째 조회에서 그 빈 캐시를 파일에 덮어써 수천 건 쌓아
+#   둔 매칭 캐시를 날렸다. 실제로 20MB 캐시가 60항목으로 줄었다.
+#   실행 중 메모리 캐시는 그대로 쓰고 파일에만 손대지 않는다.
+NOCACHE = os.environ.get("MATCH_FAST_NOCACHE") == "1"
 
 SCALES = [1, 1e-1, 1e1, 1e-2, 1e2, 1e-3, 1e3, 1e-4, 1e4, 1e-6, 1e6, 1e-8, 1e8, 1e-9, 1e9, 1e-12, 1e12]
 
@@ -54,7 +60,7 @@ def api(url, ck, tries=2):
                 raise RuntimeError(str(d)[:100])
             _cache[ck] = d
             _n += 1
-            if _n % 30 == 0:
+            if _n % 30 == 0 and not NOCACHE:
                 json.dump(_cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
             return d
         except Exception as e:
@@ -369,7 +375,8 @@ def main():
 
         json.dump(conf, open(cp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump(rev, open(rp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump(_cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
+    if not NOCACHE:
+        json.dump(_cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"\n확정 {len(conf)}건 · 검수 {len(rev)}건", flush=True)
 
 

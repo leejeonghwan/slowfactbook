@@ -28,6 +28,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import generate_site as g          # noqa: E402
+# 이 스크립트는 '최신값으로 갱신'하는 쪽이라 KOSIS 응답 캐시를 써서는
+# 안 된다. match_fast 의 .cache/kosis.json 은 TTL 이 없는 영구 캐시여서
+# 한 번 받은 표는 영원히 같은 값으로 돌아온다. 실제로 10월 10일에 받은
+# 캐시 때문에 8개 차트가 7주 동안 '이미 최신'으로 잡혀 멈춰 있었다.
+# import 전에 켜야 캐시 파일을 읽지 않는다.
+os.environ["MATCH_FAST_NOCACHE"] = "1"
 import match_fast as mf            # noqa: E402
 
 MINSCORE = 0.9
@@ -63,6 +69,20 @@ def fmt_like(sample, period, prdSe):
         return f"{y}년"
     if re.fullmatch(r"[’']?\d{2}", s):                   # ’24
         return ("’" if s.startswith("’") else "'") + y[2:] if not s[0].isdigit() else y[2:]
+    if prdSe == "Q" and rest:
+        # 분기 표를 월로 읽으면 2026년 2분기가 '2026-02' 가 된다.
+        # 실제로 20대 이하 일자리 차트가 그렇게 망가질 참이었다.
+        q = int(rest)
+        m = re.fullmatch(r"(19|20)\d{2}([-./ ])[QqＱ](\d)", s)      # 2024-Q2
+        if m:
+            return f"{y}{m.group(2)}Q{q}"
+        m = re.fullmatch(r"(19|20)\d{2}\s*(\d)\s*[QqＱ분기]+", s)   # 2024 2Q
+        if m:
+            return f"{y} {q}Q"
+        m = re.fullmatch(r"(19|20)\d{2}([-./ ])(\d)\s*분기", s)     # 2024-2분기
+        if m:
+            return f"{y}{m.group(2)}{q}분기"
+        return f"{y}-Q{q}"
     m = re.fullmatch(r"(19|20)\d{2}([-./])(\d{1,2})", s)  # 2024-05
     if m and rest:
         return f"{y}{m.group(2)}{int(rest):02d}"
