@@ -95,6 +95,7 @@ jobs:
           run "지구 기온(C3S)"   python scripts/climate_c3s.py --apply
           run "사이드카 일별"    python scripts/sidecar_daily.py --apply
           run "산업별 취업자 증감" python scripts/industry_jobs.py --apply
+          run "65세 이상 고용률"  python scripts/elderly_jobs.py --apply
           run "가계부채"           python scripts/household_debt.py --apply
           run "주택분 종부세"    python scripts/jongbu.py --apply
           run "10대 20대 자살률" python scripts/suicide_youth.py --apply

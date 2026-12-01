@@ -32,6 +32,54 @@ DATA = os.path.join(ROOT, "data")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 CID = "c0687"
+
+# 정부별 색. 보수 계열은 빨강, 진보 계열은 파랑으로 고정하고 같은 색
+# 안에서 최근일수록 짙게, 과거로 갈수록 옅게 깐다. 아홉 정부를 기본
+# 팔레트에 맡기면 색이 진영과 무관하게 흩어져서 선 하나하나를 범례와
+# 맞춰 보지 않으면 읽을 수 없다.
+RED, BLUE = (192, 50, 47), (42, 92, 168)
+GREY = "#9a9a9a"
+CAMP = {"노태우": "R", "김영삼": "R", "김대중": "B", "노무현": "B",
+        "이명박": "R", "박근혜": "R", "문재인": "B", "윤석열": "R",
+        "이재명": "B"}
+# 가장 옅은 칸도 흰 배경에서 보여야 하니 흰색을 섞는 비율은 여기까지만.
+#   0.55 까지 올리면 가장 옅은 선의 명암비가 2.07:1 로 떨어진다.
+#   0.45 면 2.51:1 이다. 노태우 정부는 600선 바닥에 거의 평평하게
+#   깔리는 선이라 옅으면 배경에 묻힌다. 농도 차이는 이 폭으로도
+#   충분히 보인다.
+FADE = 0.45
+
+
+def shade(base, t):
+    """흰색을 t 만큼 섞는다. t=0 이 기준색(가장 짙다)."""
+    return "#%02x%02x%02x" % tuple(
+        round(c + (255 - c) * t) for c in base)
+
+
+def term_colors(names):
+    """취임 순서로 들어온 정부 이름에 색을 매긴다.
+
+    같은 진영 안에서 몇 번째인지로 농도를 정한다. 그 진영의 가장
+    최근 정부가 기준색이고 거슬러 올라갈수록 흰색에 가까워진다.
+    진영을 모르는 이름은 회색으로 둔다(조용히 빨강이나 파랑으로
+    집어넣으면 틀린 분류가 색으로 굳는다).
+    """
+    grp = {}
+    for n in names:
+        c = CAMP.get(n)
+        if c:
+            grp.setdefault(c, []).append(n)
+    out = []
+    for n in names:
+        c = CAMP.get(n)
+        if not c:
+            out.append(GREY)
+            continue
+        g = grp[c]
+        i = g.index(n)
+        t = FADE * (len(g) - 1 - i) / max(len(g) - 1, 1)
+        out.append(shade(RED if c == "R" else BLUE, t))
+    return out
 KEY = os.environ.get("ECOS_API_KEY", "")
 TITLE = "역대 정부 코스피 지수"
 
@@ -178,6 +226,7 @@ def main():
                    + ["4년차"] + [""] * 11 + ["5년차"] + [""] * 11 + ["임기 말"])
     o["series"] = cols
     o["seriesNames"] = names
+    o["seriesColors"] = term_colors(names)
     o["unit"] = "p"
     o["source"] = ("한국은행 ECOS KOSPI 일별 자료에서 뽑은 월말 종가. 각 정부 취임한 "
                    "달을 1년차 첫 칸에 두고 임기 끝까지. 1995년 이전은 기존 팩트북 "
@@ -193,6 +242,10 @@ def main():
         "실제 연도가 다릅니다.",
         "한 달은 한 정부에만 넣었습니다. 정권이 바뀐 달은 들어오는 쪽이 가져갑니다. "
         "2008년 2월은 이명박 정부의 첫 달로 셌습니다.",
+        "색은 집권 세력의 계보로 갈랐습니다. 노태우, 김영삼, 이명박, "
+        "박근혜, 윤석열 정부가 빨강이고 김대중, 노무현, 문재인, 이재명 "
+        "정부가 파랑입니다. 같은 색 안에서는 최근 정부가 짙고 거슬러 "
+        "올라갈수록 옅습니다.",
         "탄핵과 파면 뒤 권한대행 기간은 어느 쪽에도 넣지 않았습니다. 2017년 4월과 "
         "2025년 5월이 비어 있습니다. 그래서 박근혜 정부는 50점, 윤석열 정부는 "
         "36점에서 끊깁니다.",
@@ -211,7 +264,16 @@ def main():
         "오전에도 열렸는데 야후 월간 캔들이 그 장을 빠뜨립니다. 1997년 5월과 "
         "1998년 5월, 10월의 월말이 모두 토요일이고 세 달 모두 값이 달라집니다.",
     ]
-    o["updated"] = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    # 값이 그대로면 updated 를 건드리지 않는다.
+    #   색이나 비고만 고친 것은 갱신이 아니라 손질이다. updated 를 새로
+    #   찍으면 사이트의 '최근 업데이트' 목록이 바뀌지도 않은 차트로
+    #   채워진다. 그럴 때는 revised 에 적는다.
+    stamp = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    if moved or not o.get("updated"):
+        o["updated"] = stamp
+        o.pop("revised", None)
+    else:
+        o["revised"] = stamp
     with open(ovp, "w", encoding="utf-8") as fh:
         json.dump(ov, fh, ensure_ascii=False, indent=1)
         fh.write("\n")

@@ -5044,5 +5044,13 @@
  "S\u001fmanual-selfemp-real-income\u001f자영업 가구의 실질 사업소득": "c2442",
  "젠더와 격차\u001f자영업 가구의 실질 사업소득": "c2442",
  "S\u001fmanual-approval-gallup-realmeter\u001f대통령 지지율, 한국갤럽과 리얼미터\u001f2": "c2347",
- "정치\u001f대통령 지지율, 한국갤럽과 리얼미터\u001f2": "c2347"
+ "정치\u001f대통령 지지율, 한국갤럽과 리얼미터\u001f2": "c2347",
+ "S\u001fmanual-elderly-emp-kr\u001f65세 이상 고용률": "c2443",
+ "노동\u001f65세 이상 고용률": "c2443",
+ "S\u001fmanual-elderly-emp-oecd\u001f65세 이상 고용률, 나라 비교": "c2444",
+ "노동\u001f65세 이상 고용률, 나라 비교": "c2444",
+ "S\u001fmanual-elderly-emp-cmp\u001f65세 이상 고용률, 한국과 OECD 평균": "c2445",
+ "노동\u001f65세 이상 고용률, 한국과 OECD 평균": "c2445",
+ "S\u001fmanual-elderly-emp-age\u001f연령을 나눈 고령자 고용률": "c2446",
+ "노동\u001f연령을 나눈 고령자 고용률": "c2446"
 }
