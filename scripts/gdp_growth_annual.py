@@ -184,7 +184,11 @@ def main():
         ],
         "seriesNames": ["성장률", "전망"],
         "seriesColors": [ACT, FOR],
-        "unit": "%", "vizType": "column",
+        # 쌓기로 둔다. column 으로 두면 계열이 둘이라 막대가 나란히
+        # 그려져 각 막대가 반 폭이 되고 전망 계열이 값 없는 해에도
+        # 자리를 차지한다. 두 계열은 겹치는 해가 없으므로 쌓아도
+        # 더해지지 않고 한 자리에 한 막대만 선다.
+        "unit": "%", "vizType": "stacked_bar",
         "source": (f"한국은행 ECOS 주요지표({STAT}) 국내총생산 실질성장률, "
                    f"{ys[0]}~{lastact}년. 2020년 기준년. "
                    + ", ".join(f"{y}년은 {FORECAST[y][1]}"
