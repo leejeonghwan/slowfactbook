@@ -94,6 +94,7 @@ run "월별 출생과 혼인"  python3 scripts/vitals_month.py --apply
 run "지구 기온(C3S)"    python3 scripts/climate_c3s.py --apply
 run "사이드카 일별"     python3 scripts/sidecar_daily.py --apply
 run "산업별 취업자 증감" python3 scripts/industry_jobs.py --apply
+run "경제심리지수"       python3 scripts/esi.py --apply
 run "스타벅스코리아"     python3 scripts/starbucks_kr.py --apply
 run "청년 실업과 쉬었음"  python3 scripts/youth_idle.py --apply
 run "65세 이상 고용률"   python3 scripts/elderly_jobs.py --apply

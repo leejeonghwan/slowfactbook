@@ -1092,6 +1092,7 @@ h1.title{font-size:54px;font-weight:800;margin:0 0 6px;letter-spacing:-1px;line-
   <div class="actions">
     <a class="back" href="index.html">← 전체 보기</a>
     <button class="embed-btn" id="pngBtn">⬇ 이미지(PNG)</button>
+    <button class="embed-btn" id="imgCopyBtn" hidden>⧉ 이미지 복사</button>
     <button class="embed-btn" id="csvBtn">⬇ 데이터(CSV)</button>
     <button class="embed-btn" id="copyBtn">⧉ 데이터 복사</button>
     <button class="embed-btn" id="tblBtn">▾ 데이터 표</button>
@@ -1279,6 +1280,25 @@ document.getElementById("pngBtn").onclick=()=>{
   a.download=fileName(window.CUR.title,"png");a.click();
   toast("이미지를 저장했습니다");
 };
+// 내려받지 않고 클립보드로 바로 넣는다. 문서나 메신저에 그대로 붙는다.
+//   브라우저가 받쳐 줄 때만 버튼을 보인다. ClipboardItem 이 없는
+//   브라우저에서는 눌러도 되지 않는 버튼을 보여 주지 않는 쪽이 낫다.
+//   HTTPS 가 아니면 navigator.clipboard 자체가 없다.
+(function(){
+  const b=document.getElementById("imgCopyBtn");
+  if(!(navigator.clipboard&&window.ClipboardItem&&
+       HTMLCanvasElement.prototype.toBlob))return;
+  b.hidden=false;
+  b.onclick=()=>{
+    if(!window.CUR)return;
+    // 사파리는 클릭 핸들러를 벗어난 뒤의 clipboard.write 를 막는다.
+    // ClipboardItem 에 Promise 를 넘기면 그 제약을 피해 간다.
+    const p=new Promise(res=>pngCard().toBlob(x=>res(x),"image/png"));
+    navigator.clipboard.write([new ClipboardItem({"image/png":p})])
+      .then(()=>toast("이미지가 복사되었습니다"))
+      .catch(()=>toast("이미지 복사가 막혔습니다. 내려받기를 쓰십시오"));
+  };
+})();
 document.getElementById("csvBtn").onclick=()=>{
   if(!window.CUR)return;const it=window.CUR;
   const names=it.series.map((s,i)=>it.seriesNames[i]||("계열 "+(i+1)));
