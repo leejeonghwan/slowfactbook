@@ -94,6 +94,7 @@ run "월별 출생과 혼인"  python3 scripts/vitals_month.py --apply
 run "지구 기온(C3S)"    python3 scripts/climate_c3s.py --apply
 run "사이드카 일별"     python3 scripts/sidecar_daily.py --apply
 run "산업별 취업자 증감" python3 scripts/industry_jobs.py --apply
+run "청년 실업과 쉬었음"  python3 scripts/youth_idle.py --apply
 run "65세 이상 고용률"   python3 scripts/elderly_jobs.py --apply
 run "가계부채"            python3 scripts/household_debt.py --apply
 run "주택분 종부세"     python3 scripts/jongbu.py --apply
