@@ -88,6 +88,26 @@ def main():
     for it in items:
         if it.get("id"):
             seen_id.setdefault(it["id"], []).append(it)
+    # 갱신해 주는 주인이 없는 차트를 센다.
+    #   어댑터도 등록부도 없는 차트는 아무도 손대지 않는다. 에러가
+    #   나지 않으니 사람이 열어 보기 전까지 모른다. 숫자가 늘면
+    #   여기서 보인다. 자세한 목록은 scripts/orphan_charts.py 로 본다.
+    try:
+        import orphan_charts
+        orf = orphan_charts.scan(items)
+        report["orphans"] = {
+            "timeseries": len(orf["ts"]), "owned": len(orf["owned"]),
+            "orphan": len(orf["orphan"]), "live": len(orf["live"]),
+            "with_hint": sum(1 for r in orf["live"] if r["hint"]),
+        }
+        o = report["orphans"]
+        print(f"  주인 없는 차트: 시간축 {o['timeseries']}장 가운데 "
+              f"{o['orphan']}장, 그중 뒤처진 것 {o['live']}장 "
+              f"(힌트 있음 {o['with_hint']}장)")
+    except Exception as e:                           # noqa: BLE001
+        print(f"  ! 주인 없는 차트를 세지 못했다: {str(e)[:70]}")
+        report["orphans"] = None
+
     dups = {k: v for k, v in seen_id.items() if len(v) > 1}
     report["dup_ids"] = [
         {"id": k,
@@ -118,6 +138,7 @@ def main():
     print(f"\nDONE. charts={report['total_charts']} site_items={len(items)} "
           f"needs_attention={len(report['needs_attention'])} "
           f"dup_ids={len(report.get('dup_ids') or [])} "
+          f"orphans={(report.get('orphans') or {}).get('live', '?')} "
           f"title_review={len(review)}")
     print("See data/_report.json (charts) and data/_title_review.json (uncertain titles).")
 

@@ -9712,5 +9712,44 @@
   "sourceUrl": "https://finance.yahoo.com/quote/TSLA/",
   "keynoteSynced": false,
   "note": "마지막 점 보정 400.0→413.73"
+ },
+ {
+  "date": "2026-12-02",
+  "slide": "c0039",
+  "id": "c0039",
+  "title": "취업자 수(월별)",
+  "category": "노동",
+  "mode": "auto",
+  "from": "2026-05",
+  "to": "2026-10",
+  "n": 5,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7002S",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-02",
+  "slide": "c2230",
+  "id": "c2230",
+  "title": "월별 취업자 수(연령대별)",
+  "category": "노동",
+  "mode": "auto",
+  "from": "2026-05",
+  "to": "2026-10",
+  "n": 5,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7002S",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-02",
+  "slide": "c0030",
+  "id": "c0030",
+  "title": "15~29세와 60세 이상 고용률 비교",
+  "category": "노동",
+  "mode": "auto",
+  "from": "2026-05",
+  "to": "2026-10",
+  "n": 5,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7012S",
+  "keynoteSynced": false
  }
 ]

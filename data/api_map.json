@@ -676,5 +676,101 @@
   "endPrdDe": "2030",
   "source": "국가데이터처 소비자물가조사. 농산물및석유류제외지수의 전년 대비 등락률. 단위: %.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1J22041"
+ },
+ "c0039": {
+  "label": "취업자 수(월별)",
+  "category": "노동",
+  "provider": "kosis",
+  "orgId": "101",
+  "tblId": "DT_1DA7002S",
+  "itmId": "T30+",
+  "prdSe": "M",
+  "startPrdDe": "198207",
+  "endPrdDe": "203512",
+  "scale": 0.1,
+  "source": "국가데이터처 경제활동인구조사. 연령계층별 취업자 수, 월별. 단위: 만 명.",
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7002S",
+  "series": [
+   {
+    "name": "15-29세.",
+    "objL1": "75+"
+   },
+   {
+    "name": "30-39세.",
+    "objL1": "30+"
+   },
+   {
+    "name": "40-49세.",
+    "objL1": "40+"
+   },
+   {
+    "name": "50-59세.",
+    "objL1": "50+"
+   },
+   {
+    "name": "60세 이상.",
+    "objL1": "60+"
+   }
+  ]
+ },
+ "c2230": {
+  "label": "월별 취업자 수(연령대별)",
+  "category": "노동",
+  "provider": "kosis",
+  "orgId": "101",
+  "tblId": "DT_1DA7002S",
+  "itmId": "T30+",
+  "prdSe": "M",
+  "startPrdDe": "198207",
+  "endPrdDe": "203512",
+  "scale": 0.1,
+  "source": "국가데이터처 경제활동인구조사. 연령계층별 취업자 수, 월별. 단위: 만 명.",
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7002S",
+  "series": [
+   {
+    "name": "15-29세.",
+    "objL1": "75+"
+   },
+   {
+    "name": "30-39세.",
+    "objL1": "30+"
+   },
+   {
+    "name": "40-49세.",
+    "objL1": "40+"
+   },
+   {
+    "name": "50-59세.",
+    "objL1": "50+"
+   },
+   {
+    "name": "60세 이상.",
+    "objL1": "60+"
+   }
+  ]
+ },
+ "c0030": {
+  "label": "15~29세와 60세 이상 고용률 비교",
+  "category": "노동",
+  "provider": "kosis",
+  "orgId": "101",
+  "tblId": "DT_1DA7012S",
+  "itmId": "T90+",
+  "objL1": "0+",
+  "prdSe": "M",
+  "startPrdDe": "199906",
+  "endPrdDe": "203512",
+  "source": "국가데이터처 경제활동인구조사. 연령계층별 고용률, 월별. 단위: %.",
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7012S",
+  "series": [
+   {
+    "name": "15~29세.",
+    "objL2": "75+"
+   },
+   {
+    "name": "60세 이상.",
+    "objL2": "60+"
+   }
+  ]
  }
 }

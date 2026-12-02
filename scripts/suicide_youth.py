@@ -44,6 +44,19 @@ URL = ("https://kosis.kr/statHtml/statHtml.do?orgId=101"
 SRC = "국가데이터처 사망원인통계"
 AGE = [("10", "10 - 14세"), ("15", "15 - 19세"),
        ("20", "20 - 24세"), ("25", "25 - 29세")]
+# 자살자 수 차트가 쓰는 10년 구간. 표에는 5세 구간만 있어서 더해 쓴다.
+#   사망자 수는 더할 수 있다. 사망률은 분모가 연령별 인구라서 더하거나
+#   평균 낼 수 없다. 그래서 이 구간은 사망률 차트에 쓰지 않는다.
+#   80세 이상은 표에 코드 82 로 따로 있어 그대로 쓴다.
+BAND = [("10세 이하.", ["03", "04", "05"]),
+        ("10~19세.", ["10", "15"]), ("20~29세.", ["20", "25"]),
+        ("30~39세.", ["30", "35"]), ("40~49세.", ["40", "45"]),
+        ("50~59세.", ["50", "55"]), ("60~69세.", ["60", "65"]),
+        ("70~79세.", ["70", "75"]), ("80세 이상.", ["82"])]
+# 성별 코드. 0 이 남녀 계다.
+SEXES = ["0", "1", "2"]
+BANDC = ["#9a9a9a", "#2a5ca8", "#e8820c", "#6a8f3c", "#c0322f",
+         "#8a5fa8", "#3f8f8f", "#b08a3c", "#6e6e6e"]
 COLS = ["#2a5ca8", "#e8820c", "#6a8f3c", "#c0322f"]
 SEXC = ["#2a5ca8", "#c0322f"]
 
@@ -62,8 +75,10 @@ def envkey(k):
 
 def pull(key, tries=3):
     p = {"method": "getList", "apiKey": key, "orgId": ORG, "tblId": TBL,
-         "itmId": "T1+T5+", "objL1": "J06+", "objL2": "1+2+",
-         "objL3": "+".join(c for c, _n in AGE) + "+",
+         "itmId": "T1+T5+", "objL1": "J06+",
+         "objL2": "+".join(SEXES) + "+",
+         "objL3": "+".join(sorted({c for _n, cs in BAND for c in cs}
+                                  | {c for c, _n in AGE})) + "+",
          "format": "json", "jsonVD": "Y", "prdSe": "Y",
          "startPrdDe": "1983", "endPrdDe": "2099"}
     u = ("https://kosis.kr/openapi/Param/statisticsParameterData.do?"
@@ -219,6 +234,121 @@ def main():
                 "줄어듭니다. 비율은 자살률 차트를 보십시오.",
                 "사망원인통계는 해마다 9월에 전해 것이 나옵니다.",
                 "사망원인 분류의 '고의적 자해(X60-X84)'입니다.",
+            ],
+            "updated": ymd,
+        }
+
+    # ---- 자살자 수 차트들 -----------------------------------------
+    #   c0805 남녀 계, c0811 남성, c0806 여성 — 10년 구간 아홉 개
+    #   c0808 10대와 20대 남녀, c0809 20대 남녀
+    def band(sex, codes, y):
+        """그 성별, 그 구간, 그 해의 자살 사망자 수 합."""
+        tot = None
+        for c in codes:
+            x = v.get(("T1", sex, c, y))
+            if x is not None:
+                tot = (tot or 0) + x
+        return tot
+
+    def gate(cid, cols):
+        """기존 차트가 재현되는가. cols 는 [(계열이름, 값배열)]."""
+        o = old.get(cid)
+        if not o:
+            print(f"  검산 실패: {cid} 를 찾지 못했다")
+            return False
+        oy = [str(x) for x in o["labels"]]
+        if len(o["series"]) != len(cols):
+            print(f"  검산 실패: {cid} 계열 수가 "
+                  f"{len(o['series'])} 대 {len(cols)}")
+            return False
+        hit = tot = 0
+        gaps = []
+        for si, (_nm, arr) in enumerate(cols):
+            for i, y in enumerate(oy):
+                ov_ = o["series"][si][i]
+                if ov_ is None or y not in ys:
+                    continue
+                tot += 1
+                nv = arr[ys.index(y)]
+                if nv is not None and abs(ov_ - nv) < 1:
+                    hit += 1
+                elif len(gaps) < 4:
+                    gaps.append((_nm, y, ov_, nv))
+        if not tot or hit != tot:
+            print(f"  검산 실패: {cid} 기존 {hit}/{tot} 만 일치 {gaps}")
+            return False
+        print(f"    검산 재현: {cid} 기존 {tot}개 값이 모두 일치 "
+              f"({oy[-1]} -> {ys[-1]})")
+        return True
+
+    for cid, sex, who in (("c0805", "0", ""), ("c0811", "1", "(남성)"),
+                          ("c0806", "2", "(여성)")):
+        cols = [(nm, [band(sex, cs, y) for y in ys]) for nm, cs in BAND]
+        if not gate(cid, cols):
+            return 1
+        tl = {nm: arr[-1] for nm, arr in cols}
+        top = max(((x, nm) for nm, x in tl.items() if x is not None))
+        out[cid] = {
+            "labels": list(ys),
+            "series": [arr for _nm, arr in cols],
+            "seriesNames": [nm for nm, _a in cols],
+            "seriesColors": list(BANDC),
+            "unit": "명", "vizType": "line",
+            "source": (f"{SRC}(KOSIS 101/{TBL}). 연령 10년 구간별 자살 "
+                       f"사망자 수{who}, {ys[0]}~{ys[-1]}년. 단위: 명."),
+            "sourceUrl": URL,
+            "notes": [
+                f"{ys[-1]}년에 가장 많은 구간은 {top[1].rstrip('.')}로 "
+                f"{top[0]:,.0f}명입니다.",
+                "표에는 5세 구간만 있어서 둘을 더해 10년 구간으로 "
+                "만들었습니다. 사망자 수는 더할 수 있습니다. 같은 표의 "
+                "사망률은 분모가 연령별 인구라서 더하거나 평균 낼 수 "
+                "없습니다.",
+                "80세 이상은 표에 한 칸으로 따로 있어 그대로 썼습니다.",
+                "10세 이하는 0~9세입니다. 이 나이의 자살은 통계에 거의 "
+                "잡히지 않아 선이 바닥에 붙어 있습니다.",
+                "사망원인통계는 해마다 9월에 전해 것이 나옵니다. 그래서 "
+                "가장 최근 해는 늘 한 해 전입니다.",
+                "인구 구조가 함께 바뀝니다. 고령 구간의 사망자 수가 "
+                "늘어난 데에는 그 연령 인구가 늘어난 몫도 들어 있습니다. "
+                "구간끼리 견주려면 사망률을 봐야 합니다.",
+            ],
+            "updated": ymd,
+        }
+
+    for cid, spec in (
+            ("c0808", [("10대 여성.", "2", ["10", "15"]),
+                       ("20대 여성. ", "2", ["20", "25"]),
+                       ("10대 남성.", "1", ["10", "15"]),
+                       ("20대 남성.", "1", ["20", "25"])]),
+            ("c0809", [("20대 남성.", "1", ["20", "25"]),
+                       ("20대 여성. ", "2", ["20", "25"])])):
+        cols = [(nm, [band(sx, cs, y) for y in ys]) for nm, sx, cs in spec]
+        if not gate(cid, cols):
+            return 1
+        out[cid] = {
+            "labels": list(ys),
+            "series": [arr for _nm, arr in cols],
+            "seriesNames": [nm for nm, _s, _c in spec],
+            "seriesColors": ([SEXC[1], "#e8820c", SEXC[0], "#6a8f3c"]
+                             if cid == "c0808" else list(SEXC)),
+            "unit": "명", "vizType": "line",
+            "source": (f"{SRC}(KOSIS 101/{TBL}). 성별 연령별 자살 "
+                       f"사망자 수, {ys[0]}~{ys[-1]}년. 단위: 명."),
+            "sourceUrl": URL,
+            "notes": [
+                f"{ys[-1]}년 값은 "
+                + ", ".join(f"{nm.strip().rstrip('.')} "
+                            f"{arr[-1]:,.0f}명"
+                            for nm, arr in cols) + " 입니다.",
+                "표에는 5세 구간만 있어서 10~14세와 15~19세, 20~24세와 "
+                "25~29세를 각각 더했습니다. 사망자 수는 더할 수 "
+                "있습니다.",
+                "사람 수입니다. 인구가 줄면 같은 위험도에서도 수는 "
+                "줄어듭니다. 20대 인구가 빠르게 줄고 있어 수와 비율을 "
+                "함께 봐야 합니다. 같은 연령의 자살률 차트가 따로 "
+                "있습니다.",
+                "사망원인통계는 해마다 9월에 전해 것이 나옵니다.",
             ],
             "updated": ymd,
         }
