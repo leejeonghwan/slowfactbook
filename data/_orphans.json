@@ -1,0 +1,7854 @@
+[
+ {
+  "id": "c0030",
+  "title": "15~29세와 60세 이상 고용률 비교",
+  "cat": "노동",
+  "n": 324,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2445",
+    "elderly_jobs.py"
+   ],
+   [
+    2,
+    "c2443",
+    "elderly_jobs.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0412",
+  "title": "이대남과 이대녀의 정당 지지율. (1)",
+  "cat": "정치",
+  "n": 76,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    3,
+    "c0406",
+    "gallup_update.py"
+   ],
+   [
+    3,
+    "c0405",
+    "gallup_update.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0713",
+  "title": "아파트 1㎡ 가격",
+  "cat": "부동산",
+  "n": 172,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0722",
+    "kbapi_charts.json"
+   ],
+   [
+    2,
+    "c0719",
+    "kbapi_charts.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0716",
+  "title": "서울 지역 주택 가격과 가구 소득 추이",
+  "cat": "부동산",
+  "n": 73,
+  "last": "2026-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2440",
+    "household_income.py"
+   ],
+   [
+    2,
+    "c2438",
+    "household_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0410",
+  "title": "이대남의 정당 지지율",
+  "cat": "정치",
+  "n": 74,
+  "last": "2026-02",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   2
+  ],
+  "months": 10,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2074",
+    "poll_charts.py,realmeter_weekly.json"
+   ],
+   [
+    2,
+    "c2071",
+    "gallup_update.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0411",
+  "title": "이대녀의 정당 지지율",
+  "cat": "정치",
+  "n": 74,
+  "last": "2026-02",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   2
+  ],
+  "months": 10,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2074",
+    "poll_charts.py,realmeter_weekly.json"
+   ],
+   [
+    2,
+    "c2071",
+    "gallup_update.py"
+   ]
+  ]
+ },
+ {
+  "id": "c2084",
+  "title": "미국 국채 보유량",
+  "cat": "세계 경제",
+  "n": 312,
+  "last": "2026-02",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   2
+  ],
+  "months": 10,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2254",
+    "fred_map.json"
+   ],
+   [
+    2,
+    "c2095",
+    "fred_map.json,treasury_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c1511",
+  "title": "20대 이하 인구 대비 일자리 비중",
+  "cat": "노동",
+  "n": 32,
+  "last": "2025-Q4",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0020",
+    "api_map_auto.json"
+   ],
+   [
+    2,
+    "c0018",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0046",
+  "title": "월별 취업자 수 증감",
+  "cat": "노동",
+  "n": 504,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0142",
+    "vitals_month.py"
+   ],
+   [
+    2,
+    "c0040",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0497",
+  "title": "미국 국채 보유량",
+  "cat": "세계 경제",
+  "n": 310,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2254",
+    "fred_map.json"
+   ],
+   [
+    2,
+    "c2095",
+    "fred_map.json,treasury_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0726",
+  "title": "아파트 1㎡당 분양가와 매매가(서울)",
+  "cat": "부동산",
+  "n": 116,
+  "last": "2025-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   5
+  ],
+  "months": 19,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2269",
+    "api_charts.json"
+   ],
+   [
+    2,
+    "c2263",
+    "kbapi_charts.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0065",
+  "title": "성별 고용형태별 월별 임금 총액",
+  "cat": "노동",
+  "n": 19,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2046",
+    "labor_wage.py,tenure.py"
+   ],
+   [
+    2,
+    "c0186",
+    "jobstat_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c2039",
+  "title": "정규직과 비정규직 시간당 임금",
+  "cat": "노동",
+  "n": 17,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    4,
+    "c0064",
+    "api_map_auto.json,labor_wage.py"
+   ],
+   [
+    2,
+    "c2346",
+    "wage_by_age.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0076",
+  "title": "연도별 최저임금과 평균 임금 비교",
+  "cat": "노동",
+  "n": 21,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0191",
+    "jobstat_income.py"
+   ],
+   [
+    2,
+    "c0186",
+    "jobstat_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0176",
+  "title": "공시 대상 회사 임금 격차",
+  "cat": "젠더와 격차",
+  "n": 5,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0191",
+    "jobstat_income.py"
+   ],
+   [
+    2,
+    "c0186",
+    "jobstat_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0178",
+  "title": "연령대별 남성 고용률",
+  "cat": "젠더와 격차",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2373",
+    "bok_employment.py"
+   ],
+   [
+    2,
+    "c0029",
+    "api_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0235",
+  "title": "GDP 대비 복지 지출 비중",
+  "cat": "복지와 사회 안전망",
+  "n": 45,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c1130",
+    "rnd_ratio.py"
+   ],
+   [
+    2,
+    "c1037",
+    "ecos_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0353",
+  "title": "한국과 일본의 1인당 쌀 소비량",
+  "cat": "식량",
+  "n": 62,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0526",
+    "imf_map.json"
+   ],
+   [
+    2,
+    "c0347",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0525",
+  "title": "미국과 중국의 명목 GDP",
+  "cat": "세계 경제",
+  "n": 65,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c1037",
+    "ecos_map.json"
+   ],
+   [
+    2,
+    "c1036",
+    "ecos_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0555",
+  "title": "서울과 경기 인구",
+  "cat": "지역",
+  "n": 40,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    3,
+    "c2277",
+    "api_map.json"
+   ],
+   [
+    2,
+    "c0553",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0668",
+  "title": "GDP 대비 정부부채와 가계부채 비율",
+  "cat": "금융",
+  "n": 35,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    4,
+    "c0667",
+    "household_debt.py"
+   ],
+   [
+    3,
+    "c0671",
+    "bis_map.json,bis_update.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0670",
+  "title": "GDP 대비 정부 부채 비교",
+  "cat": "금융",
+  "n": 45,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c1130",
+    "rnd_ratio.py"
+   ],
+   [
+    2,
+    "c1037",
+    "ecos_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0805",
+  "title": "한국의 자살자 수",
+  "cat": "자살",
+  "n": 42,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0810",
+    "suicide_youth.py"
+   ],
+   [
+    2,
+    "c0807",
+    "suicide_youth.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0806",
+  "title": "한국의 자살자 수(여성)",
+  "cat": "자살",
+  "n": 42,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0810",
+    "suicide_youth.py"
+   ],
+   [
+    2,
+    "c0807",
+    "suicide_youth.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0808",
+  "title": "한국의 10대와 20대 자살자 수",
+  "cat": "자살",
+  "n": 42,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0810",
+    "suicide_youth.py"
+   ],
+   [
+    2,
+    "c0807",
+    "suicide_youth.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0809",
+  "title": "한국의 20대 자살자 수",
+  "cat": "자살",
+  "n": 42,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0810",
+    "suicide_youth.py"
+   ],
+   [
+    2,
+    "c0807",
+    "suicide_youth.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0811",
+  "title": "한국의 자살자 수(남성)",
+  "cat": "자살",
+  "n": 42,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0810",
+    "suicide_youth.py"
+   ],
+   [
+    2,
+    "c0807",
+    "suicide_youth.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0309",
+  "title": "상속+증여세 징수 현황",
+  "cat": "조세와 재정",
+  "n": 27,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0320",
+    "tax_revenue.py"
+   ],
+   [
+    2,
+    "c0310",
+    "api_map_auto.json,tax_revenue.py"
+   ]
+  ]
+ },
+ {
+  "id": "c1544",
+  "title": "관리재정수지. — 관리재정수지 (GDP 대비)",
+  "cat": "조세와 재정",
+  "n": 34,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c1130",
+    "rnd_ratio.py"
+   ],
+   [
+    2,
+    "c1037",
+    "ecos_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0367",
+  "title": "일본의 1인당 쌀 소비량",
+  "cat": "식량",
+  "n": 64,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0347",
+    "api_map_auto.json"
+   ],
+   [
+    2,
+    "c0342",
+    "meat.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0592",
+  "title": "부산지역 연령대별 전입 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ],
+   [
+    2,
+    "c0092",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0593",
+  "title": "부산지역 연령대별 전출 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ],
+   [
+    2,
+    "c0092",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0594",
+  "title": "부산지역 연령대별 여성 전입 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ],
+   [
+    2,
+    "c0092",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0595",
+  "title": "부산지역 연령대별 남성 전입 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2373",
+    "bok_employment.py"
+   ],
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0596",
+  "title": "부산지역 연령대별 여성 전출 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ],
+   [
+    2,
+    "c0092",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0597",
+  "title": "부산지역 연령대별 남성 전출 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2373",
+    "bok_employment.py"
+   ],
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0600",
+  "title": "부산지역 연령대별 남녀 전출 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ],
+   [
+    2,
+    "c0092",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0603",
+  "title": "부산지역 연령대별 남녀 전출 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ],
+   [
+    2,
+    "c0092",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0604",
+  "title": "부산지역 연령대별 여성 인구",
+  "cat": "지역",
+  "n": 32,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ],
+   [
+    2,
+    "c0092",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0860",
+  "title": "소비자 물가 등락률",
+  "cat": "소비와 물가",
+  "n": 20,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0882",
+    "bls_map.json,bls_update.py"
+   ],
+   [
+    2,
+    "c0872",
+    "ecos_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0885",
+  "title": "한국인의 1인당 알코올 소비량",
+  "cat": "소비와 물가",
+  "n": 63,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0347",
+    "api_map_auto.json"
+   ],
+   [
+    2,
+    "c0342",
+    "meat.py"
+   ]
+  ]
+ },
+ {
+  "id": "c1320",
+  "title": "구매상품 가격 차이에 따른 소득 분위별 누적 실효 물가 상승률",
+  "cat": "TMI",
+  "n": 4,
+  "last": "2023년",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2438",
+    "household_income.py"
+   ],
+   [
+    2,
+    "c0882",
+    "bls_map.json,bls_update.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0337",
+  "title": "부동산 세금 (GDP 대비 비중.)",
+  "cat": "조세와 재정",
+  "n": 23,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c1130",
+    "rnd_ratio.py"
+   ],
+   [
+    2,
+    "c1037",
+    "ecos_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0727",
+  "title": "GDP 대비 부동산 시가총액",
+  "cat": "부동산",
+  "n": 51,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c1130",
+    "rnd_ratio.py"
+   ],
+   [
+    2,
+    "c1037",
+    "ecos_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0339",
+  "title": "부동산 보유세 (GDP 대비 비중.)",
+  "cat": "조세와 재정",
+  "n": 22,
+  "last": "2021",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2021,
+   12
+  ],
+  "months": 60,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c1130",
+    "rnd_ratio.py"
+   ],
+   [
+    2,
+    "c1037",
+    "ecos_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c2082",
+  "title": "달러-엔 환율",
+  "cat": "금융",
+  "n": 667,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0828",
+    "ecos_map.json,ecos_update.py"
+   ]
+  ]
+ },
+ {
+  "id": "c2096",
+  "title": "달러-엔 환율",
+  "cat": "금융",
+  "n": 667,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0828",
+    "ecos_map.json,ecos_update.py"
+   ]
+  ]
+ },
+ {
+  "id": "c2032",
+  "title": "미국 월별 신규 일자리(비농업 고용 전월 대비 증감)",
+  "cat": "노동",
+  "n": 68,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    3,
+    "c0142",
+    "vitals_month.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0829",
+  "title": "원-달러 환율과 엔-달러 환율",
+  "cat": "금융",
+  "n": 559,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0828",
+    "ecos_map.json,ecos_update.py"
+   ]
+  ]
+ },
+ {
+  "id": "c1356",
+  "title": "인천공항 화물",
+  "cat": "TMI",
+  "n": 199,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2205",
+    "airport_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0039",
+  "title": "취업자 수(월별)",
+  "cat": "노동",
+  "n": 527,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0040",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c2230",
+  "title": "월별 취업자 수(연령대별)",
+  "cat": "노동",
+  "n": 527,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0040",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c1963",
+  "title": "기본소득 도입 지역 인구",
+  "cat": "지역",
+  "n": 185,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2303",
+    "api_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0371",
+  "title": "한국의 산지 쌀값과 소매 쌀값",
+  "cat": "식량",
+  "n": 145,
+  "last": "2026-01",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   1
+  ],
+  "months": 11,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    3,
+    "c0359",
+    "rice.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0760",
+  "title": "연천군 청산면 인구",
+  "cat": "복지와 사회 안전망",
+  "n": 157,
+  "last": "2026-01",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   1
+  ],
+  "months": 11,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    3,
+    "c0758",
+    "cheongsan_pop.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0761",
+  "title": "연천군 인구",
+  "cat": "지역",
+  "n": 157,
+  "last": "2026-01",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   1
+  ],
+  "months": 11,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0758",
+    "cheongsan_pop.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0723",
+  "title": "아파트 1㎡당 분양가",
+  "cat": "부동산",
+  "n": 119,
+  "last": "2025-11",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   11
+  ],
+  "months": 13,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0743",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0940",
+  "title": "전기차 등록 대수",
+  "cat": "기후와 에너지",
+  "n": 190,
+  "last": "2025-10",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   10
+  ],
+  "months": 14,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    3,
+    "c2426",
+    "ev.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0360",
+  "title": "일본의 소매 쌀값",
+  "cat": "식량",
+  "n": 129,
+  "last": "2025-09",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0359",
+    "rice.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0521",
+  "title": "미국의 전체 고용 대비 제조업 취업자 비중",
+  "cat": "노동",
+  "n": 1041,
+  "last": "2025-09",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2375",
+    "bok_employment.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0742",
+  "title": "부동산 담보 대출",
+  "cat": "금융",
+  "n": 87,
+  "last": "2025-Q3",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0673",
+    "mortgage.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0365",
+  "title": "일본의 소매 쌀값",
+  "cat": "식량",
+  "n": 125,
+  "last": "2025-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   5
+  ],
+  "months": 19,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0359",
+    "rice.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0724",
+  "title": "아파트 1㎡당 분양가와 매매가(전국)",
+  "cat": "부동산",
+  "n": 116,
+  "last": "2025-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   5
+  ],
+  "months": 19,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0753",
+    "apt_transactions.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0074",
+  "title": "최저임금과 노동시간 격차",
+  "cat": "노동",
+  "n": 18,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0026",
+    "labor_wage.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0177",
+  "title": "연령대별 여성 고용률",
+  "cat": "젠더와 격차",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0029",
+    "api_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0201",
+  "title": "소득 5분위 배율",
+  "cat": "젠더와 격차",
+  "n": 14,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2439",
+    "household_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0207",
+  "title": "소득 5분위 소득",
+  "cat": "젠더와 격차",
+  "n": 14,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2439",
+    "household_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0283",
+  "title": "국세 수입",
+  "cat": "조세와 재정",
+  "n": 21,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0276",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0833",
+  "title": "한국과 일본의 1인당 국민소득",
+  "cat": "금융",
+  "n": 55,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0526",
+    "imf_map.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0869",
+  "title": "소득 5분위 소득 대비 식료품+외식비 비중",
+  "cat": "소비와 물가",
+  "n": 24,
+  "last": "2024-Q4",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2439",
+    "household_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0962",
+  "title": "한국 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 40,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2425",
+    "ev.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0967",
+  "title": "한국과 OECD 저탄소 에너지 비율",
+  "cat": "기후와 에너지",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2445",
+    "elderly_jobs.py"
+   ]
+  ]
+ },
+ {
+  "id": "c1156",
+  "title": "파리크라상 매출과 영업이익",
+  "cat": "기업과 산업",
+  "n": 10,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c1140",
+    "nvidia_quarters.py"
+   ]
+  ]
+ },
+ {
+  "id": "c2306",
+  "title": "소득 상위 20%와 하위 20%의 유지율",
+  "cat": "젠더와 격차",
+  "n": 7,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2387",
+    "house_asset_decile.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0224",
+  "title": "소득 상위 10분위 실효세율 추이",
+  "cat": "젠더와 격차",
+  "n": 12,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2439",
+    "household_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0225",
+  "title": "근로소득 10분위 소득 분포",
+  "cat": "젠더와 격차",
+  "n": 12,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2439",
+    "household_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0227",
+  "title": "소득 10분위 소득 분포",
+  "cat": "젠더와 격차",
+  "n": 12,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2439",
+    "household_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0228",
+  "title": "소득 10분위 세액 분포",
+  "cat": "젠더와 격차",
+  "n": 12,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2439",
+    "household_income.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0239",
+  "title": "한국인의 기대수명과 OECD 평균",
+  "cat": "건강과 보건",
+  "n": 64,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2445",
+    "elderly_jobs.py"
+   ]
+  ]
+ },
+ {
+  "id": "c2057",
+  "title": "전체 조세 대비 주요 세금 비중(한국)",
+  "cat": "조세와 재정",
+  "n": 24,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2425",
+    "ev.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0329",
+  "title": "국세와 지방세",
+  "cat": "조세와 재정",
+  "n": 54,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0327",
+    "tax_forecast.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0586",
+  "title": "지역내총생산(GRDP)",
+  "cat": "지역",
+  "n": 39,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c0553",
+    "api_map_auto.json"
+   ]
+  ]
+ },
+ {
+  "id": "c0792",
+  "title": "연령대별 자살 시도자 수(남성)",
+  "cat": "자살",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2373",
+    "bok_employment.py"
+   ]
+  ]
+ },
+ {
+  "id": "c0927",
+  "title": "전기차 비중",
+  "cat": "기후와 에너지",
+  "n": 13,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": [
+   [
+    2,
+    "c2424",
+    "ev.py"
+   ]
+  ]
+ },
+ {
+  "id": "c1908",
+  "title": "20대 인구와 취업자 수",
+  "cat": "노동",
+  "n": 327,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2132",
+  "title": "국제 석탄 선물 가격",
+  "cat": "기후와 에너지",
+  "n": 212,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2133",
+  "title": "국제 LNG 선물 가격",
+  "cat": "기후와 에너지",
+  "n": 212,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2134",
+  "title": "LNG와 석탄 선물 가격",
+  "cat": "기후와 에너지",
+  "n": 212,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1082",
+  "title": "현대자동차 주가",
+  "cat": "기업과 산업",
+  "n": 272,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2183",
+  "title": "이재명 X 게시물 건수",
+  "cat": "TMI",
+  "n": 15,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2031",
+  "title": "미국 비농업 고용자 수",
+  "cat": "식량",
+  "n": 1052,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2252",
+  "title": "라면 월별 수출액",
+  "cat": "수출과 무역",
+  "n": 332,
+  "last": "2026-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   8
+  ],
+  "months": 4,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2043",
+  "title": "20대 인구 취업자 수 비율",
+  "cat": "노동",
+  "n": 283,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0025",
+  "title": "취업자 수",
+  "cat": "노동",
+  "n": 529,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0520",
+  "title": "미국의 제조업 취업자 수",
+  "cat": "노동",
+  "n": 1051,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0832",
+  "title": "원엔 환율",
+  "cat": "금융",
+  "n": 441,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2124",
+  "title": "김밥 한 줄 가격",
+  "cat": "소비와 물가",
+  "n": 379,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2141",
+  "title": "EU LNG 가격과 독일 산업용 전기요금",
+  "cat": "기후와 에너지",
+  "n": 151,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2189",
+  "title": "뉴스공장과 시선집중 월별 누적 조회수",
+  "cat": "미디어와 저널리즘",
+  "n": 43,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2190",
+  "title": "아침 시사 프로그램 월간 유튜브 조회수",
+  "cat": "미디어와 저널리즘",
+  "n": 42,
+  "last": "2026-07",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   7
+  ],
+  "months": 5,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2041",
+  "title": "55세 이상 취업자",
+  "cat": "노동",
+  "n": 325,
+  "last": "2026-06",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   6
+  ],
+  "months": 6,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2100",
+  "title": "가계 대출과 기업 대출. — 기업 대출",
+  "cat": "금융",
+  "n": 282,
+  "last": "2026-06",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   6
+  ],
+  "months": 6,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0868",
+  "title": "달걀 특란 30구 가격",
+  "cat": "소비와 물가",
+  "n": 102,
+  "last": "2026-06",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   6
+  ],
+  "months": 6,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1517",
+  "title": "직종별 취업자 수",
+  "cat": "노동",
+  "n": 161,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0736",
+  "title": "청약 통장 수",
+  "cat": "부동산",
+  "n": 113,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0759",
+  "title": "옥천군 인구",
+  "cat": "지역",
+  "n": 185,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1905",
+  "title": "옥천군 세대 수",
+  "cat": "복지와 사회 안전망",
+  "n": 167,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1906",
+  "title": "옥천군 인구와 세대 수",
+  "cat": "지역",
+  "n": 167,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1907",
+  "title": "옥천군 인구",
+  "cat": "지역",
+  "n": 167,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0762",
+  "title": "신안군 인구 추이",
+  "cat": "지역",
+  "n": 185,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1084",
+  "title": "코스피 시가총액",
+  "cat": "주식",
+  "n": 365,
+  "last": "2026-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1131",
+  "title": "라면 3사 시가총액 추이",
+  "cat": "주식",
+  "n": 77,
+  "last": "2026/05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   5
+  ],
+  "months": 7,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0058",
+  "title": "실업급여 지급액",
+  "cat": "복지와 사회 안전망",
+  "n": 196,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0059",
+  "title": "실업급여 지급인원",
+  "cat": "복지와 사회 안전망",
+  "n": 196,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0370",
+  "title": "미국-중국 대두 수출",
+  "cat": "수출과 무역",
+  "n": 556,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0403",
+  "title": "중도 성향 응답자의 비율",
+  "cat": "정치",
+  "n": 124,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0524",
+  "title": "WTI 원유 현물 가격",
+  "cat": "세계 경제",
+  "n": 517,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0693",
+  "title": "코스피와 코스닥 시가총액",
+  "cat": "주식",
+  "n": 31,
+  "last": "2026.04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0975",
+  "title": "EU 도매 전력 가격",
+  "cat": "기후와 에너지",
+  "n": 76,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0980",
+  "title": "EU 도매 전력 가격",
+  "cat": "기후와 에너지",
+  "n": 136,
+  "last": "2026-04",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   4
+  ],
+  "months": 8,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0015",
+  "title": "15~29세 실업자 수",
+  "cat": "노동",
+  "n": 105,
+  "last": "2026-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1605",
+  "title": "가계 대출과 기업 대출. — 가계 신용",
+  "cat": "금융",
+  "n": 77,
+  "last": "2026-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2102",
+  "title": "가계 대출과 기업 대출",
+  "cat": "금융",
+  "n": 93,
+  "last": "2026-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0887",
+  "title": "가구당 담배와 주류 지출(명목)",
+  "cat": "소비와 물가",
+  "n": 29,
+  "last": "2026-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0888",
+  "title": "가구당 담배와 주류 지출(실질)",
+  "cat": "소비와 물가",
+  "n": 29,
+  "last": "2026-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0977",
+  "title": "EU LNG 가격(1992년~)",
+  "cat": "기후와 에너지",
+  "n": 411,
+  "last": "2026-03",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1004",
+  "title": "연료원별 정산 단가와 계통 한계가격",
+  "cat": "기후와 에너지",
+  "n": 291,
+  "last": "2026-03",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2145",
+  "title": "인간과 AI가 작성한 콘텐츠 비율",
+  "cat": "기업과 산업",
+  "n": 25,
+  "last": "2026-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2026,
+   3
+  ],
+  "months": 9,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0770",
+  "title": "국민연금 포트폴리오",
+  "cat": "연금과 기금",
+  "n": 25,
+  "last": "2026.02",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   2
+  ],
+  "months": 10,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0867",
+  "title": "김 10장 가격",
+  "cat": "소비와 물가",
+  "n": 362,
+  "last": "2026-02",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   2
+  ],
+  "months": 10,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0492",
+  "title": "국제 유가",
+  "cat": "세계 경제",
+  "n": 481,
+  "last": "2026-01",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   1
+  ],
+  "months": 11,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0531",
+  "title": "은값",
+  "cat": "세계 경제",
+  "n": 673,
+  "last": "2026-01",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   1
+  ],
+  "months": 11,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0783",
+  "title": "연명의료 중단 결정 현황",
+  "cat": "건강과 보건",
+  "n": 85,
+  "last": "2026-01",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   1
+  ],
+  "months": 11,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0784",
+  "title": "연명의료 의향서 등록과 중단 결정 현황",
+  "cat": "건강과 보건",
+  "n": 85,
+  "last": "2026-01",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   1
+  ],
+  "months": 11,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1251",
+  "title": "LG화학과 LG에너지솔루션 시가총액 추이",
+  "cat": "재벌",
+  "n": 97,
+  "last": "2026-01",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2026,
+   1
+  ],
+  "months": 11,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0017",
+  "title": "구인 배수",
+  "cat": "노동",
+  "n": 288,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1512",
+  "title": "20대 인구",
+  "cat": "노동",
+  "n": 32,
+  "last": "2025-Q4",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0021",
+  "title": "지속 고용과 신규 채용",
+  "cat": "노동",
+  "n": 32,
+  "last": "2025-Q4",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0022",
+  "title": "15~29세 실업률과 확장 실업률",
+  "cat": "노동",
+  "n": 132,
+  "last": "2025.12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1589",
+  "title": "베네수엘라 1인당 GDP와 국제 유가. — DCOILWTICO",
+  "cat": "세계 경제",
+  "n": 480,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0532",
+  "title": "금값과 은값 상대 비교",
+  "cat": "세계 경제",
+  "n": 72,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1840",
+  "title": "4대 은행 이자순수익",
+  "cat": "금융",
+  "n": 72,
+  "last": "2025-Q4",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0695",
+  "title": "코스피와 코스닥 시가총액",
+  "cat": "주식",
+  "n": 474,
+  "last": "2025/12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0950",
+  "title": "국제 LNG 가격",
+  "cat": "기후와 에너지",
+  "n": 192,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0976",
+  "title": "국제 LNG 가격",
+  "cat": "기후와 에너지",
+  "n": 264,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0979",
+  "title": "EU LNG 가격과 영국 전기요금",
+  "cat": "기후와 에너지",
+  "n": 132,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1624",
+  "title": "영국 전기요금 추이",
+  "cat": "기후와 에너지",
+  "n": 132,
+  "last": "2025-12-01",
+  "freq": "D",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1014",
+  "title": "원료원별 연료비 단가",
+  "cat": "기후와 에너지",
+  "n": 297,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1070",
+  "title": "소비자용 챗GPT에서 업무용과 비업무용 메시지의 비율",
+  "cat": "기업과 산업",
+  "n": 18,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1326",
+  "title": "아마존 고용 인원",
+  "cat": "TMI",
+  "n": 32,
+  "last": "2025-Q4",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1364",
+  "title": "월별 출판 판매 부수",
+  "cat": "TMI",
+  "n": 52,
+  "last": "2025-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1506",
+  "title": "한국인이 가장 즐겨 보는 뉴스 채널",
+  "cat": "미디어와 저널리즘",
+  "n": 52,
+  "last": "2025-Q4",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   12
+  ],
+  "months": 12,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0052",
+  "title": "구인 배수",
+  "cat": "노동",
+  "n": 287,
+  "last": "2025-11",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   11
+  ],
+  "months": 13,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0151",
+  "title": "내수출하지수(계절조정)",
+  "cat": "소비와 물가",
+  "n": 275,
+  "last": "2025-11",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   11
+  ],
+  "months": 13,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0692",
+  "title": "코스피와 코스닥 PER",
+  "cat": "주식",
+  "n": 262,
+  "last": "2025.10",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   10
+  ],
+  "months": 14,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0175",
+  "title": "수출 증감률",
+  "cat": "수출과 무역",
+  "n": 69,
+  "last": "2025-09",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1604",
+  "title": "가계 대출과 기업 대출. — 기업 대출",
+  "cat": "금융",
+  "n": 225,
+  "last": "2025-09",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0737",
+  "title": "총부채원리금상환비율(DSR)",
+  "cat": "부동산",
+  "n": 19,
+  "last": "2025-Q3",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0835",
+  "title": "직접투자 유출과 유입",
+  "cat": "금융",
+  "n": 123,
+  "last": "2025-Q3",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0836",
+  "title": "순대외금융자산",
+  "cat": "금융",
+  "n": 123,
+  "last": "2025-Q3",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1845",
+  "title": "",
+  "cat": "금융",
+  "n": 123,
+  "last": "2025-Q3",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1026",
+  "title": "통화량 M2",
+  "cat": "지속가능한 성장",
+  "n": 477,
+  "last": "2025-09",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1132",
+  "title": "네이버 웹툰 주가",
+  "cat": "기업과 산업",
+  "n": 305,
+  "last": "2025-09",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   9
+  ],
+  "months": 15,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0055",
+  "title": "제조업 취업자 수",
+  "cat": "노동",
+  "n": 152,
+  "last": "2025.08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   8
+  ],
+  "months": 16,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1250",
+  "title": "LG엔솔 상장",
+  "cat": "재벌",
+  "n": 932,
+  "last": "2025/08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   8
+  ],
+  "months": 16,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1261",
+  "title": "제일모직+삼성물산 합병 전후 시가총액 추이",
+  "cat": "재벌",
+  "n": 152,
+  "last": "2025-08",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   8
+  ],
+  "months": 16,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0050",
+  "title": "일자리 수 증가",
+  "cat": "노동",
+  "n": 30,
+  "last": "2025-Q2",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   6
+  ],
+  "months": 18,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0664",
+  "title": "4대 은행 이자수익과 이자비용",
+  "cat": "금융",
+  "n": 38,
+  "last": "2025-Q2",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   6
+  ],
+  "months": 18,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0749",
+  "title": "LH 공공 택지 매각 현황",
+  "cat": "부동산",
+  "n": 13,
+  "last": "2025.6",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   6
+  ],
+  "months": 18,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0969",
+  "title": "EU LNG 가격",
+  "cat": "기후와 에너지",
+  "n": 426,
+  "last": "2025-06",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   6
+  ],
+  "months": 18,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0701",
+  "title": "코스피 배당성향",
+  "cat": "주식",
+  "n": 257,
+  "last": "2025-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   5
+  ],
+  "months": 19,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0665",
+  "title": "시중은행 이자수익과 이자비용",
+  "cat": "금융",
+  "n": 69,
+  "last": "2025-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   3
+  ],
+  "months": 21,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0847",
+  "title": "음식료품 소비지수와 음식점업 생산지수",
+  "cat": "소비와 물가",
+  "n": 81,
+  "last": "2025-Q1",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2025,
+   3
+  ],
+  "months": 21,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0904",
+  "title": "한국과 유럽연합 배출권 가격 동향",
+  "cat": "기후와 에너지",
+  "n": 179,
+  "last": "2025-03",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2025,
+   3
+  ],
+  "months": 21,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0072",
+  "title": "최저임금 미만 근로자 수와 미만율",
+  "cat": "노동",
+  "n": 11,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0158",
+  "title": "근로자 실질임금 추이",
+  "cat": "노동",
+  "n": 14,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0077",
+  "title": "평균 임금 대비 최저임금",
+  "cat": "노동",
+  "n": 21,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0108",
+  "title": "65세 이상 의료비 비중",
+  "cat": "건강과 보건",
+  "n": 14,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0114",
+  "title": "가구원수별 가구(전국)",
+  "cat": "인구 구조",
+  "n": 10,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0115",
+  "title": "가구원수별 가구(서울)",
+  "cat": "인구 구조",
+  "n": 10,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0127",
+  "title": "육아휴직 이용 비율",
+  "cat": "출산",
+  "n": 15,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0160",
+  "title": "경상수지와 무역수지",
+  "cat": "수출과 무역",
+  "n": 34,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0179",
+  "title": "30대 고용률 남녀 비교",
+  "cat": "젠더와 격차",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0181",
+  "title": "세전-세후 지니계수",
+  "cat": "젠더와 격차",
+  "n": 19,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1918",
+  "title": "노인 빈곤율",
+  "cat": "젠더와 격차",
+  "n": 19,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0240",
+  "title": "한국인의 기대수명",
+  "cat": "건강과 보건",
+  "n": 55,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0245",
+  "title": "한국의 해외 입양아 수",
+  "cat": "사회",
+  "n": 56,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0248",
+  "title": "사회 갈등 인식",
+  "cat": "사회",
+  "n": 12,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0261",
+  "title": "지역화폐 발행 규모",
+  "cat": "지역",
+  "n": 6,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0264",
+  "title": "수도권 매립지 매립량",
+  "cat": "사회",
+  "n": 32,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0271",
+  "title": "국민부담률",
+  "cat": "조세와 재정",
+  "n": 60,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0272",
+  "title": "조세부담률과 국민부담률",
+  "cat": "조세와 재정",
+  "n": 35,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0273",
+  "title": "세수 총계와 체납 금액",
+  "cat": "조세와 재정",
+  "n": 5,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0288",
+  "title": "국채 발행 규모",
+  "cat": "조세와 재정",
+  "n": 21,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0333",
+  "title": "법인세율 비교",
+  "cat": "조세와 재정",
+  "n": 45,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0345",
+  "title": "쌀 재고량",
+  "cat": "식량",
+  "n": 23,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0349",
+  "title": "국제 쌀 가격",
+  "cat": "식량",
+  "n": 65,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0351",
+  "title": "한국과 일본의 쌀 생산량",
+  "cat": "식량",
+  "n": 65,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0352",
+  "title": "한국의 쌀 재배 면적",
+  "cat": "식량",
+  "n": 56,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0355",
+  "title": "한국의 쌀 생산량",
+  "cat": "식량",
+  "n": 60,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0356",
+  "title": "한국의 쌀 생산량과 소비량",
+  "cat": "식량",
+  "n": 65,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0366",
+  "title": "한국과 일본의 쌀 재배 면적",
+  "cat": "식량",
+  "n": 56,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0368",
+  "title": "일본의 쌀 생산량",
+  "cat": "식량",
+  "n": 65,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0509",
+  "title": "미국과 중국의 무역 수지 비교",
+  "cat": "수출과 무역",
+  "n": 43,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0514",
+  "title": "미국과 한국 성장률 비교",
+  "cat": "세계 경제",
+  "n": 64,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0574",
+  "title": "출생아 남녀 성비",
+  "cat": "지역",
+  "n": 35,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1599",
+  "title": "해남군 인구와 합계 출산율. — 합계출산율",
+  "cat": "지역",
+  "n": 33,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0591",
+  "title": "해남군 인구와 합계 출산율. (2)",
+  "cat": "지역",
+  "n": 33,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0598",
+  "title": "서울시 자치구별 초등학생 수",
+  "cat": "지역",
+  "n": 15,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0626",
+  "title": "상장기업 수",
+  "cat": "지역",
+  "n": 60,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0645",
+  "title": "은행 총자산과 당기순이익",
+  "cat": "금융",
+  "n": 21,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0646",
+  "title": "벤처캐피털 투자 현황",
+  "cat": "금융",
+  "n": 27,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1839",
+  "title": "4대 은행 이자이익",
+  "cat": "금융",
+  "n": 68,
+  "last": "2024-Q4",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0677",
+  "title": "자영업자 대출 연체율",
+  "cat": "금융",
+  "n": 8,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0697",
+  "title": "스타벅스 자기자본과 당기순이익",
+  "cat": "주식",
+  "n": 16,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0698",
+  "title": "맥도날드 자기자본과 당기순이익",
+  "cat": "주식",
+  "n": 16,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0699",
+  "title": "삼성전자 자기자본과 당기순이익",
+  "cat": "주식",
+  "n": 16,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0700",
+  "title": "애플 자기자본과 당기순이익",
+  "cat": "주식",
+  "n": 16,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0738",
+  "title": "자가 점유 가구 비율",
+  "cat": "부동산",
+  "n": 14,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0740",
+  "title": "한국의 GDP와 주택 시가 총액 비교",
+  "cat": "부동산",
+  "n": 30,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0741",
+  "title": "한국의 GDP와 부동산 자산 비교",
+  "cat": "부동산",
+  "n": 55,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0767",
+  "title": "주요 연금 적립금 추이",
+  "cat": "연금과 기금",
+  "n": 9,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0768",
+  "title": "주요 연금 지급액 추이",
+  "cat": "연금과 기금",
+  "n": 11,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0801",
+  "title": "사망자 수",
+  "cat": "자살",
+  "n": 42,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0802",
+  "title": "자살자 수",
+  "cat": "자살",
+  "n": 42,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0816",
+  "title": "10만 명당 자살자 수",
+  "cat": "자살",
+  "n": 22,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0863",
+  "title": "근로자 실질임금 추이",
+  "cat": "노동",
+  "n": 14,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0865",
+  "title": "김치 수입과 수출",
+  "cat": "수출과 무역",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1687",
+  "title": "실제 배출량. (1)",
+  "cat": "기후와 에너지",
+  "n": 3,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0913",
+  "title": "한국의 에너지 수입",
+  "cat": "기후와 에너지",
+  "n": 45,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0914",
+  "title": "한국의 유연탄 수입",
+  "cat": "기후와 에너지",
+  "n": 30,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0915",
+  "title": "한국의 에너지 수입",
+  "cat": "기후와 에너지",
+  "n": 31,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0916",
+  "title": "대구경북 지역 사과 수확량",
+  "cat": "기후와 에너지",
+  "n": 45,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0917",
+  "title": "지구 표면 온도 변화",
+  "cat": "기후와 에너지",
+  "n": 145,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0923",
+  "title": "한국의 에너지원별 발전량",
+  "cat": "기후와 에너지",
+  "n": 16,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0924",
+  "title": "전기 생산량",
+  "cat": "기후와 에너지",
+  "n": 40,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0933",
+  "title": "지역별 발전량",
+  "cat": "기후와 에너지",
+  "n": 23,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0934",
+  "title": "재생 가능 에너지 비율",
+  "cat": "기후와 에너지",
+  "n": 35,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0937",
+  "title": "신·재생에너지 발전비율",
+  "cat": "기후와 에너지",
+  "n": 24,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0938",
+  "title": "총 발전량과 신·재생에너지 발전량",
+  "cat": "기후와 에너지",
+  "n": 24,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0954",
+  "title": "한국의 LNG 도입량",
+  "cat": "기후와 에너지",
+  "n": 39,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0955",
+  "title": "한국과 EU의 재생 에너지원 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0956",
+  "title": "에너지 도입량",
+  "cat": "기후와 에너지",
+  "n": 105,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0958",
+  "title": "한국의 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 60,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0959",
+  "title": "영국의 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 60,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0960",
+  "title": "덴마크의 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 60,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0961",
+  "title": "OECD 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 35,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2137",
+  "title": "독일 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 40,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2138",
+  "title": "재생 에너지 9%",
+  "cat": "기후와 에너지",
+  "n": 40,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0963",
+  "title": "스페인 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 40,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0964",
+  "title": "EU 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 35,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0965",
+  "title": "스페인 에너지원별 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 40,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0968",
+  "title": "한국의 에너지 수입",
+  "cat": "기후와 에너지",
+  "n": 11,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0982",
+  "title": "태양광 패널 가격과 설치 용량",
+  "cat": "기후와 에너지",
+  "n": 50,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0984",
+  "title": "태양광 패널 가격",
+  "cat": "기후와 에너지",
+  "n": 50,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0991",
+  "title": "전기요금",
+  "cat": "기후와 에너지",
+  "n": 64,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1047",
+  "title": "한국의 국가 신용등급",
+  "cat": "지속가능한 성장",
+  "n": 39,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2144",
+  "title": "세종메디칼 주가",
+  "cat": "기업과 산업",
+  "n": 224,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1984",
+  "title": "자동차 생산 대수",
+  "cat": "기업과 산업",
+  "n": 27,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1109",
+  "title": "코스피 상장사 영업이익",
+  "cat": "기업과 산업",
+  "n": 21,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1121",
+  "title": "검색 시장 점유율",
+  "cat": "기업과 산업",
+  "n": 10,
+  "last": "2024년",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1136",
+  "title": "농심 실적",
+  "cat": "기업과 산업",
+  "n": 10,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1137",
+  "title": "삼양식품과 농심 매출 추이",
+  "cat": "기업과 산업",
+  "n": 10,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1147",
+  "title": "세계 철강 생산량",
+  "cat": "기업과 산업",
+  "n": 35,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1164",
+  "title": "한화에어로스페이스 실적",
+  "cat": "기업과 산업",
+  "n": 6,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1167",
+  "title": "광주글로벌모터스 실적 추이",
+  "cat": "기업과 산업",
+  "n": 6,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1169",
+  "title": "캐스퍼 판매 대수 추이",
+  "cat": "기업과 산업",
+  "n": 6,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1180",
+  "title": "삼진식품(삼진어묵) 실적",
+  "cat": "기업과 산업",
+  "n": 7,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2173",
+  "title": "국내 완성차 업체 판매대수",
+  "cat": "기업과 산업",
+  "n": 13,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1272",
+  "title": "운전면허 발급 건수",
+  "cat": "TMI",
+  "n": 52,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1274",
+  "title": "CCTV 설치 대수",
+  "cat": "TMI",
+  "n": 17,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1275",
+  "title": "소년 범죄자 비율",
+  "cat": "TMI",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2178",
+  "title": "우편 매출액",
+  "cat": "TMI",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2179",
+  "title": "우편 취급 통수",
+  "cat": "TMI",
+  "n": 25,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1279",
+  "title": "1인당 생활계 폐기물 발생량",
+  "cat": "TMI",
+  "n": 40,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1287",
+  "title": "옥외 집회 금지 통고 처분",
+  "cat": "TMI",
+  "n": 12,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1288",
+  "title": "가해자 연령대별 교통사고",
+  "cat": "TMI",
+  "n": 20,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1289",
+  "title": "가해자 연령대별 자동차 보험 손해액",
+  "cat": "TMI",
+  "n": 14,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1293",
+  "title": "재범률",
+  "cat": "TMI",
+  "n": 19,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1294",
+  "title": "절도 범죄 61세 이상 분포",
+  "cat": "TMI",
+  "n": 19,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1298",
+  "title": "형사 사건 기소율",
+  "cat": "TMI",
+  "n": 28,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1299",
+  "title": "노역장 유치(환형 유치) 건수",
+  "cat": "TMI",
+  "n": 17,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1301",
+  "title": "노역장 유치(환형 유치) 건수",
+  "cat": "TMI",
+  "n": 17,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1307",
+  "title": "태화강 연어",
+  "cat": "TMI",
+  "n": 16,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1309",
+  "title": "IMD 국가 경쟁력 순위",
+  "cat": "TMI",
+  "n": 28,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1329",
+  "title": "한국 관광 수지",
+  "cat": "TMI",
+  "n": 30,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1334",
+  "title": "영어 유치원과 일반 유치원",
+  "cat": "TMI",
+  "n": 11,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1335",
+  "title": "연도별 추석 연휴 매출 상위 5개 휴게소",
+  "cat": "TMI",
+  "n": 5,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1413",
+  "title": "인터넷 뉴스 이용률",
+  "cat": "미디어와 저널리즘",
+  "n": 12,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1414",
+  "title": "뉴스 이용률",
+  "cat": "미디어와 저널리즘",
+  "n": 12,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1429",
+  "title": "",
+  "cat": "미디어와 저널리즘",
+  "n": 14,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1419",
+  "title": "주요 방송사 매출 추이",
+  "cat": "미디어와 저널리즘",
+  "n": 26,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1883",
+  "title": "100대 광고주 광고비 집행 현황(월별)",
+  "cat": "미디어와 저널리즘",
+  "n": 180,
+  "last": "2024-12",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1435",
+  "title": "삼성전자 광고비 집행 현황",
+  "cat": "미디어와 저널리즘",
+  "n": 21,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1436",
+  "title": "100대 광고주 광고비 집행 현황",
+  "cat": "미디어와 저널리즘",
+  "n": 15,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1453",
+  "title": "미디어 소비",
+  "cat": "미디어와 저널리즘",
+  "n": 6,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1457",
+  "title": "미국 신문 산업 광고 매출 추이",
+  "cat": "미디어와 저널리즘",
+  "n": 69,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2020",
+  "title": "미국 신문‧방송 산업과 빅테크 광고 매출 추이",
+  "cat": "미디어와 저널리즘",
+  "n": 69,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1460",
+  "title": "미국 신문 산업 광고와 구독 매출 추이",
+  "cat": "미디어와 저널리즘",
+  "n": 69,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1474",
+  "title": "가장 큰 문제는 먹고 사는 문제가 아니라, 의제의 실종",
+  "cat": "미디어와 저널리즘",
+  "n": 35,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1507",
+  "title": "세계 신문사 구독과 광고 추이",
+  "cat": "미디어와 저널리즘",
+  "n": 6,
+  "last": "2024",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2024,
+   12
+  ],
+  "months": 24,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0548",
+  "title": "보잉 당기순이익 추이",
+  "cat": "세계 경제",
+  "n": 63,
+  "last": "2024-Q3",
+  "freq": "Q",
+  "who": [],
+  "p": [
+   2024,
+   9
+  ],
+  "months": 27,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1442",
+  "title": "@WhiteHouse 트윗 조회수",
+  "cat": "미디어와 저널리즘",
+  "n": 15,
+  "last": "2024.09",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2024,
+   9
+  ],
+  "months": 27,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1504",
+  "title": "‘기레기’ 담론의 진화",
+  "cat": "미디어와 저널리즘",
+  "n": 125,
+  "last": "2024-05",
+  "freq": "M",
+  "who": [],
+  "p": [
+   2024,
+   5
+  ],
+  "months": 31,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0085",
+  "title": "업무상 질병 사망",
+  "cat": "건강과 보건",
+  "n": 23,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0137",
+  "title": "출산 순위 비중",
+  "cat": "출산",
+  "n": 24,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0183",
+  "title": "국가성평등지수",
+  "cat": "젠더와 격차",
+  "n": 14,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0211",
+  "title": "소득 수준에 따른 아동의 삶의 만족도 추이",
+  "cat": "젠더와 격차",
+  "n": 3,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0215",
+  "title": "노인 빈곤율",
+  "cat": "젠더와 격차",
+  "n": 48,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0226",
+  "title": "근로소득 10분위 세액 분포",
+  "cat": "젠더와 격차",
+  "n": 12,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0232",
+  "title": "우울감 경험률",
+  "cat": "복지와 사회 안전망",
+  "n": 13,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0243",
+  "title": "건강보험료-건강보험 지출 추이",
+  "cat": "복지와 사회 안전망",
+  "n": 26,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1924",
+  "title": "1주택자 종부세 세율",
+  "cat": "조세와 재정",
+  "n": 19,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0312",
+  "title": "피상속인 수와 총결정세액",
+  "cat": "조세와 재정",
+  "n": 27,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2058",
+  "title": "전체 조세 대비 주요 세금 비중(OECD)",
+  "cat": "조세와 재정",
+  "n": 24,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0336",
+  "title": "조세 부담률",
+  "cat": "조세와 재정",
+  "n": 24,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0357",
+  "title": "한국의 쌀 재배면적",
+  "cat": "식량",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0358",
+  "title": "한국의 식량과 곡물 자급률",
+  "cat": "식량",
+  "n": 67,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0528",
+  "title": "해외 순자산 추이",
+  "cat": "세계 경제",
+  "n": 14,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0558",
+  "title": "서울시와 경기도 인구 비교",
+  "cat": "지역",
+  "n": 32,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0571",
+  "title": "부산 25~29세 남녀 순유출",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0605",
+  "title": "부산지역 연도별 전입 유출 인구",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0611",
+  "title": "연 평균 3.04만 명",
+  "cat": "지역",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0728",
+  "title": "부동산 실효 세율 비교",
+  "cat": "부동산",
+  "n": 54,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0769",
+  "title": "퇴직연금 추이",
+  "cat": "연금과 기금",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0790",
+  "title": "연령대별 자살 시도자 수(여성)",
+  "cat": "자살",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0791",
+  "title": "10대와 20대 자살 시도자 수",
+  "cat": "자살",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0796",
+  "title": "한국의 자살률",
+  "cat": "자살",
+  "n": 41,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0797",
+  "title": "10만 명당 자살자 수",
+  "cat": "자살",
+  "n": 41,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1976",
+  "title": "국가데이터처 사망 원인 통계",
+  "cat": "자살",
+  "n": 41,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0812",
+  "title": "한국의 자살률",
+  "cat": "자살",
+  "n": 41,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0814",
+  "title": "자살자 수",
+  "cat": "자살",
+  "n": 7,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0815",
+  "title": "응급실 내원 자살 시도자 수",
+  "cat": "자살",
+  "n": 8,
+  "last": "2023년",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0824",
+  "title": "20대 남녀 자살 시도자 수",
+  "cat": "자살",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0841",
+  "title": "총인구",
+  "cat": "인구 구조",
+  "n": 9,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0842",
+  "title": "E-7 체류자격 이주노동자 규모",
+  "cat": "인구 구조",
+  "n": 11,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0843",
+  "title": "E-9 체류자격 이주노동자 규모",
+  "cat": "인구 구조",
+  "n": 11,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0895",
+  "title": "한국의 1인당 이산화탄소 배출량",
+  "cat": "기후와 에너지",
+  "n": 104,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0936",
+  "title": "신재생에너지 발전량",
+  "cat": "기후와 에너지",
+  "n": 23,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1007",
+  "title": "기후변화가 촉발한 경제 피해 규모",
+  "cat": "기후와 에너지",
+  "n": 11,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1015",
+  "title": "신재생 에너지 비율",
+  "cat": "기후와 에너지",
+  "n": 34,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1016",
+  "title": "석탄화력 발전 비중",
+  "cat": "기후와 에너지",
+  "n": 34,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1081",
+  "title": "세계 철강 산업 현황",
+  "cat": "기업과 산업",
+  "n": 37,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1102",
+  "title": "파리크라상 연결 매출",
+  "cat": "기업과 산업",
+  "n": 7,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1152",
+  "title": "CJCGV 매출 추이",
+  "cat": "기업과 산업",
+  "n": 12,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1153",
+  "title": "영화관 관객수",
+  "cat": "기업과 산업",
+  "n": 5,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1162",
+  "title": "홈플러스 매출과 당기순이익",
+  "cat": "기업과 산업",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1171",
+  "title": "철도 여객수송 추이",
+  "cat": "기업과 산업",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1172",
+  "title": "대중교통 수송 분담률",
+  "cat": "기업과 산업",
+  "n": 23,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1178",
+  "title": "철도 여객수송 추이",
+  "cat": "기업과 산업",
+  "n": 29,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1202",
+  "title": "국내 완성차 업체 판매대수",
+  "cat": "기업과 산업",
+  "n": 27,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1209",
+  "title": "세계 스마트폰 출하량",
+  "cat": "기업과 산업",
+  "n": 13,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1212",
+  "title": "아이폰 매출",
+  "cat": "기업과 산업",
+  "n": 18,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1220",
+  "title": "20대 아이폰 점유율 성별 차이",
+  "cat": "기업과 산업",
+  "n": 4,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1999",
+  "title": "Share of Android vs iOS users worldwide as of June 2023, by generation / Statista",
+  "cat": "기업과 산업",
+  "n": 14,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1242",
+  "title": "합병 전후 제일모직과 삼성물산 매출액 추이",
+  "cat": "재벌",
+  "n": 11,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1243",
+  "title": "삼성바이오에피스 영업실적",
+  "cat": "재벌",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1278",
+  "title": "생활폐기물 처리 현황",
+  "cat": "TMI",
+  "n": 28,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1290",
+  "title": "교통사고 발생 추이",
+  "cat": "TMI",
+  "n": 51,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1291",
+  "title": "연령대별 자동차보험 계약자 수",
+  "cat": "TMI",
+  "n": 13,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1295",
+  "title": "수용 현황",
+  "cat": "TMI",
+  "n": 28,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1297",
+  "title": "절도 범죄율",
+  "cat": "TMI",
+  "n": 48,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1304",
+  "title": "서울시 길고양이 현황",
+  "cat": "TMI",
+  "n": 5,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1322",
+  "title": "항생제 사용량",
+  "cat": "TMI",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1342",
+  "title": "65세 이상 운전면허 보유자 비율",
+  "cat": "TMI",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1343",
+  "title": "65세 이상 교통사고 비율",
+  "cat": "TMI",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1344",
+  "title": "65세 이상 교통사고 사망자 비율",
+  "cat": "TMI",
+  "n": 10,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1376",
+  "title": "교정 시설 수용 인원",
+  "cat": "TMI",
+  "n": 28,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1377",
+  "title": "교정 시설 출소 사유",
+  "cat": "TMI",
+  "n": 19,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1418",
+  "title": "유튜브와 신문, TV 보는 시간",
+  "cat": "미디어와 저널리즘",
+  "n": 6,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1689",
+  "title": "유튜브와 신문, TV 보는 시간(TV 뉴스 포함)",
+  "cat": "미디어와 저널리즘",
+  "n": 6,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1412",
+  "title": "광고비 현황",
+  "cat": "미디어와 저널리즘",
+  "n": 39,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1425",
+  "title": "종이신문과 인터넷신문 매출 합계",
+  "cat": "미디어와 저널리즘",
+  "n": 17,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1432",
+  "title": "주요 20개 신문사 매출 추이",
+  "cat": "미디어와 저널리즘",
+  "n": 21,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1658",
+  "title": "주요 언론사 매출 추이",
+  "cat": "미디어와 저널리즘",
+  "n": 21,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1440",
+  "title": "메타와 알파벳의 광고 매출",
+  "cat": "미디어와 저널리즘",
+  "n": 23,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1898",
+  "title": "",
+  "cat": "미디어와 저널리즘",
+  "n": 8,
+  "last": "2023",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2023,
+   12
+  ],
+  "months": 36,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0131",
+  "title": "합계출산율 비교. (2)",
+  "cat": "출산",
+  "n": 63,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0214",
+  "title": "한국. 프랑스",
+  "cat": "젠더와 격차",
+  "n": 13,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0252",
+  "title": "교통혼잡 비용",
+  "cat": "사회",
+  "n": 29,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0262",
+  "title": "연도별 노숙인 등의 규모 변화",
+  "cat": "복지와 사회 안전망",
+  "n": 15,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0318",
+  "title": "종부세 결정 세액 비중",
+  "cat": "조세와 재정",
+  "n": 5,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0335",
+  "title": "공시지가 총액",
+  "cat": "조세와 재정",
+  "n": 12,
+  "last": "2022년",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0338",
+  "title": "부동산 세금 (전체 조세 대비 비중.)",
+  "cat": "조세와 재정",
+  "n": 23,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1793",
+  "title": "",
+  "cat": "식량",
+  "n": 43,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0373",
+  "title": "세계 쌀 소비량",
+  "cat": "식량",
+  "n": 60,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0551",
+  "title": "서울 자치구별 종합부동산세 현황",
+  "cat": "지역",
+  "n": 3,
+  "last": "2022년",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0588",
+  "title": "지역내총생산 성장률",
+  "cat": "지역",
+  "n": 38,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0823",
+  "title": "주요 범죄 발생률 추이",
+  "cat": "사회",
+  "n": 47,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0925",
+  "title": "최종 에너지 소비 가운데 전기 비중",
+  "cat": "기후와 에너지",
+  "n": 10,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1017",
+  "title": "한국전력과 5개 자회사 온실가스 배출량",
+  "cat": "기후와 에너지",
+  "n": 12,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1177",
+  "title": "한국의 지니계수",
+  "cat": "젠더와 격차",
+  "n": 17,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1196",
+  "title": "선로이용료 현황",
+  "cat": "기업과 산업",
+  "n": 18,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1211",
+  "title": "아이폰 판매량",
+  "cat": "기업과 산업",
+  "n": 16,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1341",
+  "title": "서울시 65세 이상 운전면허 비율",
+  "cat": "TMI",
+  "n": 7,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1345",
+  "title": "서울시 65세 이상 교통사고 비율",
+  "cat": "TMI",
+  "n": 7,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1346",
+  "title": "서울시 65세 이상 교통사고 사망자 비율",
+  "cat": "TMI",
+  "n": 7,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1347",
+  "title": "서울시 교통사고 추이",
+  "cat": "TMI",
+  "n": 7,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1417",
+  "title": "한국과 미국 신문 광고 시장 비교",
+  "cat": "미디어와 저널리즘",
+  "n": 19,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1434",
+  "title": "한국 신문 광고 총액",
+  "cat": "미디어와 저널리즘",
+  "n": 20,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1659",
+  "title": "한국 신문 광고 총액",
+  "cat": "미디어와 저널리즘",
+  "n": 20,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1459",
+  "title": "미국의 종이신문 구독자 수",
+  "cat": "미디어와 저널리즘",
+  "n": 79,
+  "last": "2022",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2022,
+   12
+  ],
+  "months": 48,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0132",
+  "title": "출생율 비교",
+  "cat": "출산",
+  "n": 62,
+  "last": "2021",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2021,
+   12
+  ],
+  "months": 60,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0141",
+  "title": "출생아 남녀 성비",
+  "cat": "출산",
+  "n": 72,
+  "last": "2021",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2021,
+   12
+  ],
+  "months": 60,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0340",
+  "title": "부동산 보유세 (전체 조세 대비 비중.)",
+  "cat": "조세와 재정",
+  "n": 22,
+  "last": "2021",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2021,
+   12
+  ],
+  "months": 60,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0889",
+  "title": "재생가능 에너지 발전 비율",
+  "cat": "기후와 에너지",
+  "n": 32,
+  "last": "2021",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2021,
+   12
+  ],
+  "months": 60,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0911",
+  "title": "한국의 온실가스 배출량과 1인당 국민소득",
+  "cat": "기후와 에너지",
+  "n": 32,
+  "last": "2021",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2021,
+   12
+  ],
+  "months": 60,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1498",
+  "title": "지상파 직접 수신 비율",
+  "cat": "미디어와 저널리즘",
+  "n": 17,
+  "last": "2021",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2021,
+   12
+  ],
+  "months": 60,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0194",
+  "title": "성별 학력 분포. (1)",
+  "cat": "젠더와 격차",
+  "n": 10,
+  "last": "2020",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2020,
+   12
+  ],
+  "months": 72,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0195",
+  "title": "성별 대졸자 분포",
+  "cat": "젠더와 격차",
+  "n": 10,
+  "last": "2020",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2020,
+   12
+  ],
+  "months": 72,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0369",
+  "title": "한국의 칼로리 자급률",
+  "cat": "식량",
+  "n": 6,
+  "last": "2020",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2020,
+   12
+  ],
+  "months": 72,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1450",
+  "title": "뉴스 페이지뷰",
+  "cat": "미디어와 저널리즘",
+  "n": 4,
+  "last": "2020년",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2020,
+   12
+  ],
+  "months": 72,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1496",
+  "title": "종이신문 열독률과 구독률",
+  "cat": "미디어와 저널리즘",
+  "n": 19,
+  "last": "2020",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2020,
+   12
+  ],
+  "months": 72,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c2192",
+  "title": "한국의 인터넷 페이지뷰",
+  "cat": "미디어와 저널리즘",
+  "n": 4,
+  "last": "2020",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2020,
+   12
+  ],
+  "months": 72,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0935",
+  "title": "산업용 전기요금",
+  "cat": "기후와 에너지",
+  "n": 27,
+  "last": "2019",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2019,
+   12
+  ],
+  "months": 84,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1305",
+  "title": "케어의 구조 개체 수와 동물 사체 처리 비용",
+  "cat": "TMI",
+  "n": 4,
+  "last": "2019",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2019,
+   12
+  ],
+  "months": 84,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1893",
+  "title": "구독률을 반영한 가구 유료부수",
+  "cat": "미디어와 저널리즘",
+  "n": 10,
+  "last": "2019",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2019,
+   12
+  ],
+  "months": 84,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c1244",
+  "title": "삼성바이오로직스 영업실적",
+  "cat": "재벌",
+  "n": 5,
+  "last": "2017",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2017,
+   12
+  ],
+  "months": 108,
+  "stale": true,
+  "past": false,
+  "hint": []
+ },
+ {
+  "id": "c0919",
+  "title": "기장 수협 생미역 위판 현황",
+  "cat": "기후와 에너지",
+  "n": 4,
+  "last": "2016",
+  "freq": "Y",
+  "who": [],
+  "p": [
+   2016,
+   12
+  ],
+  "months": 120,
+  "stale": true,
+  "past": false,
+  "hint": []
+ }
+]
