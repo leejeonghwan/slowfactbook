@@ -10,6 +10,8 @@
 
   소득 1분위와 10분위 소득 격차
   소득 1분위와 10분위 자산 격차
+  소득 배율과 자산 배율
+  자산 배율과 순자산 배율
   순자산 지니계수
 
 표.
@@ -56,6 +58,8 @@ TOP, BOT = "#2a5ca8", "#c0322f"
 
 S_INC, S_AST, S_GINI = ("manual-hfcs-income-gap", "manual-hfcs-asset-gap",
                         "manual-networth-gini")
+S_MULT = "manual-hfcs-multiple"
+S_NETM = "manual-hfcs-net-multiple"
 
 
 def envkey(k):
@@ -102,18 +106,21 @@ def main():
     ymd = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
 
     rows = kosis(key, T_MAIN, {"itmId": "T01", "objL1": "A0100",
-                               "objL2": "B011+B020", "objL3": "C04+C05"})
+                               "objL2": "B011+B020",
+                               "objL3": "C04+C05+C08"})
     tab = {}
     for r in rows:
         tab.setdefault(r["C3_NM"], {}).setdefault(r["C2_NM"], {})[r["PRD_DE"]] \
             = float(r["DT"])
     inc, ast = tab.get("경상소득(전년도)", {}), tab.get("자산", {})
-    if not inc or not ast:
+    net = tab.get("순자산액", {})
+    if not inc or not ast or not net:
         print(f"  검산 실패: 표에서 소득 또는 자산을 못 찾았다 "
               f"{list(tab)}")
         return 1
     lo, hi = "소득 1분위", "소득 10분위"
-    ys = sorted(set(inc[lo]) & set(inc[hi]) & set(ast[lo]) & set(ast[hi]))
+    ys = sorted(set(inc[lo]) & set(inc[hi]) & set(ast[lo]) & set(ast[hi])
+                & set(net[lo]) & set(net[hi]))
     print(f"    {T_MAIN} {len(ys)}해 {ys[0]}~{ys[-1]}")
 
     g_new = {r["PRD_DE"]: float(r["DT"]) for r in
@@ -137,7 +144,8 @@ def main():
     gy = sorted(gini)
 
     # ---- 검산 2. 10분위가 늘 1분위보다 큰가 ----------------------
-    bad = [(y, k) for y in ys for k, s in (("소득", inc), ("자산", ast))
+    bad = [(y, k) for y in ys
+           for k, s in (("소득", inc), ("자산", ast), ("순자산", net))
            if s[hi][y] <= s[lo][y]]
     if bad:
         print(f"  검산 실패: 10분위가 1분위보다 크지 않은 해가 있다 {bad}")
@@ -228,6 +236,86 @@ def main():
         "updated": ymd,
     }
 
+    # ---- 배율 한 장 ----------------------------------------------
+    # 금액 차트 둘은 세로 눈금이 달라 나란히 놓고 견주기 어렵다.
+    # 10분위를 1분위로 나눈 배율로 바꾸면 한 축에 올릴 수 있고,
+    # 소득과 자산이 반대로 움직이는 것이 한눈에 보인다.
+    m_inc = [round(inc[hi][y] / inc[lo][y], 1) for y in ys]
+    m_ast = [round(ast[hi][y] / ast[lo][y], 1) for y in ys]
+    item_mult = {
+        "slide": S_MULT, "category": "젠더와 격차",
+        "title": "소득 배율과 자산 배율",
+        "labels": ys,
+        "series": [m_inc, m_ast],
+        "seriesNames": ["소득 배율", "자산 배율"],
+        "seriesColors": ["#2a5ca8", "#c0322f"],
+        "unit": "배", "vizType": "line",
+        "source": (f"국가데이터처 가계금융복지조사 소득10분위별 자산, 부채, "
+                   f"소득 현황(KOSIS {ORG}/{T_MAIN}). 소득 10분위의 전가구 "
+                   f"평균을 1분위로 나눈 값, 조사 연도 기준 {y0}~{y1}년. "
+                   f"단위: 배."),
+        "sourceUrl": U + T_MAIN,
+        "notes": [
+            f"{y1}년 조사에서 소득은 {m_inc[-1]}배이고 자산은 "
+            f"{m_ast[-1]}배입니다. {y0}년에는 {m_inc[0]}배와 "
+            f"{m_ast[0]}배였습니다.",
+            f"두 선이 반대로 갑니다. 소득 배율은 {m_inc[0]}배에서 "
+            f"{m_inc[-1]}배로 {m_inc[0] - m_inc[-1]:.1f}포인트 "
+            f"좁혀졌는데 자산 배율은 {m_ast[0]}배에서 {m_ast[-1]}배로 "
+            f"{m_ast[-1] - m_ast[0]:.1f}포인트 벌어졌습니다.",
+            "소득 배율이 좁혀진 것을 분배가 나아졌다고 읽기는 "
+            "어렵습니다. 1분위 소득이 늘어난 것도 있지만 10분위 소득이 "
+            "천천히 늘어난 몫도 큽니다. 금액은 소득 격차 차트에 "
+            "있습니다.",
+            "자산은 부채를 빼기 전 금액입니다. 부채를 뺀 순자산으로 "
+            "보면 격차가 더 큽니다.",
+            "소득 10분위입니다. 가구를 소득 순으로 열로 나눈 것이고, "
+            "자산 배율도 자산 순이 아니라 소득 순으로 나눈 분위의 "
+            "자산을 견준 값입니다.",
+        ] + common,
+        "updated": ymd,
+    }
+
+    # ---- 자산 배율과 순자산 배율 ---------------------------------
+    # 소득 차트가 세전과 세후를 겹쳐 그리듯, 자산은 부채를 빼기 전과
+    # 뺀 뒤를 겹쳐 그린다. 자산에는 세금을 떼는 단계가 없으므로
+    # 세전과 세후에 대응하는 것이 부채 차감 전후다.
+    m_ast2 = [round(ast[hi][y] / ast[lo][y], 1) for y in ys]
+    m_net = [round(net[hi][y] / net[lo][y], 1) for y in ys]
+    gapn = m_net[-1] - m_ast2[-1]
+    item_netm = {
+        "slide": S_NETM, "category": "젠더와 격차",
+        "title": "자산 배율과 순자산 배율",
+        "labels": ys,
+        "series": [m_ast2, m_net],
+        "seriesNames": ["자산 배율(부채 빼기 전)", "순자산 배율(부채 뺀 뒤)"],
+        "seriesColors": ["#c0322f", "#6e6e6e"],
+        "unit": "배", "vizType": "line",
+        "source": (f"국가데이터처 가계금융복지조사 소득10분위별 자산, 부채, "
+                   f"소득 현황(KOSIS {ORG}/{T_MAIN}). 소득 10분위의 전가구 "
+                   f"평균을 1분위로 나눈 값, 조사 연도 기준 {y0}~{y1}년. "
+                   f"단위: 배."),
+        "sourceUrl": U + T_MAIN,
+        "notes": [
+            f"{y1}년 조사에서 자산 배율은 {m_ast2[-1]}배이고 순자산 "
+            f"배율은 {m_net[-1]}배입니다. {y0}년에는 {m_ast2[0]}배와 "
+            f"{m_net[0]}배였습니다.",
+            ("부채를 빼면 격차가 줄어듭니다. 상위 분위가 부채를 더 많이 "
+             "쓰기 때문입니다. 소득에서 세금과 공적이전이 격차를 줄이는 "
+             "것과는 성격이 다릅니다. 재분배가 아니라 빚입니다."
+             if gapn < 0 else
+             "부채를 빼면 격차가 커집니다. 하위 분위가 자산 대비 빚을 "
+             "더 많이 지고 있다는 뜻입니다."),
+            f"{y1}년 1분위는 자산 {round(ast[lo][y1]):,}만 원에 순자산 "
+            f"{round(net[lo][y1]):,}만 원이고, 10분위는 "
+            f"{round(ast[hi][y1]):,}만 원에 "
+            f"{round(net[hi][y1]):,}만 원입니다.",
+            "자산에는 세금을 떼는 단계가 없습니다. 소득 차트의 세전과 "
+            "세후에 대응하는 것이 부채를 빼기 전과 뺀 뒤입니다.",
+        ] + common,
+        "updated": ymd,
+    }
+
     item_gini = {
         "slide": S_GINI, "category": "젠더와 격차",
         "title": "순자산 지니계수",
@@ -262,7 +350,7 @@ def main():
         "updated": ymd,
     }
 
-    for it in (item_inc, item_ast, item_gini):
+    for it in (item_inc, item_ast, item_mult, item_netm, item_gini):
         print(f"\n  {it['slide']} {len(it['labels'])}점 "
               f"{it['labels'][0]}~{it['labels'][-1]}")
         for s, nm in zip(it["series"], it["seriesNames"]):
@@ -275,7 +363,7 @@ def main():
     mp = os.path.join(DATA, "manual.json")
     doc = json.load(open(mp, encoding="utf-8"))
     idx = {i.get("slide"): i for i in doc["items"] if i.get("slide")}
-    for it in (item_inc, item_ast, item_gini):
+    for it in (item_inc, item_ast, item_mult, item_netm, item_gini):
         prev = idx.get(it["slide"])
         if prev:
             keep = {k: prev[k] for k in ("id",) if k in prev}
