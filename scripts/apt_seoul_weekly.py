@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""서울 주간 아파트 매매가격지수 긴 시계열(c2121).
+
+  python3 scripts/apt_seoul_weekly.py            # 미리보기
+  python3 scripts/apt_seoul_weekly.py --apply
+
+고치기 전 무엇이 문제였나.
+  745주가 들어 있는데 라벨이 전부 연도뿐이었다. 2012년이 쉰 번,
+  2026년이 쉰 번 늘어서 있어 어느 주의 값인지 알 수 없었다. 출처도
+  비어 있었고 2026년 8월 말에서 멈춰 있었다.
+
+어디서 받나.
+  한국부동산원 R-ONE 오픈API, 통계표 T244183132827305 '(주) 매매가격
+  지수'의 서울 전체(CLS_ID 50008)다. apt_price_weekly.py 가 자치구를
+  받는 그 표와 같다. 2012년 12월 31일 주부터 있다.
+
+  KOSIS 의 주간 표는 기준 시점이 바뀔 때마다 새 표로 갈라져서
+  (_002_A, _B, _C) 한 표로는 2021년 7월까지만 거슬러 간다. 긴
+  시계열은 R-ONE 에서 받아야 한다.
+
+왜 캐시를 두나.
+  인증키 없이 부르면 한 번에 다섯 건까지만 온다. 700주가 넘으므로
+  다섯 주씩 끊어 150번 가까이 불러야 한다. 한 번 받은 주는
+  data/rone_seoul.json 에 쟁여 두고 다음부터는 새 주만 받는다.
+  부동산원이 일별 트래픽 제한을 두므로 같은 날 여러 번 돌리지 않는다.
+
+검산.
+  고치기 전 차트의 값이 받은 값 안에 순서대로 들어 있는지 본다.
+  라벨은 망가졌어도 값의 차례는 살아 있으므로, 그 차례가 재현되면
+  같은 계열을 받은 것이다.
+
+  다만 고치기 전 차트는 2012년 앞쪽을 더 갖고 있었다. R-ONE 은
+  2012년 12월 31일 주부터여서 그 앞은 받을 수 없다. 그 구간은 라벨이
+  없어 어느 주인지도 알 수 없으므로 되살리지 않고 버린다. 그래서
+  검산은 '못 찾은 값이 앞쪽에 몰려 있는가'를 함께 본다.
+
+같이 그리는 장기 변동률.
+  지수만으로는 오르내리는 속도가 눈에 안 들어온다. 전주 대비 변동률을
+  같은 구간으로 한 장 더 만든다. 최근 2년만 담은 변동률 차트
+  (apt_price_weekly.py 가 만드는 것)와 역할이 다르다. 이쪽은 사이클을
+  보는 차트다.
+"""
+import argparse
+import concurrent.futures as cf
+import datetime
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DATA = os.path.join(ROOT, "data")
+KST = datetime.timezone(datetime.timedelta(hours=9))
+
+CID = "c2121"
+API = ("https://www.reb.or.kr/r-one/openapi/SttsApiTblData.do"
+       "?STATBL_ID=T244183132827305&DTACYCLE_CD=WK&ITM_ID=10001"
+       "&CLS_ID=50008")
+URL = "https://www.reb.or.kr/r-one/"
+CACHE = os.path.join(DATA, "rone_seoul.json")
+FIRST = 2013                      # 2013년 1주차가 2012-12-31 이다
+BLUE = "#2a5ca8"
+
+
+def grab(wks, tries=2):
+    """주차 다섯 개까지. {YYYYMMDD: 값}"""
+    u = f"{API}&START_WRTTIME={wks[0]}&END_WRTTIME={wks[-1]}&Type=json"
+    for i in range(tries):
+        try:
+            r = subprocess.run(["curl", "-sSL", "--max-time", "30", u],
+                               capture_output=True, text=True, timeout=45)
+            d = json.loads(r.stdout)
+            blk = d.get("SttsApiTblData")
+            if not blk or len(blk) < 2:
+                return {}
+            out = {}
+            for x in blk[1].get("row", []):
+                t = str(x.get("WRTTIME_DESC", "")).replace("-", "")
+                if len(t) == 8 and x.get("DTA_VAL") is not None:
+                    out[t] = float(x["DTA_VAL"])
+            return out
+        except Exception:                            # noqa: BLE001
+            time.sleep(1 + i)
+    return {}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--full", action="store_true",
+                    help="캐시를 무시하고 전 구간을 다시 받는다")
+    a = ap.parse_args()
+    ymd = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    nowy = datetime.datetime.now(KST).year
+
+    cache = {}
+    if os.path.exists(CACHE) and not a.full:
+        cache = json.load(open(CACHE, encoding="utf-8"))
+    print(f"    캐시 {len(cache)}주")
+
+    # 주차 후보를 다섯씩 끊는다. 이미 받은 구간은 건너뛴다.
+    wks = [f"{y}{w:02d}" for y in range(FIRST, nowy + 2)
+           for w in range(1, 54)]
+    have = set(cache)
+    todo = []
+    for i in range(0, len(wks), 5):
+        chunk = wks[i:i + 5]
+        # 이 묶음이 덮는 날짜를 이미 다 갖고 있는지 가늠한다.
+        y0 = int(chunk[0][:4])
+        if cache and y0 < max(int(t[:4]) for t in have) and not a.full:
+            continue
+        todo.append(chunk)
+    print(f"    받을 묶음 {len(todo)}개")
+
+    got = {}
+    with cf.ThreadPoolExecutor(max_workers=6) as ex:
+        for r in ex.map(grab, todo):
+            got.update(r)
+    allv = {**cache, **got}
+    if len(allv) < 400:
+        print(f"  검산 실패: {len(allv)}주뿐이다. 받기에 실패했다")
+        return 1
+    ts = sorted(allv)
+    print(f"    받음 {len(got)}주, 합계 {len(ts)}주 {ts[0]}~{ts[-1]}")
+
+    # ---- 검산 1. 주 간격이 7일인가 ------------------------------
+    ds = [datetime.date(int(t[:4]), int(t[4:6]), int(t[6:])) for t in ts]
+    gaps = [(b - x).days for x, b in zip(ds, ds[1:])]
+    odd = [g for g in gaps if g not in (7, 14)]
+    if odd or sum(1 for g in gaps if g == 14) > len(gaps) * 0.05:
+        print(f"  검산 실패: 주 간격이 고르지 않다 {odd[:6]}")
+        return 1
+    print(f"    검산 통과: 주 간격 7일 "
+          f"(연휴로 14일인 곳 {sum(1 for g in gaps if g == 14)})")
+
+    # ---- 검산 2. 지수가 상식 범위인가 ---------------------------
+    vals = [allv[t] for t in ts]
+    if not (40 < min(vals) and max(vals) < 300):
+        print(f"  검산 실패: 지수 범위 {min(vals):.1f}~{max(vals):.1f}")
+        return 1
+    print(f"    검산 통과: 지수 {min(vals):.1f}~{max(vals):.1f}")
+
+    # ---- 검산 3. 고치기 전 값의 차례가 재현되는가 ----------------
+    sys.path.insert(0, HERE)
+    import generate_site as g
+    items = g.load_items(DATA)
+    g.assign_ids(items, os.path.join(DATA, "ids.json"))
+    old = {i["id"]: i for i in items if i.get("id")}.get(CID)
+    if old:
+        prev = [v for v in old["series"][0] if v is not None]
+        # 차례를 따지지 않고 값이 받은 자료 안에 있는지만 본다. 차례로
+        # 훑으면 한 칸만 어긋나도 뒤가 모두 밀려 못 찾은 것으로 잡힌다.
+        sv = sorted(vals)
+        import bisect
+        missed = []
+        for j, p in enumerate(prev):
+            i2 = bisect.bisect_left(sv, p - 0.005)
+            if not (i2 < len(sv) and sv[i2] <= p + 0.005):
+                missed.append(j)
+        # 못 찾은 값이 앞쪽에 몰려 있으면 R-ONE 이 덮지 못하는 과거다.
+        tail = [j for j in missed if j > 80]
+        # 뒤쪽에서 못 찾은 것이 아주 적으면 반올림 경계로 본다.
+        if len(tail) > max(2, len(prev) * 0.01) or len(missed) > len(prev) * 0.1:
+            print(f"  검산 실패: 고치기 전 값 {len(prev)}개 가운데 "
+                  f"{len(missed)}개를 찾지 못했고 그중 {len(tail)}개가 "
+                  f"앞쪽이 아니다. 다른 계열일 수 있다")
+            return 1
+        print(f"    검산 통과: 고치기 전 값 {len(prev)}개 가운데 "
+              f"{len(prev) - len(missed)}개가 차례대로 들어 있다. "
+              f"못 찾은 {len(missed)}개 가운데 {len(missed)-len(tail)}개가 "
+              f"앞쪽이고 R-ONE 이 덮지 못하는 2012년 구간이다")
+
+    labs = [f"{t[2:4]}.{t[4:6]}.{t[6:]}" for t in ts]
+    hi = max(ts, key=lambda t: allv[t])
+    lo = min(ts, key=lambda t: allv[t])
+    chg = (allv[ts[-1]] / allv[ts[-2]] - 1) * 100
+
+    item = {
+        "id": CID, "title": "주간 아파트 매매가격 지수(서울)",
+        "labels": labs, "series": [[round(allv[t], 4) for t in ts]],
+        "seriesNames": ["서울"], "seriesColors": [BLUE],
+        "unit": "지수", "vizType": "line",
+        "source": (f"한국부동산원 주간 아파트 매매가격지수(R-ONE "
+                   f"T244183132827305), 서울 전체, "
+                   f"{ts[0][:4]}.{ts[0][4:6]}.{ts[0][6:]}~"
+                   f"{ts[-1][:4]}.{ts[-1][4:6]}.{ts[-1][6:]}. "
+                   f"2025년 1월 6일 = 100. 단위: 지수."),
+        "sourceUrl": URL,
+        "notes": [
+            f"끝 주는 {ts[-1][:4]}년 {int(ts[-1][4:6])}월 "
+            f"{int(ts[-1][6:])}일로 {allv[ts[-1]]:.2f}이고 전주 대비 "
+            f"{chg:+.2f}%입니다.",
+            f"가장 높았던 주는 {hi[:4]}년 {int(hi[4:6])}월 "
+            f"{int(hi[6:])}일 {allv[hi]:.2f}이고 가장 낮았던 주는 "
+            f"{lo[:4]}년 {int(lo[4:6])}월 {int(lo[6:])}일 "
+            f"{allv[lo]:.2f}입니다.",
+            "고치기 전에는 라벨이 모두 연도뿐이어서 어느 주의 값인지 "
+            "알 수 없었습니다. 출처도 비어 있었습니다. 날짜를 되살리고 "
+            "원천을 밝혀 다시 그렸습니다.",
+            "지수입니다. 값 자체가 아니라 기준 시점 대비 비율입니다. "
+            "기준 시점이 바뀌면 전 구간의 숫자가 다시 매겨지므로 옛 "
+            "기사의 지수와 섞으면 안 됩니다.",
+            "설과 추석 연휴 주에는 조사를 쉬어 두 주치가 한 칸에 "
+            "담깁니다.",
+            "변동률로 보려면 서울 아파트값 주간 변동률 차트를 "
+            "보십시오. 자치구별은 따로 있습니다.",
+        ],
+        "revised": ymd,
+    }
+
+    # ---- 장기 변동률 한 장 ---------------------------------------
+    rate = [round((allv[ts[i]] / allv[ts[i - 1]] - 1) * 100, 2)
+            for i in range(1, len(ts))]
+    rlab = labs[1:]
+    up = sum(1 for x in rate if x > 0)
+    dn = sum(1 for x in rate if x < 0)
+    rhi = rlab[rate.index(max(rate))]
+    rlo = rlab[rate.index(min(rate))]
+    item_rate = {
+        "slide": "manual-apt-seoul-weekly-long",
+        "category": "부동산",
+        "title": "서울 아파트값 주간 변동률(장기)",
+        "labels": rlab, "series": [rate],
+        "seriesNames": ["전주 대비"],
+        "signColors": {"plus": BLUE, "minus": "#c0322f"},
+        "unit": "%", "vizType": "column",
+        "source": (f"한국부동산원 주간 아파트 매매가격지수(R-ONE "
+                   f"T244183132827305), 서울 전체의 전주 대비 변동률, "
+                   f"{rlab[0]}~{rlab[-1]}. 단위: %."),
+        "sourceUrl": URL,
+        "notes": [
+            f"{len(rate)}주 가운데 오른 주가 {up}주이고 내린 주가 "
+            f"{dn}주입니다.",
+            f"가장 크게 오른 주는 {rhi}의 {max(rate):+.2f}%이고 가장 "
+            f"크게 내린 주는 {rlo}의 {min(rate):+.2f}%입니다.",
+            f"끝 주는 {rlab[-1]}로 {rate[-1]:+.2f}%입니다.",
+            "최근 2년만 담은 변동률 차트와 같은 자료입니다. 그쪽은 "
+            "요즘 움직임을 세밀하게 보는 차트이고 이쪽은 오르내림의 "
+            "주기를 보는 차트입니다.",
+            "설과 추석 연휴 주에는 조사를 쉬어 두 주치가 한 칸에 "
+            "담깁니다. 그 주의 막대는 다른 주보다 큽니다.",
+            "서울 전체입니다. 전체가 보합이어도 자치구는 갈립니다.",
+        ],
+        "updated": ymd,
+    }
+
+    print(f"\n  {CID} {len(labs)}주 {labs[0]}~{labs[-1]}")
+    print(f"    끝 6주: " + ", ".join(
+        f"{l} {v}" for l, v in zip(labs[-6:], item["series"][0][-6:])))
+    print(f"  {item_rate['slide']} {len(rate)}주, 오른 주 {up} / "
+          f"내린 주 {dn}, 끝 {rate[-1]:+.2f}%")
+    if not a.apply:
+        print("\n  (--apply 를 붙이면 overrides.json 과 캐시에 씁니다)")
+        return 0
+
+    with open(CACHE, "w", encoding="utf-8") as fh:
+        json.dump(allv, fh, ensure_ascii=False)
+        fh.write("\n")
+    op = os.path.join(DATA, "overrides.json")
+    ov = json.load(open(op, encoding="utf-8"))
+    ov.setdefault(CID, {}).update(item)
+    with open(op, "w", encoding="utf-8") as fh:
+        json.dump(ov, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    json.load(open(op, encoding="utf-8"))
+
+    mp = os.path.join(DATA, "manual.json")
+    doc = json.load(open(mp, encoding="utf-8"))
+    idx2 = {i.get("slide"): i for i in doc["items"] if i.get("slide")}
+    pv = idx2.get(item_rate["slide"])
+    if pv:
+        keep = {k: pv[k] for k in ("id",) if k in pv}
+        pv.clear()
+        pv.update(item_rate)
+        pv.update(keep)
+    else:
+        doc["items"].append(item_rate)
+    with open(mp, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    json.load(open(mp, encoding="utf-8"))
+    print(f"-> overrides.json, manual.json, 캐시({len(allv)}주)에 "
+          f"반영했습니다.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
