@@ -9,6 +9,7 @@
 한쪽만 갱신돼 어긋난다.
 
   소득 1분위와 10분위 소득 격차
+  소득 1분위와 10분위 가처분소득 격차
   소득 1분위와 10분위 자산 격차
   소득 배율과 자산 배율
   자산 배율과 순자산 배율
@@ -60,6 +61,7 @@ S_INC, S_AST, S_GINI = ("manual-hfcs-income-gap", "manual-hfcs-asset-gap",
                         "manual-networth-gini")
 S_MULT = "manual-hfcs-multiple"
 S_NETM = "manual-hfcs-net-multiple"
+S_DSP, S_DSPM = "manual-hfcs-dsp-gap", "manual-hfcs-dsp-multiple"
 
 
 def envkey(k):
@@ -107,20 +109,22 @@ def main():
 
     rows = kosis(key, T_MAIN, {"itmId": "T01", "objL1": "A0100",
                                "objL2": "B011+B020",
-                               "objL3": "C04+C05+C08"})
+                               "objL3": "C04+C0401+C05+C08"})
     tab = {}
     for r in rows:
         tab.setdefault(r["C3_NM"], {}).setdefault(r["C2_NM"], {})[r["PRD_DE"]] \
             = float(r["DT"])
     inc, ast = tab.get("경상소득(전년도)", {}), tab.get("자산", {})
     net = tab.get("순자산액", {})
-    if not inc or not ast or not net:
+    dsp = tab.get("처분가능소득(전년도)", {})
+    if not inc or not ast or not net or not dsp:
         print(f"  검산 실패: 표에서 소득 또는 자산을 못 찾았다 "
               f"{list(tab)}")
         return 1
     lo, hi = "소득 1분위", "소득 10분위"
     ys = sorted(set(inc[lo]) & set(inc[hi]) & set(ast[lo]) & set(ast[hi])
-                & set(net[lo]) & set(net[hi]))
+                & set(net[lo]) & set(net[hi])
+                & set(dsp[lo]) & set(dsp[hi]))
     print(f"    {T_MAIN} {len(ys)}해 {ys[0]}~{ys[-1]}")
 
     g_new = {r["PRD_DE"]: float(r["DT"]) for r in
@@ -145,7 +149,8 @@ def main():
 
     # ---- 검산 2. 10분위가 늘 1분위보다 큰가 ----------------------
     bad = [(y, k) for y in ys
-           for k, s in (("소득", inc), ("자산", ast), ("순자산", net))
+           for k, s in (("소득", inc), ("가처분", dsp), ("자산", ast),
+                        ("순자산", net))
            if s[hi][y] <= s[lo][y]]
     if bad:
         print(f"  검산 실패: 10분위가 1분위보다 크지 않은 해가 있다 {bad}")
@@ -316,6 +321,68 @@ def main():
         "updated": ymd,
     }
 
+    # ---- 가처분소득 두 장 ----------------------------------------
+    # 경상소득은 세금과 사회보험료를 떼기 전이다. 뗀 뒤로 보면 격차가
+    # 얼마나 줄어드는지가 재분배의 크기다.
+    m_dsp = [round(dsp[hi][y] / dsp[lo][y], 1) for y in ys]
+    m_inc2 = [round(inc[hi][y] / inc[lo][y], 1) for y in ys]
+    cut = m_inc2[-1] - m_dsp[-1]
+    item_dsp = {
+        "slide": S_DSP, "category": "젠더와 격차",
+        "title": "소득 1분위와 10분위의 가처분소득 격차",
+        "labels": ys,
+        "series": [[round(dsp[hi][y]) for y in ys],
+                   [round(dsp[lo][y]) for y in ys]],
+        "seriesNames": ["소득 10분위", "소득 1분위"],
+        "seriesColors": [TOP, BOT],
+        "unit": "만 원", "vizType": "line",
+        "source": (f"국가데이터처 가계금융복지조사 소득10분위별 자산, 부채, "
+                   f"소득 현황(KOSIS {ORG}/{T_MAIN}). 전가구 평균 "
+                   f"처분가능소득, 조사 연도 기준 {y0}~{y1}년. 단위: 만 원."),
+        "sourceUrl": U + T_MAIN,
+        "notes": [
+            f"{y1}년 10분위는 {round(dsp[hi][y1]):,}만 원이고 1분위는 "
+            f"{round(dsp[lo][y1]):,}만 원입니다. {m_dsp[-1]}배입니다. "
+            f"{y0}년에는 {m_dsp[0]}배였습니다.",
+            f"세금과 사회보험료를 떼기 전인 경상소득으로 보면 같은 해가 "
+            f"{m_inc2[-1]}배입니다. 떼고 나면 {m_dsp[-1]}배로 "
+            f"{cut:.1f}포인트 줄어듭니다.",
+            f"{y1}년 비소비지출은 1분위가 "
+            f"{round(inc[lo][y1] - dsp[lo][y1]):,}만 원이고 10분위가 "
+            f"{round(inc[hi][y1] - dsp[hi][y1]):,}만 원입니다.",
+            "처분가능소득은 경상소득에서 세금과 사회보험료 같은 "
+            "비소비지출을 뺀 돈입니다. 실제로 쓸 수 있는 돈입니다.",
+        ] + common,
+        "updated": ymd,
+    }
+    item_dspm = {
+        "slide": S_DSPM, "category": "젠더와 격차",
+        "title": "경상소득 배율과 가처분소득 배율",
+        "labels": ys,
+        "series": [m_inc2, m_dsp],
+        "seriesNames": ["경상소득(세전)", "가처분소득(세후)"],
+        "seriesColors": ["#c0322f", "#2a5ca8"],
+        "unit": "배", "vizType": "line",
+        "source": (f"국가데이터처 가계금융복지조사 소득10분위별 자산, 부채, "
+                   f"소득 현황(KOSIS {ORG}/{T_MAIN}). 소득 10분위의 전가구 "
+                   f"평균을 1분위로 나눈 값, 조사 연도 기준 {y0}~{y1}년. "
+                   f"단위: 배."),
+        "sourceUrl": U + T_MAIN,
+        "notes": [
+            f"{y1}년 경상소득은 {m_inc2[-1]}배이고 가처분소득은 "
+            f"{m_dsp[-1]}배입니다. 두 선의 간격 {cut:.1f}포인트가 세금과 "
+            f"사회보험료가 줄인 몫입니다.",
+            f"{y0}년에는 {m_inc2[0]}배와 {m_dsp[0]}배로 간격이 "
+            f"{m_inc2[0] - m_dsp[0]:.1f}포인트였습니다.",
+            "소득 5분위 배율 차트와 다릅니다. 그쪽은 균등화 소득으로 "
+            "다섯 분위를 견주고 여기는 가구 소득으로 열 분위를 "
+            "견줍니다. 숫자를 섞으면 안 됩니다.",
+            "가구원 수를 맞추지 않은 가구 단위 금액입니다. 1분위에 "
+            "1인 가구가 많아 균등화 기준보다 격차가 크게 나옵니다.",
+        ] + common,
+        "updated": ymd,
+    }
+
     item_gini = {
         "slide": S_GINI, "category": "젠더와 격차",
         "title": "순자산 지니계수",
@@ -350,7 +417,8 @@ def main():
         "updated": ymd,
     }
 
-    for it in (item_inc, item_ast, item_mult, item_netm, item_gini):
+    for it in (item_inc, item_dsp, item_ast, item_mult, item_netm,
+               item_dspm, item_gini):
         print(f"\n  {it['slide']} {len(it['labels'])}점 "
               f"{it['labels'][0]}~{it['labels'][-1]}")
         for s, nm in zip(it["series"], it["seriesNames"]):
@@ -363,7 +431,8 @@ def main():
     mp = os.path.join(DATA, "manual.json")
     doc = json.load(open(mp, encoding="utf-8"))
     idx = {i.get("slide"): i for i in doc["items"] if i.get("slide")}
-    for it in (item_inc, item_ast, item_mult, item_netm, item_gini):
+    for it in (item_inc, item_dsp, item_ast, item_mult, item_netm,
+               item_dspm, item_gini):
         prev = idx.get(it["slide"])
         if prev:
             keep = {k: prev[k] for k in ("id",) if k in prev}
