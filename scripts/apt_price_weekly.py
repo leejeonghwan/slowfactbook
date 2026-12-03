@@ -45,6 +45,8 @@
   범위를 벗어나면 축이나 코드가 어긋난 것이다.
 """
 import argparse
+import concurrent.futures as _cf
+import subprocess as _sp
 import datetime
 import json
 import os
@@ -59,6 +61,28 @@ DATA = os.path.join(ROOT, "data")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 ORG = "408"
+
+# ---- 한국부동산원 R-ONE ------------------------------------------
+# KOSIS 는 부동산원 발표보다 며칠 늦는다. 목요일에 나온 주가 KOSIS 에
+# 뜨기 전까지는 비어 보인다. 그래서 KOSIS 로 과거 전체를 받고, 그보다
+# 최근 주가 R-ONE 에 있으면 거기서 받아 이어 붙인다.
+#
+# 두 자료가 같은 계열인지 검산 6이 본다. 2026년 11월 23일 서울 전체가
+# KOSIS 103.3217978, R-ONE 103.321797841861 로 같았다.
+#
+# 인증키 없이도 부른다. 키가 없으면 한 번에 5건까지만 오므로 지역을
+# 하나씩, 주를 다섯 주씩 끊어 부른다. 지역 26곳이라 호출이 26번이다.
+RONE = ("https://www.reb.or.kr/r-one/openapi/SttsApiTblData.do"
+        "?STATBL_ID=T244183132827305&DTACYCLE_CD=WK&ITM_ID=10001")
+RGU = {"종로구": 50043, "중구": 50044, "용산구": 50045, "성동구": 50047,
+       "광진구": 50048, "동대문구": 50049, "중랑구": 50050,
+       "성북구": 50051, "강북구": 50052, "도봉구": 50053,
+       "노원구": 50054, "은평구": 50056, "서대문구": 50057,
+       "마포구": 50058, "양천구": 50060, "강서구": 50061,
+       "구로구": 50062, "금천구": 50063, "영등포구": 50064,
+       "동작구": 50065, "관악구": 50066, "서초구": 50067,
+       "강남구": 50068, "송파구": 50069, "강동구": 50070}
+RSEOUL = 50008
 BASE = "DT_304004_WEEK_002_"
 SEOUL = "a7"
 # (코드, 차트에 쓸 이름). KOSIS 이름에는 '구'가 빠져 있다.
@@ -136,6 +160,57 @@ def newest(key):
     return best[0]
 
 
+def rone_one(cls, wks):
+    """{시점(YYYYMMDD): 값}. 못 받으면 빈 사전."""
+    u = f"{RONE}&START_WRTTIME={wks[0]}&END_WRTTIME={wks[-1]}&Type=json"
+    try:
+        r = _sp.run(["curl", "-sSL", "--max-time", "30",
+                     u + f"&CLS_ID={cls}"],
+                    capture_output=True, text=True, timeout=45)
+        d = json.loads(r.stdout)
+        blk = d.get("SttsApiTblData")
+        if not blk or len(blk) < 2:
+            return {}
+        out = {}
+        for x in blk[1].get("row", []):
+            t = str(x.get("WRTTIME_DESC", "")).replace("-", "")
+            if len(t) == 8 and x.get("DTA_VAL") is not None:
+                out[t] = float(x["DTA_VAL"])
+        return out
+    except Exception:                                # noqa: BLE001
+        return {}
+
+
+def rone_weeks(after):
+    """KOSIS 마지막 주 다음부터 R-ONE 이 가진 주를 찾는다.
+
+    주차 번호(YYYYWW)와 날짜의 대응을 모르므로 서울 전체를 한 주씩
+    찔러 보고 WRTTIME_DESC 로 날짜를 읽는다. 다섯 주면 넉넉하다.
+    """
+    y = int(after[:4])
+    found = {}
+    cand = [f"{y}{w:02d}" for w in range(1, 54)] + \
+           [f"{y + 1}{w:02d}" for w in range(1, 6)]
+    # 전부 찔러 볼 필요는 없다. 마지막 주의 주차를 먼저 찾는다.
+    base = None
+    with _cf.ThreadPoolExecutor(max_workers=12) as ex:
+        for wk, got in zip(cand, ex.map(
+                lambda w: rone_one(RSEOUL, [w]), cand)):
+            if after in got:
+                base = cand.index(wk)
+                break
+    if base is None:
+        return None, []
+    nxt = cand[base + 1:base + 6]
+    with _cf.ThreadPoolExecutor(max_workers=6) as ex:
+        for wk, got in zip(nxt, ex.map(
+                lambda w: rone_one(RSEOUL, [w]), nxt)):
+            for t in got:
+                if t > after:
+                    found[t] = wk
+    return cand[base], sorted(found.items())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -148,6 +223,51 @@ def main():
 
     tbl = newest(key)
     v = pull(key, tbl, [c for c, _ in GU] + [SEOUL])
+
+    # ---- R-ONE 으로 뒤를 잇는다 ----------------------------------
+    kend = max(w for c, _ in GU for w in v.get(c, {}))
+    kwk, newer = rone_weeks(kend)
+    if newer:
+        wmap = {t: wk for t, wk in newer}
+        # KOSIS 의 마지막 주까지 함께 받아 두 자료가 같은지 본다.
+        wks = sorted({kwk} | set(wmap.values()))
+        tgt = {**{n: c for n, c in RGU.items()}, "__seoul__": RSEOUL}
+        name2code = {n: c for c, n in GU}
+        with _cf.ThreadPoolExecutor(max_workers=10) as ex:
+            got = dict(zip(tgt, ex.map(lambda c: rone_one(c, wks),
+                                       tgt.values())))
+        # 검산 6. 겹치는 주에서 두 자료가 같은가
+        same, gaps = 0, []
+        for n, c in RGU.items():
+            kc = name2code.get(n)
+            if not kc:
+                continue
+            for t, val in (got.get(n) or {}).items():
+                if t not in v.get(kc, {}):
+                    continue
+                same += 1
+                if abs(v[kc][t] - val) > 0.0005:
+                    gaps.append((n, t, v[kc][t], val))
+        if gaps or same < 20:
+            print(f"  검산 실패: KOSIS 와 R-ONE 이 겹치는 주에서 다르다 "
+                  f"(대조 {same}칸, 어긋남 {len(gaps)}칸) {gaps[:4]}. "
+                  f"이어 붙일 수 없다")
+            return 1
+        for n, c in RGU.items():
+            kc = name2code.get(n)
+            if kc and got.get(n):
+                for t, val in got[n].items():
+                    if t > kend:
+                        v.setdefault(kc, {})[t] = val
+        if got.get("__seoul__"):
+            for t, val in got["__seoul__"].items():
+                if t > kend:
+                    v.setdefault(SEOUL, {})[t] = val
+        added = sorted({t for t, _ in newer})
+        print(f"    R-ONE 으로 {len(added)}주 보탬 {added} "
+              f"(KOSIS 는 {kend}까지, 겹치는 주 {same}칸 일치)")
+    else:
+        print(f"    R-ONE 에 KOSIS({kend}) 보다 새 주가 없다")
 
     # 검산 1. 자치구가 다 왔는가
     miss = [n for c, n in GU if not v.get(c)]
