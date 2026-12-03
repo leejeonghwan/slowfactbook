@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""소득 10분위별 가처분소득 증감률과 공적이전소득 증감률.
+"""소득 10분위별 분기 소득, 그리고 가처분소득과 공적이전소득 증감률.
 
   python3 scripts/decile_income_change.py            # 미리보기
   python3 scripts/decile_income_change.py --apply
@@ -8,7 +8,8 @@
 표는 DT_1L9U104 소득10분위별 가구당 가계수지(전국, 1인이상, 명목).
   itmId  T110 전체가구
   objL1  D01 1분위 … D10 10분위, D00 전체 평균
-  objL2  Y1 처분가능소득, B2 경상소득, B7 이전소득, B701 공적이전소득
+  objL2  A 소득, Y1 처분가능소득, B2 경상소득, B7 이전소득,
+         B701 공적이전소득
 
 무엇을 그리는가.
   가장 최근 분기를 한 해 전 같은 분기와 견준 증감률이다. 분기 소득은
@@ -49,6 +50,10 @@ KEY = [f"{i}분위" for i in range(1, 11)] + ["전체  평균"]   # 표의 이�
 UP, DN = "#2a5ca8", "#c0322f"
 
 S_DSP, S_PUB = "manual-decile-dsp-chg", "manual-decile-pub-chg"
+S_LVL = "manual-decile-income-q"
+# 1분위 파랑에서 10분위 주황으로. 5분위 차트(c2438)의 색을 열로 늘렸다.
+SHADE10 = ["#2a5ca8", "#416fb4", "#5b8bc9", "#7ba3d2", "#9b9b9b",
+           "#b5a98a", "#d0b178", "#e0a765", "#e8945a", "#e8820c"]
 
 
 def envkey(k):
@@ -66,7 +71,7 @@ def envkey(k):
 def kosis(key, tries=3):
     q = {"method": "getList", "apiKey": key, "format": "json", "jsonVD": "Y",
          "orgId": ORG, "tblId": TBL, "itmId": "T110+",
-         "objL1": "+".join(D) + "+", "objL2": "Y1+B2+B7+B701+",
+         "objL1": "+".join(D) + "+", "objL2": "A+Y1+B2+B7+B701+",
          "prdSe": "Q", "startPrdDe": "201901", "endPrdDe": "209904"}
     u = ("https://kosis.kr/openapi/Param/statisticsParameterData.do?"
          + urllib.parse.urlencode(q, safe="+"))
@@ -104,8 +109,9 @@ def main():
     ymd = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
 
     tab = kosis(key)
-    DSP, PUB, INC = "처분가능소득", "공적이전소득", "경상소득"
-    for nm in (DSP, PUB, INC):
+    DSP, PUB, INC, LVL = ("처분가능소득", "공적이전소득", "경상소득",
+                          "소득")
+    for nm in (DSP, PUB, INC, LVL):
         if nm not in tab:
             print(f"  검산 실패: '{nm}' 이 없다 {list(tab)}")
             return 1
@@ -172,12 +178,47 @@ def main():
         "맞추지 않은 값이라 균등화 소득과 다릅니다.",
     ]
 
+    # ---- 분기 소득 수준 한 장 ------------------------------------
+    qlabs = [f"{q[:4]}-Q{int(q[4:])}" for q in qs]
+    lvl = [[round(tab[LVL][k][q] / 10000, 1) for q in qs] for k in KEY[:10]]
+    it_lvl = {
+        "slide": S_LVL, "category": "젠더와 격차",
+        "title": "소득 10분위별 가구 월평균 소득",
+        "labels": qlabs,
+        "series": lvl,
+        "seriesNames": NAME[:10],
+        "seriesColors": SHADE10,
+        "unit": "만 원", "vizType": "line",
+        "source": (f"국가데이터처 가계동향조사 소득10분위별 가구당 "
+                   f"가계수지(KOSIS {ORG}/{TBL}). 전국 1인 이상 가구의 "
+                   f"월평균 명목 소득, {qlabs[0]}~{qlabs[-1]}. "
+                   f"단위: 만 원."),
+        "sourceUrl": URL,
+        "notes": [
+            f"{lab} 1분위는 월 {lvl[0][-1]:,}만 원이고 10분위는 "
+            f"{lvl[9][-1]:,}만 원입니다. {lvl[9][-1] / lvl[0][-1]:.1f}"
+            f"배입니다.",
+            f"{qlabs[0]}에는 {lvl[0][0]:,}만 원과 {lvl[9][0]:,}만 "
+            f"원으로 {lvl[9][0] / lvl[0][0]:.1f}배였습니다.",
+            "분기마다 톱니처럼 오르내립니다. 상여금이 들어오는 분기와 "
+            "그렇지 않은 분기가 다르기 때문입니다. 추세를 보려면 같은 "
+            "분기끼리 견줘야 합니다.",
+            "명목입니다. 물가를 빼지 않았습니다. 이 표의 실질 판은 "
+            "5분위까지만 있습니다.",
+            "소득 5분위별 차트와 숫자를 섞으면 안 됩니다. 다섯으로 "
+            "나눈 1분위와 열로 나눈 1분위는 다른 집단입니다.",
+            "경상소득에 비경상소득을 더한 소득 전체입니다. 가구당 "
+            "월평균이고 가구원 수를 맞추지 않았습니다.",
+        ],
+        "updated": ymd,
+    }
+
     it_dsp = {
         "slide": S_DSP, "category": "젠더와 격차",
         "title": "소득 10분위별 가처분소득 증감률",
         "labels": NAME, "series": [c_dsp],
         "seriesNames": [f"{lab0} 대비"],
-        "signColors": [UP, DN],
+        "signColors": {"plus": UP, "minus": DN},
         "unit": "%", "vizType": "column",
         "source": (f"국가데이터처 가계동향조사 소득10분위별 가구당 "
                    f"가계수지(KOSIS {ORG}/{TBL}, 명목). 가구당 월평균 "
@@ -204,7 +245,7 @@ def main():
         "title": "소득 10분위별 공적이전소득 증감률",
         "labels": NAME, "series": [c_pub],
         "seriesNames": [f"{lab0} 대비"],
-        "signColors": [UP, DN],
+        "signColors": {"plus": UP, "minus": DN},
         "unit": "%", "vizType": "column",
         "source": (f"국가데이터처 가계동향조사 소득10분위별 가구당 "
                    f"가계수지(KOSIS {ORG}/{TBL}, 명목). 가구당 월평균 "
@@ -231,6 +272,9 @@ def main():
         "updated": ymd,
     }
 
+    print(f"\n  {it_lvl['slide']} {it_lvl['title']} "
+          f"{len(qlabs)}점 {qlabs[0]}~{qlabs[-1]}")
+    print(f"    1분위 {lvl[0][-1]:,} / 10분위 {lvl[9][-1]:,}")
     for it in (it_dsp, it_pub):
         print(f"\n  {it['slide']} {it['title']}")
         print("    " + ", ".join(f"{n} {v}" for n, v in
@@ -244,7 +288,7 @@ def main():
     mp = os.path.join(DATA, "manual.json")
     doc = json.load(open(mp, encoding="utf-8"))
     idx = {i.get("slide"): i for i in doc["items"] if i.get("slide")}
-    for it in (it_dsp, it_pub):
+    for it in (it_lvl, it_dsp, it_pub):
         prev = idx.get(it["slide"])
         if prev:
             keep = {k: prev[k] for k in ("id",) if k in prev}
