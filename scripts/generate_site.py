@@ -1199,7 +1199,7 @@ function pngCard(){
     if(line)out.push(line);
     return out;
   }
-  const titleLines=wrap(dot(it.title||""),F(28,700));
+  const titleLines=wrap(dot(it.title||""),F(40,700));
   const metaLines=wrap((document.getElementById("meta").textContent||"").trim(),F(13));
   // 범례는 화면에 그려진 것을 그대로 읽는다. 꺼 둔 계열의 흐린 상태까지 따라간다.
   mm.font=F(13);
@@ -1218,9 +1218,9 @@ function pngCard(){
   if(row.length)rows.push({items:row,w:rw});
 
   // 글자가 차지하는 높이를 먼저 셈하고, 16:9 에서 남는 만큼을 그래프에 준다.
-  const titleH=36*k,metaH=19*k,lgH=21*k,footH=18*k;
+  const titleH=51*k,metaH=19*k,lgH=21*k,footH=18*k;
   const chrome=pad+titleLines.length*titleH+2*k+metaLines.length*metaH
-        +(rows.length?6*k+rows.length*lgH:0)+6*k+6*k+1+12*k
+        +6*k+(rows.length?6*k+rows.length*lgH:0)+6*k+6*k+1+12*k
         +footH*0.74+PNG_PADB*k;
   let ch=Math.max(PNG_MINH*k,Math.round(PNG_W*k/PNG_RATIO-chrome));
   // 가로 막대는 항목이 많으면 비율을 깨고 세로로 늘린다. 안 그러면 막대가 뭉개진다.
@@ -1235,9 +1235,9 @@ function pngCard(){
   const x=cv.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,W,H);
   let y=pad;
-  x.font=F(28,700);x.fillStyle="#1a1a1a";
+  x.font=F(40,700);x.fillStyle="#1a1a1a";
   for(const l of titleLines){y+=titleH*0.78;x.fillText(l,pad,y);y+=titleH*0.22;}
-  y+=2*k;
+  y+=8*k;
   x.font=F(13);x.fillStyle="#8c8c8c";
   for(const l of metaLines){y+=metaH*0.75;x.fillText(l,pad,y);y+=metaH*0.25;}
   if(rows.length){
