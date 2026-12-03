@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""주간 아파트 매매가격지수 — 서울 자치구별(c0710, c0712).
+"""주간 아파트 매매가격지수 — 서울 자치구별(c0710, c0712)과 변동률 두 장.
 
   python3 scripts/apt_price_weekly.py            # 미리보기
   python3 scripts/apt_price_weekly.py --apply
@@ -268,7 +268,88 @@ def main():
         },
     }
 
+    # ---- 변동률 두 장 --------------------------------------------
+    # 지수만 보면 기울기가 완만해지는 것이 눈에 잘 안 띈다. 주간
+    # 변동률로 바꾸면 상승이 멎는 자리가 바로 보인다.
+    sv = v.get(SEOUL, {})
+    sw = [w for w in full if w in sv]
+    RECENT = 104                       # 최근 2년만. 전 구간은 막대가 뭉갠다.
+    use = sw[-(RECENT + 1):]
+    chg = [round((sv[use[i]] / sv[use[i - 1]] - 1) * 100, 2)
+           for i in range(1, len(use))]
+    clab = [f"{w[2:4]}.{w[4:6]}.{w[6:]}" for w in use[1:]]
+    last, prev = full[-1], full[-2]
+    gu = sorted(((n, round((v[c][last] / v[c][prev] - 1) * 100, 2))
+                 for c, n in GU), key=lambda t: t[1])
+    down = [n for n, x in gu if x < 0]
+    flat = [n for n, x in gu if abs(x) < 0.005]
+    wlab = f"{last[:4]}년 {int(last[4:6])}월 {int(last[6:])}일"
+
+    # 검산 5. 변동률이 상식 범위인가
+    wild = [(c, x) for c, x in zip(clab, chg) if abs(x) > 3]
+    if wild:
+        print(f"  검산 실패: 주간 변동률이 터무니없다 {wild[:4]}")
+        return 1
+    print(f"    검산 통과: 최근 {len(chg)}주 변동률이 모두 ±3% 안 "
+          f"(끝 주 {chg[-1]:+.2f}%)")
+
+    mitems = [
+        {"slide": "manual-apt-seoul-weekly",
+         "category": "부동산",
+         "title": "서울 아파트값 주간 변동률",
+         "labels": clab, "series": [chg],
+         "seriesNames": ["전주 대비"],
+         "signColors": {"plus": "#2a5ca8", "minus": "#c0322f"},
+         "unit": "%", "vizType": "column",
+         "source": (f"한국부동산원 주간 아파트 매매가격지수"
+                    f"(KOSIS {ORG}/{tbl}). 서울 전체, 전주 대비 변동률, "
+                    f"최근 {len(chg)}주. 단위: %."),
+         "sourceUrl": url,
+         "notes": [
+             f"끝 주인 {wlab}는 {chg[-1]:+.2f}%입니다. 넉 주 전에는 "
+             f"{chg[-5]:+.2f}%, 석 달 전에는 {chg[-13]:+.2f}%였습니다.",
+             "지수 차트로는 기울기가 완만해지는 것이 잘 보이지 "
+             "않습니다. 변동률로 바꾸면 상승이 멎는 자리가 드러납니다.",
+             "전주 대비입니다. 한 주치 변화라 작은 숫자로 보이지만 "
+             "0.1%가 한 해로는 5%가 넘습니다.",
+             "설과 추석 연휴 주에는 조사를 쉬어 두 주치가 한 칸에 "
+             "담깁니다. 그 주의 막대는 다른 주보다 큽니다.",
+             "서울 전체 지수는 자치구를 가중평균한 값입니다. 전체가 "
+             "보합이어도 안에서는 오르는 구와 내리는 구가 갈릴 수 "
+             "있습니다.",
+         ],
+         "updated": ymd},
+        {"slide": "manual-apt-gu-weekly",
+         "category": "부동산",
+         "title": "서울 자치구별 아파트값 주간 변동률",
+         "labels": [n for n, _ in gu], "series": [[x for _, x in gu]],
+         "seriesNames": [wlab],
+         "signColors": {"plus": "#2a5ca8", "minus": "#c0322f"},
+         "unit": "%", "vizType": "bar",
+         "source": (f"한국부동산원 주간 아파트 매매가격지수"
+                    f"(KOSIS {ORG}/{tbl}). 자치구별 전주 대비 변동률, "
+                    f"{wlab} 기준. 단위: %."),
+         "sourceUrl": url,
+         "notes": [
+             (f"{wlab} 기준입니다. 내린 곳이 {len(down)}곳이고 "
+              f"가장 많이 내린 곳은 {gu[0][0]} {gu[0][1]:+.2f}%, "
+              f"가장 많이 오른 곳은 {gu[-1][0]} {gu[-1][1]:+.2f}%"
+              f"입니다."),
+             (("내린 곳은 " + ", ".join(down) + "입니다.")
+              if down else "내린 곳이 없습니다."),
+             "서울 전체가 보합이어도 안에서는 갈립니다. 한 주치 "
+             "숫자라 다음 주에 뒤집힐 수 있으니 추세로 읽으려면 몇 "
+             "주를 이어 봐야 합니다.",
+             "같은 구 안에서도 단지에 따라 다릅니다. 자치구 지수는 "
+             "표본 단지를 가중평균한 값입니다.",
+         ],
+         "updated": ymd},
+    ]
+
     print()
+    print(f"  manual-apt-seoul-weekly {len(chg)}주, 끝 {chg[-1]:+.2f}%")
+    print(f"  manual-apt-gu-weekly 25구, 하락 {len(down)}곳 "
+          f"({gu[0][0]} {gu[0][1]:+.2f}% ~ {gu[-1][0]} {gu[-1][1]:+.2f}%)")
     for cid, x in out.items():
         print(f"  {cid} {len(x['seriesNames'])}계열 {len(x['labels'])}주 "
               f"{x['labels'][0]}~{x['labels'][-1]}")
@@ -285,7 +366,25 @@ def main():
         json.dump(o, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
     json.load(open(ovp, encoding="utf-8"))
-    print(f"-> data/overrides.json 에 {len(out)}장을 반영했습니다.")
+
+    mp = os.path.join(DATA, "manual.json")
+    doc = json.load(open(mp, encoding="utf-8"))
+    idx = {i.get("slide"): i for i in doc["items"] if i.get("slide")}
+    for it in mitems:
+        prev2 = idx.get(it["slide"])
+        if prev2:
+            keep = {k: prev2[k] for k in ("id",) if k in prev2}
+            prev2.clear()
+            prev2.update(it)
+            prev2.update(keep)
+        else:
+            doc["items"].append(it)
+    with open(mp, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    json.load(open(mp, encoding="utf-8"))
+    print(f"-> overrides.json 에 {len(out)}장, manual.json 에 "
+          f"{len(mitems)}장을 반영했습니다.")
     return 0
 
 
