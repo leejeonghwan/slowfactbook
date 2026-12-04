@@ -83,6 +83,12 @@ RGU = {"종로구": 50043, "중구": 50044, "용산구": 50045, "성동구": 500
        "동작구": 50065, "관악구": 50066, "서초구": 50067,
        "강남구": 50068, "송파구": 50069, "강동구": 50070}
 RSEOUL = 50008
+# R-ONE 으로 보탠 주를 쟁여 둔다. 깃허브 액션 환경에서 부동산원 호출이
+# 막히면 KOSIS 만 남아 최신 주가 사라지는데, 캐시가 있으면 그 주를
+# 지킨다. 실제로 그 일이 있었다. 2026년 12월 4일 액션이 11월 30일을
+# 지우고 11월 23일까지로 되돌렸다.
+#   {"20261130": {"종로구": 105.4, ..., "__seoul__": 103.3}}
+RCACHE = "rone_gu.json"
 BASE = "DT_304004_WEEK_002_"
 SEOUL = "a7"
 # (코드, 차트에 쓸 이름). KOSIS 이름에는 '구'가 빠져 있다.
@@ -226,6 +232,14 @@ def main():
 
     # ---- R-ONE 으로 뒤를 잇는다 ----------------------------------
     kend = max(w for c, _ in GU for w in v.get(c, {}))
+    rcp = os.path.join(DATA, RCACHE)
+    rcache = {}
+    if os.path.exists(rcp):
+        try:
+            rcache = json.load(open(rcp, encoding="utf-8"))
+        except Exception:                            # noqa: BLE001
+            rcache = {}
+
     kwk, newer = rone_weeks(kend)
     if newer:
         wmap = {t: wk for t, wk in newer}
@@ -259,15 +273,37 @@ def main():
                 for t, val in got[n].items():
                     if t > kend:
                         v.setdefault(kc, {})[t] = val
+                        rcache.setdefault(t, {})[n] = val
         if got.get("__seoul__"):
             for t, val in got["__seoul__"].items():
                 if t > kend:
                     v.setdefault(SEOUL, {})[t] = val
+                    rcache.setdefault(t, {})["__seoul__"] = val
         added = sorted({t for t, _ in newer})
         print(f"    R-ONE 으로 {len(added)}주 보탬 {added} "
               f"(KOSIS 는 {kend}까지, 겹치는 주 {same}칸 일치)")
     else:
-        print(f"    R-ONE 에 KOSIS({kend}) 보다 새 주가 없다")
+        # R-ONE 을 부르지 못했거나 새 주가 없다. 캐시에 KOSIS 보다
+        # 새 주가 있으면 그걸로 메운다.
+        name2code = {n: c for c, n in GU}
+        used = []
+        for t in sorted(rcache):
+            if t <= kend:
+                continue
+            row = rcache[t]
+            if not all(n in row for n in RGU):
+                continue
+            for n, val in row.items():
+                if n == "__seoul__":
+                    v.setdefault(SEOUL, {})[t] = val
+                elif name2code.get(n):
+                    v.setdefault(name2code[n], {})[t] = val
+            used.append(t)
+        if used:
+            print(f"    R-ONE 을 부르지 못했다. 캐시로 {len(used)}주 "
+                  f"메움 {used} (KOSIS 는 {kend}까지)")
+        else:
+            print(f"    R-ONE 에 KOSIS({kend}) 보다 새 주가 없다")
 
     # 검산 1. 자치구가 다 왔는가
     miss = [n for c, n in GU if not v.get(c)]
@@ -476,6 +512,13 @@ def main():
     if not a.apply:
         print("\n  (--apply 를 붙이면 data/overrides.json 에 씁니다)")
         return 0
+
+    if rcache:
+        # 캐시는 최근 열두 주만 남긴다. KOSIS 가 따라잡으면 쓸모가 없다.
+        keep = dict(sorted(rcache.items())[-12:])
+        with open(rcp, "w", encoding="utf-8") as fh:
+            json.dump(keep, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
 
     ovp = os.path.join(DATA, "overrides.json")
     o = json.load(open(ovp, encoding="utf-8"))

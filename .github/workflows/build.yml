@@ -76,6 +76,7 @@ jobs:
           run "KB부동산"            python scripts/kbapi_update.py --apply
           run "아파트 거래량"      python scripts/apt_transactions.py --apply
           run "주간 아파트 지수"   python scripts/apt_price_weekly.py --apply
+          run "서울 주간 장기"     python scripts/apt_seoul_weekly.py --apply
           run "노동 차트 보정"    python scripts/labor_fix.py --apply
           run "한국은행 고용"    python scripts/bok_employment.py --apply
           run "고용센터 구인구직" python scripts/jobcenter_vacancy.py --apply
@@ -150,6 +151,18 @@ jobs:
           run "주요국 수출"        python scripts/exports_compare.py --apply
           run "지수와 시세"         python scripts/market_update.py --apply
           run "매그니피센트 7"      python scripts/mag7_marketcap.py --apply
+          # 2026-12 에 더한 것들. 앞의 것을 읽는 어댑터는 뒤에 둔다.
+          run "연도별 성장률"      python scripts/gdp_growth_annual.py --apply
+          run "공공복지 나라비교"  python scripts/socx_compare.py --apply
+          run "총지출 증가율"      python scripts/budget_growth.py --apply
+          run "나라소득과 가구소득" python scripts/gdi_household.py --apply
+          run "피용자보수비율"     python scripts/labor_share.py --apply
+          run "소득분배지표"       python scripts/income_dist.py --apply
+          run "가금복 10분위"      python scripts/hfcs_gap.py --apply
+          run "가금복 5분위 순자산" python scripts/quintile_hfcs.py --apply
+          run "분위별 소득 증감"   python scripts/decile_income_change.py --apply
+          run "최저임금과 물가"    python scripts/minwage_cpi.py --apply
+          run "국세 오차액"        python scripts/tax_error.py --apply
 
       - name: 갱신분 커밋
         if: github.event_name != 'push'
