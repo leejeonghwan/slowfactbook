@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""서울 주간 아파트 매매가격지수 긴 시계열(c2121).
+"""서울 주간 아파트 매매가격지수 긴 시계열과 권역 변동률.
 
   python3 scripts/apt_seoul_weekly.py            # 미리보기
   python3 scripts/apt_seoul_weekly.py --apply
@@ -35,6 +35,16 @@
   없어 어느 주인지도 알 수 없으므로 되살리지 않고 버린다. 그래서
   검산은 '못 찾은 값이 앞쪽에 몰려 있는가'를 함께 본다.
 
+같이 그리는 권역 변동률.
+  강북지역(CLS_ID 50009)과 강남지역(50013)의 전주 대비 변동률을 선으로
+  겹친다. c2034 가 같은 숫자를 서울까지 셋을 막대로 그리는데, 둘만
+  선으로 두면 두 권역이 언제 갈라지는지가 보인다. 2026년 11월 23일
+  강북 +0.1536%, 강남 -0.1127% 가 c2034 와 소수점 네 자리까지 같다.
+
+  변동률은 막대로 그리는 것이 팩트북의 규칙이지만, 두 계열을 겹쳐
+  견주는 것이 목적이라 여기서는 선으로 둔다. 한 계열의 부호를 보는
+  차트가 아니다.
+
 같이 그리는 장기 변동률.
   지수만으로는 오르내리는 속도가 눈에 안 들어온다. 전주 대비 변동률을
   같은 구간으로 한 장 더 만든다. 최근 2년만 담은 변동률 차트
@@ -57,17 +67,22 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 
 CID = "c2121"
 API = ("https://www.reb.or.kr/r-one/openapi/SttsApiTblData.do"
-       "?STATBL_ID=T244183132827305&DTACYCLE_CD=WK&ITM_ID=10001"
-       "&CLS_ID=50008")
+       "?STATBL_ID=T244183132827305&DTACYCLE_CD=WK&ITM_ID=10001")
 URL = "https://www.reb.or.kr/r-one/"
 CACHE = os.path.join(DATA, "rone_seoul.json")
 FIRST = 2013                      # 2013년 1주차가 2012-12-31 이다
 BLUE = "#2a5ca8"
+SEOUL_CLS = 50008
+# 권역. c2034 와 같은 구간(2021년 7월~)만 받는다. 선으로 겹쳐 보는
+# 차트라 더 긴 구간은 톱니가 심해 읽기 어렵다.
+ZONE = [(50009, "강북권역", "#2a5ca8"), (50013, "강남권역", "#c0322f")]
+ZFIRST = 2021
 
 
-def grab(wks, tries=2):
+def grab(wks, cls=SEOUL_CLS, tries=2):
     """주차 다섯 개까지. {YYYYMMDD: 값}"""
-    u = f"{API}&START_WRTTIME={wks[0]}&END_WRTTIME={wks[-1]}&Type=json"
+    u = (f"{API}&CLS_ID={cls}&START_WRTTIME={wks[0]}"
+         f"&END_WRTTIME={wks[-1]}&Type=json")
     for i in range(tries):
         try:
             r = subprocess.run(["curl", "-sSL", "--max-time", "30", u],
@@ -87,6 +102,36 @@ def grab(wks, tries=2):
     return {}
 
 
+def load_cache():
+    """{지역코드(str): {날짜: 값}}. 옛 평면 구조는 서울로 옮긴다."""
+    if not os.path.exists(CACHE):
+        return {}
+    try:
+        d = json.load(open(CACHE, encoding="utf-8"))
+    except Exception:                                # noqa: BLE001
+        return {}
+    if d and all(k.isdigit() and len(k) == 8 for k in d):
+        return {str(SEOUL_CLS): d}                   # 옛 구조
+    return d
+
+
+def fill(cls, have, y0, nowy):
+    """캐시에 없는 주만 받아 돌려준다."""
+    wks = [f"{y}{w:02d}" for y in range(y0, nowy + 2)
+           for w in range(1, 54)]
+    todo = []
+    for i in range(0, len(wks), 5):
+        chunk = wks[i:i + 5]
+        if have and int(chunk[0][:4]) < max(int(t[:4]) for t in have):
+            continue
+        todo.append(chunk)
+    got = {}
+    with cf.ThreadPoolExecutor(max_workers=6) as ex:
+        for r in ex.map(lambda ch: grab(ch, cls), todo):
+            got.update(r)
+    return got, len(todo)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -96,30 +141,24 @@ def main():
     ymd = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
     nowy = datetime.datetime.now(KST).year
 
-    cache = {}
-    if os.path.exists(CACHE) and not a.full:
-        cache = json.load(open(CACHE, encoding="utf-8"))
-    print(f"    캐시 {len(cache)}주")
+    store = {} if a.full else load_cache()
+    print(f"    캐시 서울 {len(store.get(str(SEOUL_CLS), {}))}주, "
+          + ", ".join(f"{n} {len(store.get(str(c), {}))}주"
+                      for c, n, _ in ZONE))
 
-    # 주차 후보를 다섯씩 끊는다. 이미 받은 구간은 건너뛴다.
-    wks = [f"{y}{w:02d}" for y in range(FIRST, nowy + 2)
-           for w in range(1, 54)]
-    have = set(cache)
-    todo = []
-    for i in range(0, len(wks), 5):
-        chunk = wks[i:i + 5]
-        # 이 묶음이 덮는 날짜를 이미 다 갖고 있는지 가늠한다.
-        y0 = int(chunk[0][:4])
-        if cache and y0 < max(int(t[:4]) for t in have) and not a.full:
-            continue
-        todo.append(chunk)
-    print(f"    받을 묶음 {len(todo)}개")
-
-    got = {}
-    with cf.ThreadPoolExecutor(max_workers=6) as ex:
-        for r in ex.map(grab, todo):
-            got.update(r)
+    cache = store.get(str(SEOUL_CLS), {})
+    got, nchunk = fill(SEOUL_CLS, set(cache), FIRST, nowy)
+    print(f"    서울 묶음 {nchunk}개 받음 {len(got)}주")
     allv = {**cache, **got}
+    store[str(SEOUL_CLS)] = allv
+
+    zv = {}
+    for c, n, _ in ZONE:
+        old_z = store.get(str(c), {})
+        g2, nc = fill(c, set(old_z), ZFIRST, nowy)
+        zv[c] = {**old_z, **g2}
+        store[str(c)] = zv[c]
+        print(f"    {n} 묶음 {nc}개 받음 {len(g2)}주, 합계 {len(zv[c])}주")
     if len(allv) < 400:
         print(f"  검산 실패: {len(allv)}주뿐이다. 받기에 실패했다")
         return 1
@@ -247,6 +286,50 @@ def main():
         "updated": ymd,
     }
 
+    # ---- 권역 변동률 ---------------------------------------------
+    zts = sorted(set.intersection(*[set(zv[c]) for c, _, _ in ZONE]))
+    item_zone = None
+    if len(zts) > 50:
+        zlab = [f"{t[2:4]}.{t[4:6]}.{t[6:]}" for t in zts[1:]]
+        zser, zname, zcol = [], [], []
+        for c, n, col in ZONE:
+            zser.append([round((zv[c][zts[i]] / zv[c][zts[i - 1]] - 1) * 100,
+                               4) for i in range(1, len(zts))])
+            zname.append(n)
+            zcol.append(col)
+        gapz = zser[0][-1] - zser[1][-1]
+        item_zone = {
+            "slide": "manual-apt-zone-weekly",
+            "category": "부동산",
+            "title": "강남권역과 강북권역 주간 변동률",
+            "labels": zlab, "series": zser,
+            "seriesNames": zname, "seriesColors": zcol,
+            "unit": "%", "vizType": "line",
+            "source": (f"한국부동산원 주간 아파트 매매가격지수(R-ONE "
+                       f"T244183132827305), 강북지역과 강남지역의 전주 "
+                       f"대비 변동률, {zlab[0]}~{zlab[-1]}. 단위: %."),
+            "sourceUrl": URL,
+            "notes": [
+                f"끝 주 {zlab[-1]}는 {zname[0]} {zser[0][-1]:+.2f}%, "
+                f"{zname[1]} {zser[1][-1]:+.2f}%입니다. 차이가 "
+                f"{gapz:.2f}%포인트입니다.",
+                "변동률은 막대로 그리는 것이 팩트북의 규칙이지만 여기는 "
+                "두 계열을 겹쳐 견주는 것이 목적이라 선으로 뒀습니다. "
+                "한 계열의 부호를 보는 차트가 아닙니다.",
+                "서울을 둘로 나눈 권역입니다. 강북권역은 도심권과 "
+                "동북권, 서북권이고 강남권역은 서남권과 동남권입니다. "
+                "강남 3구만을 가리키는 말이 아닙니다.",
+                "서울까지 셋을 막대로 그린 차트가 따로 있습니다. 같은 "
+                "숫자입니다.",
+                "설과 추석 연휴 주에는 조사를 쉬어 두 주치가 한 칸에 "
+                "담깁니다.",
+            ],
+            "updated": ymd,
+        }
+        print(f"  manual-apt-zone-weekly {len(zlab)}주, 끝 "
+              f"{zname[0]} {zser[0][-1]:+.2f}% / "
+              f"{zname[1]} {zser[1][-1]:+.2f}%")
+
     print(f"\n  {CID} {len(labs)}주 {labs[0]}~{labs[-1]}")
     print(f"    끝 6주: " + ", ".join(
         f"{l} {v}" for l, v in zip(labs[-6:], item["series"][0][-6:])))
@@ -257,7 +340,7 @@ def main():
         return 0
 
     with open(CACHE, "w", encoding="utf-8") as fh:
-        json.dump(allv, fh, ensure_ascii=False)
+        json.dump(store, fh, ensure_ascii=False)
         fh.write("\n")
     op = os.path.join(DATA, "overrides.json")
     ov = json.load(open(op, encoding="utf-8"))
@@ -270,14 +353,15 @@ def main():
     mp = os.path.join(DATA, "manual.json")
     doc = json.load(open(mp, encoding="utf-8"))
     idx2 = {i.get("slide"): i for i in doc["items"] if i.get("slide")}
-    pv = idx2.get(item_rate["slide"])
-    if pv:
-        keep = {k: pv[k] for k in ("id",) if k in pv}
-        pv.clear()
-        pv.update(item_rate)
-        pv.update(keep)
-    else:
-        doc["items"].append(item_rate)
+    for it2 in [item_rate] + ([item_zone] if item_zone else []):
+        pv = idx2.get(it2["slide"])
+        if pv:
+            keep = {k: pv[k] for k in ("id",) if k in pv}
+            pv.clear()
+            pv.update(it2)
+            pv.update(keep)
+        else:
+            doc["items"].append(it2)
     with open(mp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
