@@ -9,6 +9,7 @@
 한쪽만 갱신돼 어긋난다.
 
   소득 1분위와 10분위 소득 격차
+  순자산 상위 10%와 하위 90%의 점유율
   소득 1분위와 10분위 가처분소득 격차
   소득 1분위와 10분위 자산 격차
   소득 배율과 자산 배율
@@ -62,6 +63,11 @@ S_INC, S_AST, S_GINI = ("manual-hfcs-income-gap", "manual-hfcs-asset-gap",
 S_MULT = "manual-hfcs-multiple"
 S_NETM = "manual-hfcs-net-multiple"
 S_DSP, S_DSPM = "manual-hfcs-dsp-gap", "manual-hfcs-dsp-multiple"
+S_SHARE = "manual-networth-share"
+# 순자산 10분위별 점유율. 신 표와 구 표가 2017년을 함께 담고 값이 같다.
+T_SH, T_SH_OLD = "DT_1HDAAD03", "DT_1HDBD03"
+DEC = ["A011", "A012", "A013", "A014", "A015", "A016", "A017", "A018",
+       "A019", "A020"]
 
 
 def envkey(k):
@@ -383,6 +389,75 @@ def main():
         "updated": ymd,
     }
 
+    # ---- 순자산 점유율 -------------------------------------------
+    # 미국 연준 자료로 흔히 그리는 '상위 1% 대 하위 90%' 의 한국판이다.
+    # 가계금융복지조사는 10분위까지만 공표하므로 상위 10% 로 맞춘다.
+    def shares(tbl):
+        rows = kosis(key, tbl, {"itmId": "T01",
+                                "objL1": "+".join(DEC) + "+"})
+        out = {}
+        for x in rows:
+            vv = x.get("DT")
+            if vv in (None, "", "-"):
+                continue
+            out.setdefault(x["PRD_DE"], {})[x["C1_NM"]] = float(vv)
+        return out
+    sh_new, sh_old = shares(T_SH), shares(T_SH_OLD)
+    ov_y = sorted(set(sh_new) & set(sh_old))
+    TOPQ = "순자산 10분위"
+    gaps2 = [(yy, sh_old[yy].get(TOPQ), sh_new[yy].get(TOPQ)) for yy in ov_y
+             if abs((sh_old[yy].get(TOPQ) or 0)
+                    - (sh_new[yy].get(TOPQ) or 0)) > 0.051]
+    if not ov_y or gaps2:
+        print(f"  검산 실패: 점유율 구 표와 신 표가 겹치는 해에서 다르다 "
+              f"{gaps2 or '겹치는 해 없음'}")
+        return 1
+    sh = {**sh_old, **sh_new}
+    sy = sorted(sh)
+    top = [round(sh[yy][TOPQ], 1) for yy in sy]
+    rest = [round(sum(v for q2, v in sh[yy].items() if q2 != TOPQ), 1)
+            for yy in sy]
+    low5 = [round(sum(sh[yy].get(f"순자산 {i}분위", 0) for i in range(1, 6)), 1)
+            for yy in sy]
+    bot = min(sy, key=lambda yy: sh[yy][TOPQ])
+    print(f"    검산 통과: 점유율 {sy[0]}~{sy[-1]}, 겹치는 {ov_y} 일치")
+    item_share = {
+        "slide": S_SHARE, "category": "젠더와 격차",
+        "title": "순자산 상위 10%와 하위 90%의 점유율",
+        "labels": sy,
+        "series": [top, rest],
+        "seriesNames": ["상위 10%", "하위 90%"],
+        "seriesColors": [BOT, TOP],
+        "unit": "%", "vizType": "line",
+        "source": (f"국가데이터처 가계금융복지조사 순자산 10분위별 가구의 "
+                   f"순자산 점유율(KOSIS {ORG}/{T_SH}, {min(sh_new)}년 "
+                   f"이후). {min(sh_old)}~{max(sh_old)}년은 구 조사 표"
+                   f"({T_SH_OLD})이고 두 표가 겹치는 {ov_y[0]}년 값이 "
+                   f"같아 이어 붙였다. 조사 연도 기준. 단위: %."),
+        "sourceUrl": U + T_SH,
+        "notes": [
+            f"{sy[-1]}년 상위 10%가 {top[-1]}%이고 나머지 90%가 "
+            f"{rest[-1]}%입니다. 차이가 {rest[-1] - top[-1]:.1f}%포인트"
+            f"입니다. {sy[0]}년에는 {top[0]}%와 {rest[0]}%로 차이가 "
+            f"{rest[0] - top[0]:.1f}%포인트였습니다.",
+            f"가장 낮았던 해는 {bot}년 {sh[bot][TOPQ]:.1f}%입니다. 거기서 "
+            f"{top[-1] - sh[bot][TOPQ]:.1f}%포인트 올라왔고 {sy[0]}년 "
+            f"{top[0]}%도 넘어섰습니다.",
+            f"하위 50%가 가진 몫은 {sy[0]}년 {low5[0]}%에서 {sy[-1]}년 "
+            f"{low5[-1]}%입니다. 상위 10%의 {top[-1] / low5[-1]:.1f}분의 "
+            f"1입니다.",
+            "미국 연준 자료로 흔히 그리는 상위 1%와 하위 90% 비교의 "
+            "한국판입니다. 가계금융복지조사는 10분위까지만 공표해서 "
+            "상위 1%는 낼 수 없습니다. 미국 수치와 직접 견주면 안 "
+            "됩니다.",
+            "순자산 기준입니다. 자산에서 부채를 뺀 값이고, 소득 분위가 "
+            "아니라 순자산 순으로 나눈 분위입니다.",
+            "두 선을 더하면 100%입니다. 한쪽이 오르면 다른 쪽은 그만큼 "
+            "내려갑니다.",
+        ],
+        "updated": ymd,
+    }
+
     item_gini = {
         "slide": S_GINI, "category": "젠더와 격차",
         "title": "순자산 지니계수",
@@ -418,7 +493,7 @@ def main():
     }
 
     for it in (item_inc, item_dsp, item_ast, item_mult, item_netm,
-               item_dspm, item_gini):
+               item_dspm, item_share, item_gini):
         print(f"\n  {it['slide']} {len(it['labels'])}점 "
               f"{it['labels'][0]}~{it['labels'][-1]}")
         for s, nm in zip(it["series"], it["seriesNames"]):
@@ -432,7 +507,7 @@ def main():
     doc = json.load(open(mp, encoding="utf-8"))
     idx = {i.get("slide"): i for i in doc["items"] if i.get("slide")}
     for it in (item_inc, item_dsp, item_ast, item_mult, item_netm,
-               item_dspm, item_gini):
+               item_dspm, item_share, item_gini):
         prev = idx.get(it["slide"])
         if prev:
             keep = {k: prev[k] for k in ("id",) if k in prev}
