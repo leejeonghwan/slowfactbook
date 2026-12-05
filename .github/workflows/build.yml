@@ -161,6 +161,7 @@ jobs:
           run "가금복 10분위"      python scripts/hfcs_gap.py --apply
           run "가금복 5분위 순자산" python scripts/quintile_hfcs.py --apply
           run "가금복 총괄"      python scripts/hfcs_overview.py --apply
+          run "근로소득 천분위"   python scripts/wage_percentile.py --apply
           run "분위별 소득 증감"   python scripts/decile_income_change.py --apply
           run "최저임금과 물가"    python scripts/minwage_cpi.py --apply
           run "국세 오차액"        python scripts/tax_error.py --apply
