@@ -163,6 +163,7 @@ jobs:
           run "가금복 총괄"      python scripts/hfcs_overview.py --apply
           run "근로소득 천분위"   python scripts/wage_percentile.py --apply
           run "순자산 백분위"    python scripts/networth_percentile.py --apply
+          run "연령별 실질임금"  python scripts/wage_age_real.py --apply
           run "분위별 소득 증감"   python scripts/decile_income_change.py --apply
           run "최저임금과 물가"    python scripts/minwage_cpi.py --apply
           run "국세 오차액"        python scripts/tax_error.py --apply

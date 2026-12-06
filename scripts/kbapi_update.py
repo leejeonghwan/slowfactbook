@@ -265,11 +265,31 @@ def main():
                 ns = [[(round(reg[n][m] * sc, nd) if m in reg[n] else None) for m in months]
                       for n in names]
                 spec["_names"] = names
-            if nl == labels and all(ns[i] == it["series"][i] for i in range(len(ns))):
+            # 단면 차트는 출처 문구에 기준 달이 박혀 있다. 값만 갈아
+            # 끼우면 문구가 옛 달에 멈춰 어긋난 채로 남는다. 그래서 값이
+            # 그대로여도 문구가 다르면 고친다.
+            src = None
+            if spec.get("mode") == "latest":
+                # 달 키가 "202611" 일 때도 "2026-11" 일 때도 통하게
+                # 숫자만 뽑아 쓴다.
+                _m = re.sub(r"\D", "", str(last))
+                base = f"{_m[:4]}년 {int(_m[4:6])}월 기준."
+                cur = it.get("source") or ""
+                if re.search(r"\d{4}년 \d{1,2}월 기준\.", cur):
+                    src = re.sub(r"\d{4}년 \d{1,2}월 기준\.", base, cur)
+                elif cur:
+                    src = cur.rstrip() + " " + base
+                if src == cur:
+                    src = None
+            same = (nl == labels
+                    and all(ns[i] == it["series"][i] for i in range(len(ns))))
+            if same and not src:
                 skips.append((cid, "이미 최신")); continue
+            if same:
+                print(f"    {cid}: 값은 그대로, 출처의 기준 달만 고친다")
             plans.append({"id": cid, "title": it["title"], "labels": nl, "series": ns,
                           "n": len(nl), "from": labels[-1], "to": nl[-1],
-                          "seriesNames": spec.get("_names")})
+                          "seriesNames": spec.get("_names"), "source": src})
             continue
 
         got, err = [], None
@@ -329,6 +349,8 @@ def main():
             o["labels"] = p["labels"]; o["series"] = p["series"]; o["updated"] = stamp
             if p.get("seriesNames"):
                 o["seriesNames"] = p["seriesNames"]
+            if p.get("source"):
+                o["source"] = p["source"]
             u = (mapping.get(p["id"]) or {}).get("sourceUrl")
             if u:
                 o["sourceUrl"] = u
