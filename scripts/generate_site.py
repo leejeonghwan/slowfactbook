@@ -947,7 +947,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:transparent;
    눌린다. */
 #title{font-size:clamp(23px,5.5vh,31px);line-height:1.2;font-weight:800;margin:0 0 2px;letter-spacing:-.5px;}
 #meta{font-size:clamp(12.5px,2.6vh,15px);color:#999;margin-bottom:6px;}
-.legendbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:3px 12px;height:22px;overflow:hidden;margin:0 0 4px;}
+/* 범례는 줄 수에 맞춰 늘어난다. 높이를 한 줄로 못박아 두면 구 단위
+   차트처럼 계열이 스물다섯인 경우 아래쪽 계열이 통째로 잘려 어느 선이
+   무엇인지 알 수 없게 된다. 대신 차트가 지나치게 눌리지 않게 네 줄에서
+   끊고, 계열이 많으면 글자와 색칩을 줄여 같은 폭에 더 담는다. */
+.legendbar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:3px 12px;max-height:96px;overflow:hidden;margin:0 0 4px;}
+.legendbar.many{gap:2px 9px;}
+.legendbar.many .lg{font-size:9.5px;gap:3px;}
+.legendbar.many .lg i{width:8px;height:8px;}
 
 .legendbar .lg.pick{cursor:pointer;}
 .legendbar .lg.pick:empty,.legendbar .lg.pick i:only-child{min-width:14px;}
@@ -995,7 +1002,10 @@ loadItem(id).then(it=>{
   document.getElementById("meta").textContent=it.source?dot(it.source):"";
   document.getElementById("credit").innerHTML=
     '<a href="'+esc(src)+'" target="_blank" rel="noopener">슬로우팩트북에서 보기 →</a>';
-  document.getElementById("legend").innerHTML=legendHTML(it);
+  const _lg=document.getElementById("legend");
+  _lg.innerHTML=legendHTML(it);
+  // 계열이 열 개를 넘으면 글자를 줄여 같은 폭에 더 담는다.
+  if((it.seriesNames||[]).length>10)_lg.classList.add("many");
   const _ch=buildChart(document.getElementById("cv"),it);
   window.CHART=_ch;   // PNG 를 뽑을 때 꺼 둔 계열을 그대로 옮기려고 들고 있는다.
   wireLegend(document.getElementById("legend"),()=>_ch);
@@ -1375,7 +1385,10 @@ loadItem(id).then(it=>{
    document.getElementById("meta").innerHTML=
      (it.source?String(dot(it.source)).replace(/&/g,"&amp;").replace(/</g,"&lt;"):"")
      +(st?' <span class="stamp">('+st+')</span>':"");}
-  document.getElementById("legend").innerHTML=legendHTML(it);
+  const _lg=document.getElementById("legend");
+  _lg.innerHTML=legendHTML(it);
+  // 계열이 열 개를 넘으면 글자를 줄여 같은 폭에 더 담는다.
+  if((it.seriesNames||[]).length>10)_lg.classList.add("many");
   if(it.vizType==="bar"||it.vizType==="stacked_bar_h"){
     const box=document.querySelector(".chartbox");
     // 항목이 많은 가로 막대는 세로로 늘려야 읽힌다. 비율도 높이 제한도 풀어 준다
