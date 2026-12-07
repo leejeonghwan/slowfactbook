@@ -330,6 +330,97 @@ def main():
               f"{zname[0]} {zser[0][-1]:+.2f}% / "
               f"{zname[1]} {zser[1][-1]:+.2f}%")
 
+    # ---- c2034. 서울까지 셋을 막대로 ------------------------------
+    # 같은 숫자를 KOSIS(408/DT_304004_WEEK_001_C)로 받던 차트다.
+    # 부동산원이 R-ONE 에는 바로 올리고 KOSIS 에는 한 주 늦게
+    # 반영해서 늘 한 주 뒤처졌다. 같은 기관 같은 통계이므로 이쪽으로
+    # 옮겨 시차를 없앤다. 옛 값과 겹치는 구간을 대조해 어긋나면
+    # 손대지 않는다.
+    item_wk3 = None
+    if item_zone:
+        w3 = sorted(set(allv) & set.intersection(
+            *[set(zv[c]) for c, _, _ in ZONE]))
+        w3 = [t for t in w3 if int(t[:4]) >= ZFIRST]
+        if len(w3) > 50:
+            lab3 = [f"{t[:4]}-{t[4:6]}-{t[6:]}" for t in w3[1:]]
+            def _rate(src):
+                return [round((src[w3[i]] / src[w3[i - 1]] - 1) * 100, 4)
+                        for i in range(1, len(w3))]
+            ser3 = [_rate(allv)] + [_rate(zv[c]) for c, _, _ in ZONE]
+            nm3 = ["서울"] + [n for _, n, _ in ZONE]
+            col3 = ["#6e6e6e"] + [c for _, _, c in ZONE]
+            # 옛 값은 overrides 에 없고 빌드된 결과에만 있다.
+            # site/embed 를 먼저 보고 없으면 overrides 를 본다.
+            prev = {}
+            emb = os.path.join(ROOT, "site", "embed", "c2034.json")
+            if os.path.exists(emb):
+                try:
+                    prev = json.load(open(emb, encoding="utf-8"))
+                except Exception:                    # noqa: BLE001
+                    prev = {}
+            if not prev.get("labels"):
+                prev = (json.load(open(os.path.join(DATA, "overrides.json"),
+                                       encoding="utf-8")).get("c2034") or {})
+            ok, why = True, ""
+            pl, ps = prev.get("labels"), prev.get("series")
+            if pl and ps and len(ps) == 3:
+                old = {pl[i]: [ps[j][i] for j in range(3)]
+                       for i in range(len(pl))}
+                # 옛 계열의 계열 차례가 서울, 강남권역, 강북권역이다.
+                order = [0, 2, 1] if prev.get("seriesNames") == \
+                    ["서울", "강남권역", "강북권역"] else [0, 1, 2]
+                both = [t for t in lab3 if t in old]
+                bad = []
+                for t in both:
+                    i = lab3.index(t)
+                    for k in range(3):
+                        nv, ov0 = ser3[order[k]][i], old[t][k]
+                        if nv is None or ov0 is None:
+                            continue
+                        if abs(nv - ov0) > 0.01:
+                            bad.append((t, nm3[order[k]], round(nv, 4), ov0))
+                if len(both) < 20:
+                    ok, why = False, f"겹치는 주가 {len(both)}개뿐이다"
+                elif bad:
+                    ok, why = False, f"겹치는 주가 어긋난다 {bad[:3]}"
+                else:
+                    print(f"    검산 통과: 옛 c2034 와 겹치는 {len(both)}주가 "
+                          f"0.01%포인트 안에서 같다")
+            if not ok:
+                print(f"  c2034 는 건드리지 않는다: {why}")
+            else:
+                item_wk3 = {
+                    "id": "c2034", "category": "부동산",
+                    "title": "주간 아파트 매매가격 변동률(부동산원)",
+                    "labels": lab3, "series": ser3,
+                    "seriesNames": nm3, "seriesColors": col3,
+                    "unit": "%", "vizType": "column",
+                    "source": (f"한국부동산원 주간 아파트 매매가격지수"
+                               f"(R-ONE T244183132827305)의 전주 대비 "
+                               f"변동률. 서울과 강북지역, 강남지역, "
+                               f"{lab3[0]}~{lab3[-1]}. 단위: %."),
+                    "sourceUrl": URL,
+                    "notes": [
+                        f"끝 주 {lab3[-1]}는 서울 {ser3[0][-1]:+.2f}%, "
+                        f"{nm3[1]} {ser3[1][-1]:+.2f}%, {nm3[2]} "
+                        f"{ser3[2][-1]:+.2f}%입니다.",
+                        "전에는 같은 숫자를 KOSIS 를 거쳐 받았습니다. "
+                        "부동산원이 R-ONE 에는 바로 올리고 KOSIS 에는 "
+                        "한 주 늦게 반영해 늘 한 주 뒤처졌습니다. "
+                        "출처를 R-ONE 으로 옮겨 시차를 없앴습니다. "
+                        "같은 기관 같은 통계라 값은 같습니다.",
+                        "서울을 둘로 나눈 권역입니다. 강북권역은 "
+                        "도심권과 동북권, 서북권이고 강남권역은 "
+                        "서남권과 동남권입니다. 강남 3구를 가리키는 "
+                        "말이 아닙니다.",
+                        "설과 추석 연휴 주에는 조사를 쉬어 두 주치가 "
+                        "한 칸에 담깁니다.",
+                    ],
+                    "updated": ymd,
+                }
+                print(f"  c2034 {len(lab3)}주 {lab3[0]}~{lab3[-1]}, 끝 "
+                      f"서울 {ser3[0][-1]:+.2f}%")
+
     print(f"\n  {CID} {len(labs)}주 {labs[0]}~{labs[-1]}")
     print(f"    끝 6주: " + ", ".join(
         f"{l} {v}" for l, v in zip(labs[-6:], item["series"][0][-6:])))
@@ -345,6 +436,8 @@ def main():
     op = os.path.join(DATA, "overrides.json")
     ov = json.load(open(op, encoding="utf-8"))
     ov.setdefault(CID, {}).update(item)
+    if item_wk3:
+        ov.setdefault("c2034", {}).update(item_wk3)
     with open(op, "w", encoding="utf-8") as fh:
         json.dump(ov, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
