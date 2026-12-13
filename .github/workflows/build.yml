@@ -73,6 +73,7 @@ jobs:
           run "산업재해"          python scripts/safety.py --apply
           run "일자리행정 소득"    python scripts/jobstat_income.py --apply
           run "종사자규모 일자리"  python scripts/jobstat_size.py --apply
+          run "연령대별 일자리"    python scripts/jobstat_age.py --apply
           run "분기 일자리동향"    python scripts/jobs_quarterly.py --apply
           run "노사협력"          python scripts/labor_relations.py --apply
           run "연령대별 임금"      python scripts/wage_by_age.py --apply
