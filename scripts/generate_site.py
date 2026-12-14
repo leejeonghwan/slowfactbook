@@ -89,6 +89,9 @@ def load_items(data_dir):
                 # (overrides 의 "yMin": 20, "yMax": 60).
                 "yMin": it.get("yMin"),
                 "yMax": it.get("yMax"),
+                # 두 축 차트의 오른쪽 축(y1)에도 같은 것을 둔다.
+                "y1Min": it.get("y1Min"),
+                "y1Max": it.get("y1Max"),
                 # 띄엄띄엄 찍힌 전망선을 이어 그릴지 (overrides 의 "spanGaps").
                 "spanGaps": bool(it.get("spanGaps")),
                 # 콤보에서 막대를 쌓을지 (overrides 의 "stacked").
@@ -729,6 +732,13 @@ function yRange(it){
   if(it&&it.yMax!=null) o.max=it.yMax;
   return o;
 }
+// 오른쪽 축(y1). 두 축 차트에서 지수처럼 0 에서 멀리 떨어진 계열을 끊어 그릴 때 쓴다.
+function y1Range(it){
+  const o={};
+  if(it&&it.y1Min!=null) o.min=it.y1Min;
+  if(it&&it.y1Max!=null) o.max=it.y1Max;
+  return o;
+}
 function pctCap(it){
   const u=((it.unit||"")+" "+(it.source||""));
   const st=(it.vizType==="stacked_bar"||it.vizType==="stacked_bar_h"||(it.vizType==="area"&&it.series.length>1));
@@ -865,7 +875,7 @@ function buildChart(canvas,it){
       options:{responsive:true,maintainAspectRatio:false,interaction,plugins:{legend:{display:false},tooltip:tip},
         scales:{x:{grid:{display:false},stacked:!!it.stacked,ticks:{autoSkip:false,maxRotation:0,callback:sparseTick(it),font:tickFont}},
           y:{position:"left",stacked:!!it.stacked,ticks:{font:tickFont},...yRange(it)},
-          y1:{position:"right",grid:{display:false},ticks:{font:tickFont}},
+          y1:{position:"right",grid:{display:false},ticks:{font:tickFont},...y1Range(it)},
           // 축이 셋인 차트. 세 번째는 오른쪽에 하나 더 세운다. 단위가 서로 다른
           // 계열을 한 그림에 올릴 때 쓰는데, 눈금을 어디에 두느냐로 선의 위치가
           // 정해지는 터라 꼭 필요할 때만 쓴다.
