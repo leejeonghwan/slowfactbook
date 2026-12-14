@@ -161,6 +161,7 @@ jobs:
           run "연도별 성장률"      python scripts/gdp_growth_annual.py --apply
           run "공공복지 나라비교"  python scripts/socx_compare.py --apply
           run "OECD 세입통계"     python scripts/oecd_revenue.py --apply
+          run "금값과 은값"       python scripts/gold_silver.py --apply
           run "총지출 증가율"      python scripts/budget_growth.py --apply
           run "나라소득과 가구소득" python scripts/gdi_household.py --apply
           run "피용자보수비율"     python scripts/labor_share.py --apply
