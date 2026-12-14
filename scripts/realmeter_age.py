@@ -30,6 +30,7 @@ STORE = os.path.join(DATA, "realmeter_age.json")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 SITE = "https://www.realmeter.net/"
 CID = "c2078"
+CID2 = "c0413"
 
 AGES = ["18~29세", "30대", "40대", "50대", "60대", "70세 이상"]
 ALIAS = {"18~29세": "18~29세", "18-29세": "18~29세", "20대 이하": "18~29세",
@@ -37,6 +38,14 @@ ALIAS = {"18~29세": "18~29세", "18-29세": "18~29세", "20대 이하": "18~29�
          "30대": "30대", "40대": "40대", "50대": "50대", "60대": "60대",
          "70세 이상": "70세 이상", "70대 이상": "70세 이상", "70세이상": "70세 이상"}
 COL = ["#2a5ca8", "#5b8bc9", "#4f8a4a", "#e0a63c", "#c87d3f", "#c0322f"]
+# 성별로 쪼갠 열두 칸(c0413). 차트의 계열 순서를 그대로 쓴다 — 남성 여섯,
+# 그다음 여성 여섯. PDF 에서는 '20대 남성, 20대 여성' 처럼 번갈아 나온다.
+SEXAGE = ["20대 남성", "30대 남성", "40대 남성", "50대 남성",
+          "60대 남성", "70대 이상 남성",
+          "20대 여성", "30대 여성", "40대 여성", "50대 여성",
+          "60대 여성", "70대 이상 여성"]
+COL2 = ["#1f3d7a", "#2a5ca8", "#4a7fc1", "#7aa3d4", "#a8c3e4", "#cfdcef",
+        "#7a1f1f", "#a52a2a", "#c0322f", "#d35f5c", "#e0908e", "#efc0bf"]
 HEAD = "국정수행에 대하여 어떻게 평가"
 STOP = "정당 지지도"
 ROW = re.compile(r"^\s*(\S.*?)\s*\((\d+)\)\s+" + r"\s+".join([r"(-?[\d.]+)"] * 7))
@@ -58,7 +67,7 @@ def parse(txt):
         return None
     j = txt.find(STOP, i)
     seg = txt[i:j if j > i else i + 20000]
-    out, total = {}, None
+    out, out2, total = {}, {}, None
     for line in seg.splitlines():
         if "◈ 전체 ◈" in line and total is None:
             m = re.findall(r"(-?[\d.]+)", line.replace(",", ""))
@@ -68,15 +77,32 @@ def parse(txt):
         m = ROW.match(line)
         if not m:
             continue
-        key = ALIAS.get(m.group(1).strip())
-        if not key or key in out:
-            continue
+        raw = m.group(1).strip()
         # 1 이름, 2 사례수, 3~9 일곱 숫자.
         # 매우잘함 잘하는편 잘못하는편 매우잘못함 잘함 잘못함 잘모름
-        out[key] = (float(m.group(7)), float(m.group(8)), int(m.group(2)))
+        trio = (float(m.group(7)), float(m.group(8)), int(m.group(2)))
+        key = ALIAS.get(raw)
+        if not key or key in out:
+            continue
+        out[key] = trio
+    # 성별로 쪼갠 열두 칸은 따로 훑는다. 사례수 괄호가 빠진 줄이 있어서
+    # (2026년 5월 1주의 40대 여성) 괄호를 필수로 보면 그 주를 통째로 잃는다.
+    for line in seg.splitlines():
+        sx = next((x for x in SEXAGE if x in line), None)
+        if not sx or sx in out2:
+            continue
+        rest = line.split(sx, 1)[1]
+        cnt = re.match(r"\s*\((\d+)\)", rest)
+        nums = re.findall(r"-?\d+(?:\.\d+)?", rest[cnt.end():] if cnt else rest)
+        if len(nums) < 7:
+            continue
+        out2[sx] = (float(nums[4]), float(nums[5]),
+                    int(cnt.group(1)) if cnt else 0)
+
     if total is None or len(out) < len(AGES):
         return None
-    return {"전체": total, "연령": out}
+    return {"전체": total, "연령": out,
+            "성연령": out2 if len(out2) == len(SEXAGE) else None}
 
 
 def pdftext(url):
@@ -120,7 +146,7 @@ def main():
         if wk < (2025, 6, 2):          # 이번 정부 출범 전은 보지 않는다
             continue
         key = f"{wk[0]}-{wk[1]:02d}-{wk[2]}"
-        if key not in done:
+        if key not in done or (wk >= (2026, 3, 1) and "sexage" not in done[key]):
             todo.append((key, url, {"week": list(wk), **byweek.get(wk, {})}))
     todo.sort(key=lambda x: x[2]["week"], reverse=True)
 
@@ -141,6 +167,8 @@ def main():
                 continue
             done[key] = {"week": v["week"], "all": r["전체"],
                          "age": {k: list(x) for k, x in r["연령"].items()}}
+            if r["성연령"]:
+                done[key]["sexage"] = {k: list(x) for k, x in r["성연령"].items()}
             print(f"    {key} 전국 {r['전체']} | "
                   + " ".join(f"{k} {x[0]}" for k, x in list(r["연령"].items())[:3])
                   + " …")
@@ -235,6 +263,86 @@ def main():
     for i, x in enumerate(AGES):
         print(f"    {x:9} {ser[i][0]:5.1f} -> {ser[i][-1]:5.1f}")
 
+    # ── c0413 성별로 쪼갠 연령대 ────────────────────────────────
+    sk = [k for k in ks if "sexage" in done[k]]
+    if len(sk) >= 20:
+        lab2 = [f"{done[k]['week'][0]}-{done[k]['week'][1]:02d}-"
+                f"{done[k]['week'][2]}주" for k in sk]
+        ser2 = [[done[k]["sexage"][x][0] for k in sk] for x in SEXAGE]
+        cur2 = {**full.get(CID2, {}), **(ov.get(CID2) or {})}
+        old2 = cur2.get("series") or []
+        if len(old2) == len(SEXAGE):
+            rev2 = {}
+            for i, k in enumerate(sk):
+                rev2.setdefault(
+                    tuple(round(done[k]["sexage"][x][0], 1) for x in SEXAGE), k)
+            hit2 = sum(
+                1 for j in range(len(old2[0]))
+                if tuple(round(old2[i][j], 1) for i in range(len(SEXAGE))) in rev2)
+            if hit2 < len(old2[0]) * 0.9:
+                print(f"  {CID2}: 차트 {len(old2[0])}주 가운데 원문과 맞는 주가 "
+                      f"{hit2}개뿐이다 — 쓰지 않는다")
+            else:
+                print(f"    검산 통과: {CID2} 차트 {len(old2[0])}주 가운데 "
+                      f"{hit2}주가 원문과 열두 값 모두 일치")
+                # 2026년 7월 3주는 PDF 가 사라져 원문이 없다. c2078 과 같은
+                # 자리이고 앞뒤 주로 위치가 정해지므로 차트 값을 살려 끼운다.
+                GONE2 = {15: "2026-07-3주"}
+                lost2 = [j for j in range(len(old2[0]))
+                         if tuple(round(old2[i][j], 1)
+                                  for i in range(len(SEXAGE))) not in rev2]
+                if lost2 and all(j in GONE2 for j in lost2):
+                    rows2 = {lab2[i]: [ser2[c][i] for c in range(len(SEXAGE))]
+                             for i in range(len(lab2))}
+                    for j in lost2:
+                        rows2[GONE2[j]] = [old2[i][j] for i in range(len(SEXAGE))]
+
+                    def wkey2(t):
+                        y, m, w = t.replace("주", "").split("-")
+                        return (int(y), int(m), int(w))
+
+                    lab2 = sorted(rows2, key=wkey2)
+                    ser2 = [[rows2[w][i] for w in lab2]
+                            for i in range(len(SEXAGE))]
+                    print(f"    원문이 사라진 {len(lost2)}주를 제자리에 끼운다: "
+                          + ", ".join(GONE2[j] for j in lost2))
+                elif lost2:
+                    print(f"    원문에 없는 자리 {lost2} 는 끼우지 않는다")
+                last2 = {x: ser2[i][-1] for i, x in enumerate(SEXAGE)}
+                hi2 = max(last2, key=last2.get)
+                lo2 = min(last2, key=last2.get)
+                print(f"\n  {CID2} {len(lab2)}주 {lab2[0]}~{lab2[-1]} "
+                      f"(전 {len(old2[0])}주)")
+                print(f"    끝 주 가장 높은 칸 {hi2} {last2[hi2]}%, "
+                      f"가장 낮은 칸 {lo2} {last2[lo2]}%")
+                if a.apply:
+                    o2 = ov.setdefault(CID2, {})
+                    o2.update({
+                        "id": CID2, "title": "성별 연령대별 대통령 지지율",
+                        "labels": lab2, "series": ser2, "seriesNames": SEXAGE,
+                        "seriesColors": COL2, "unit": "%", "vizType": "line",
+                        "source": ("리얼미터 주간통계표, 대통령 국정수행 평가의 "
+                                   "성별 연령대별 긍정률(매우 잘함과 잘하는 편의 "
+                                   f"합). {lab2[0]}~{lab2[-1]}. 단위: %."),
+                        "sourceUrl": SITE,
+                        "notes": [
+                            f"끝 주 {lab2[-1]}는 {hi2} {last2[hi2]:.1f}%로 가장 "
+                            f"높고 {lo2} {last2[lo2]:.1f}%로 가장 낮습니다. 둘의 "
+                            f"차이가 {last2[hi2] - last2[lo2]:.1f}%포인트입니다.",
+                            "매우 잘함과 잘하는 편을 더한 긍정률입니다.",
+                            "한 칸의 사례수가 180명에서 240명 사이라 전국 수치보다 "
+                            "오차가 훨씬 큽니다. 한 주의 값으로 읽지 말고 방향을 "
+                            "보는 편이 낫습니다. 특히 20대 남성과 20대 여성은 "
+                            "사례수가 가장 적어 주마다 크게 튑니다.",
+                            "계열이 열두 개입니다. 범례에서 칸을 골라 끄고 켜면서 "
+                            "보는 편이 낫습니다.",
+                            "가로축 라벨에 주차를 넣었습니다. 전에는 '2026-04'처럼 "
+                            "달만 적혀 있어 같은 칸이 네다섯 번 나왔습니다.",
+                        ],
+                        "updated": ymd})
+    else:
+        print(f"  {CID2}: 성별로 쪼갠 자료가 {len(sk)}주뿐이라 건드리지 않는다")
+
     if not a.apply:
         print("\n  (--apply 를 붙이면 data/overrides.json 에 씁니다)")
         return 0
@@ -268,7 +376,7 @@ def main():
     with open(ovp, "w", encoding="utf-8") as fh:
         json.dump(ov, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
-    print(f"-> data/overrides.json 에 {CID} 를 반영했습니다.")
+    print(f"-> data/overrides.json 에 반영했습니다.")
     return 0
 
 
