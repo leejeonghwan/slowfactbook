@@ -78,6 +78,7 @@ jobs:
           run "연령대별 일자리"    python scripts/jobstat_age.py --apply
           run "분만과 출산"       python scripts/delivery_stats.py --apply
           run "퇴직연금"          python scripts/retirement_pension.py --apply
+          run "연금통계"          python scripts/pension_stats.py --apply
           run "분기 일자리동향"    python scripts/jobs_quarterly.py --apply
           run "노사협력"          python scripts/labor_relations.py --apply
           run "연령대별 임금"      python scripts/wage_by_age.py --apply
@@ -165,6 +166,8 @@ jobs:
           run "OECD 세입통계"     python scripts/oecd_revenue.py --apply
           run "금값과 은값"       python scripts/gold_silver.py --apply
           run "외환보유액"        python scripts/fx_reserves.py --apply
+          run "원엔 환율"        python scripts/jpy_krw.py --apply
+          run "달러-엔 환율"      python scripts/usd_jpy.py --apply
           run "총지출 증가율"      python scripts/budget_growth.py --apply
           run "나라소득과 가구소득" python scripts/gdi_household.py --apply
           run "피용자보수비율"     python scripts/labor_share.py --apply
