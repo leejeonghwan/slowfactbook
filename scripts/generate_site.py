@@ -799,14 +799,28 @@ function tipVal(c){
 function loadItem(id){
   return new Promise((ok,no)=>{
     let done=false;
-    const back=()=>{ if(done)return; done=true;
-      fetch("embed/"+id+".json").then(r=>r.ok?r.json():Promise.reject())
-        .then(ok,()=>no(new Error("load failed"))); };
-    window.__FB__=function(it){ if(done)return; done=true; ok(it); };
+    const hit=function(it){ if(done)return; done=true; ok(it); };
+    window.__FB__=hit;
+    // 갓 올린 차트를 배포 전에 열면 클라우드플레어가 그때의 응답(차트가
+    // 아직 없으니 워드프레스 안내 쪽이 html 로 돌아온다)을 네 시간 동안
+    // 물고 있다. 배포가 끝난 뒤에도 같은 주소로는 계속 안 열린다. 그래서
+    // 한 번 떨어지면 쿼리를 붙여 엣지 캐시를 건너뛰고 다시 간다.
+    const retry=()=>{ if(done)return;
+      const v="?r="+Date.now();
+      const give=()=>{ if(done)return;
+        fetch("embed/"+id+".json"+v,{cache:"no-store"})
+          .then(r=>r.ok?r.json():Promise.reject())
+          .then(hit,()=>no(new Error("load failed"))); };
+      const s2=document.createElement("script");
+      s2.src="d/"+encodeURIComponent(id)+".js"+v;
+      s2.onerror=give;
+      s2.onload=()=>setTimeout(give,0);
+      document.head.appendChild(s2);
+    };
     const s=document.createElement("script");
     s.src="d/"+encodeURIComponent(id)+".js";
-    s.onerror=back;
-    s.onload=()=>setTimeout(back,0);   // 파일은 받았는데 __FB__ 를 안 부른 경우
+    s.onerror=retry;
+    s.onload=()=>setTimeout(retry,0);   // 파일은 받았는데 __FB__ 를 안 부른 경우
     document.head.appendChild(s);
   });
 }
