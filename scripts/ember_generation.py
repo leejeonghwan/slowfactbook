@@ -9,6 +9,7 @@
   m-0032  세계 발전원별 비중
   m-0033  한국과 세계의 원전 비중
   m-0034  독일 발전원별 발전량
+  m-0038  프랑스 발전원별 발전량
   m-0036  세계 발전설비 용량
   m-0037  세계 원전 발전량
 
@@ -57,6 +58,7 @@ PINS = [
     ("Germany", "Nuclear", 2010, "gen", 140.556),
     ("World", "Solar", 2025, "cap", 2391.47),
     ("China", "Nuclear", 2025, "gen", 485.23),
+    ("France", "Nuclear", 2022, "gen", 294.73),
 ]
 
 
@@ -234,6 +236,51 @@ def main():
             "합친 것입니다. 엠버 분류를 따랐습니다.",
             "발전량이지 비중이 아닙니다. 독일은 이 기간에 전체 발전량도 "
             "줄었기 때문에 비중으로 보면 모양이 다릅니다.",
+            note_src,
+        ],
+        "updated": ymd,
+    })
+
+    # ---- m-0038 프랑스 발전원별 발전량 ---------------------------
+    fr = {k: [g("France", k, y, "gen") for y in yrs] for k, _, _ in G}
+    frlo = min(range(len(yrs)), key=lambda i: fr["Nuclear"][i] or 1e9)
+    frhi = max(range(len(yrs)), key=lambda i: fr["Nuclear"][i] or 0)
+    out.append({
+        "slide": "m-0038", "category": "기후와 에너지",
+        "title": "프랑스 발전원별 발전량",
+        "labels": labels,
+        "series": [[round(v, 1) if v is not None else None for v in fr[s_]]
+                   for s_, _, _ in G],
+        "seriesNames": [n + "." for _, n, _ in G],
+        "seriesColors": [c for _, _, c in G],
+        "unit": "TWh", "vizType": "line",
+        "source": (f"엠버 Yearly Electricity Data, 프랑스 발전원별 발전량. "
+                   f"{yrs[0]}~{last}년. 단위: TWh."),
+        "sourceUrl": HOME,
+        "notes": [
+            f"{last}년 프랑스는 원전에서 {fr['Nuclear'][-1]:,.0f}TWh 를 "
+            f"얻습니다. 재생 에너지 {fr['Renewables'][-1]:,.0f}TWh, 가스 "
+            f"{fr['Gas'][-1]:,.0f}TWh, 석탄 {fr['Coal'][-1]:,.1f}TWh "
+            f"입니다.",
+            f"원전 발전량이 가장 적었던 해는 {yrs[frlo]}년으로 "
+            f"{fr['Nuclear'][frlo]:,.0f}TWh 입니다. 배관 응력부식균열이 "
+            f"발견돼 원자로 여럿을 멈추고 점검하던 해입니다. 그 뒤 "
+            f"{last}년 {fr['Nuclear'][-1]:,.0f}TWh 까지 돌아왔습니다.",
+            f"그래도 {yrs[frhi]}년의 {fr['Nuclear'][frhi]:,.0f}TWh 에는 "
+            f"못 미칩니다. 프랑스 원전은 1980년대에 몰아 지어서 설비가 "
+            f"함께 늙어 갑니다.",
+            f"재생 에너지는 2000년 {fr['Renewables'][0]:,.0f}TWh 에서 "
+            f"{last}년 {fr['Renewables'][-1]:,.0f}TWh 로 늘었습니다. 늘어난 "
+            f"몫은 거의 풍력과 태양광입니다. 수력은 "
+            f"{g('France', 'Hydro', yrs[0], 'gen'):,.0f}TWh 에서 "
+            f"{g('France', 'Hydro', last, 'gen'):,.0f}TWh 로 제자리고 "
+            f"풍력이 {g('France', 'Wind', last, 'gen'):,.0f}TWh, 태양광이 "
+            f"{g('France', 'Solar', last, 'gen'):,.0f}TWh 입니다.",
+            "같은 기준으로 그린 독일 차트와 나란히 보면 두 나라가 갈라선 "
+            "길이 드러납니다. 독일은 원전을 끝내고 재생 에너지를 "
+            "키웠고 프랑스는 원전을 유지했습니다.",
+            "재생 에너지는 수력과 풍력과 태양광과 바이오에너지를 합친 "
+            "것입니다. 엠버 분류를 따랐습니다.",
             note_src,
         ],
         "updated": ymd,
