@@ -174,6 +174,8 @@ jobs:
           run "방송산업 실태조사"  python scripts/broadcast_industry.py --apply
           run "엠버 발전원"        python scripts/ember_generation.py --apply
           run "엠버 나라별 구성"   python scripts/ember_stack.py --apply
+          run "IRENA 발전비용"    python scripts/irena_lcoe.py --apply
+          run "핵연료 관리부담금"  python scripts/nuclear_backend.py --apply
           run "정산단가"          python scripts/epsis_settlement.py --apply
           run "총지출 증가율"      python scripts/budget_growth.py --apply
           run "나라소득과 가구소득" python scripts/gdi_household.py --apply
