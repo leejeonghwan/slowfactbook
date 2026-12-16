@@ -171,6 +171,7 @@ jobs:
           run "원엔 환율"        python scripts/jpy_krw.py --apply
           run "달러-엔 환율"      python scripts/usd_jpy.py --apply
           run "오피스텔 월세"      python scripts/officetel_rent.py --apply
+          run "방송산업 실태조사"  python scripts/broadcast_industry.py --apply
           run "총지출 증가율"      python scripts/budget_growth.py --apply
           run "나라소득과 가구소득" python scripts/gdi_household.py --apply
           run "피용자보수비율"     python scripts/labor_share.py --apply
