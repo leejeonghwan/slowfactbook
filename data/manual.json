@@ -106704,6 +106704,7 @@
    ],
    "unit": "TWh",
    "vizType": "area",
+   "yMin": 0,
    "source": "엠버 Yearly Electricity Data, 독일의 발전원별 발전량. 2000~2025년. 단위: TWh.",
    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
    "notes": [
@@ -106717,7 +106718,7 @@
     "발전량이지 소비량이 아닙니다. 나라 사이에 주고받은 전력은 들어 있지 않습니다.",
     "엠버는 각국 통계기관과 전력거래소 자료를 모아 같은 기준으로 다시 집계합니다. 그래서 그 나라 통계기관이 내는 수치와 조금씩 다릅니다."
    ],
-   "updated": "2026-12-16 17:33",
+   "updated": "2026-12-16 22:40",
    "id": "c2514"
   },
   {
@@ -107000,6 +107001,7 @@
    ],
    "unit": "TWh",
    "vizType": "area",
+   "yMin": 0,
    "source": "엠버 Yearly Electricity Data, 프랑스의 발전원별 발전량. 2000~2025년. 단위: TWh.",
    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
    "notes": [
@@ -107013,7 +107015,7 @@
     "발전량이지 소비량이 아닙니다. 나라 사이에 주고받은 전력은 들어 있지 않습니다.",
     "엠버는 각국 통계기관과 전력거래소 자료를 모아 같은 기준으로 다시 집계합니다. 그래서 그 나라 통계기관이 내는 수치와 조금씩 다릅니다."
    ],
-   "updated": "2026-12-16 17:33",
+   "updated": "2026-12-16 22:40",
    "id": "c2515"
   },
   {
@@ -107296,6 +107298,7 @@
    ],
    "unit": "TWh",
    "vizType": "area",
+   "yMin": 0,
    "source": "엠버 Yearly Electricity Data, 일본의 발전원별 발전량. 2000~2025년. 단위: TWh.",
    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
    "notes": [
@@ -107309,7 +107312,7 @@
     "발전량이지 소비량이 아닙니다. 나라 사이에 주고받은 전력은 들어 있지 않습니다.",
     "엠버는 각국 통계기관과 전력거래소 자료를 모아 같은 기준으로 다시 집계합니다. 그래서 그 나라 통계기관이 내는 수치와 조금씩 다릅니다."
    ],
-   "updated": "2026-12-16 17:33",
+   "updated": "2026-12-16 22:40",
    "id": "c2516"
   },
   {
@@ -107592,6 +107595,7 @@
    ],
    "unit": "TWh",
    "vizType": "area",
+   "yMin": 0,
    "source": "엠버 Yearly Electricity Data, 스페인의 발전원별 발전량. 2000~2025년. 단위: TWh.",
    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
    "notes": [
@@ -107605,7 +107609,7 @@
     "발전량이지 소비량이 아닙니다. 나라 사이에 주고받은 전력은 들어 있지 않습니다.",
     "엠버는 각국 통계기관과 전력거래소 자료를 모아 같은 기준으로 다시 집계합니다. 그래서 그 나라 통계기관이 내는 수치와 조금씩 다릅니다."
    ],
-   "updated": "2026-12-16 17:33",
+   "updated": "2026-12-16 22:40",
    "id": "c2517"
   },
   {
@@ -107888,6 +107892,7 @@
    ],
    "unit": "TWh",
    "vizType": "area",
+   "yMin": 0,
    "source": "엠버 Yearly Electricity Data, 스웨덴의 발전원별 발전량. 2000~2025년. 단위: TWh.",
    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
    "notes": [
@@ -107901,7 +107906,7 @@
     "발전량이지 소비량이 아닙니다. 나라 사이에 주고받은 전력은 들어 있지 않습니다.",
     "엠버는 각국 통계기관과 전력거래소 자료를 모아 같은 기준으로 다시 집계합니다. 그래서 그 나라 통계기관이 내는 수치와 조금씩 다릅니다."
    ],
-   "updated": "2026-12-16 17:33",
+   "updated": "2026-12-16 22:40",
    "id": "c2518"
   },
   {
@@ -108184,6 +108189,7 @@
    ],
    "unit": "TWh",
    "vizType": "area",
+   "yMin": 0,
    "source": "엠버 Yearly Electricity Data, 한국의 발전원별 발전량. 2000~2025년. 단위: TWh.",
    "sourceUrl": "https://ember-energy.org/data/yearly-electricity-data/",
    "notes": [
@@ -108197,7 +108203,7 @@
     "발전량이지 소비량이 아닙니다. 나라 사이에 주고받은 전력은 들어 있지 않습니다.",
     "엠버는 각국 통계기관과 전력거래소 자료를 모아 같은 기준으로 다시 집계합니다. 그래서 그 나라 통계기관이 내는 수치와 조금씩 다릅니다."
    ],
-   "updated": "2026-12-16 17:33",
+   "updated": "2026-12-16 22:40",
    "id": "c2519"
   },
   {

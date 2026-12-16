@@ -185,6 +185,9 @@ def main():
             "seriesNames": [nm + "." for nm, _, _ in BANDS],
             "seriesColors": [c for _, _, c in BANDS],
             "unit": "TWh", "vizType": "area",
+            # 쌓아 그리는 그림이라 바닥이 0 이어야 띠의 높이가 곧 발전량이
+            # 된다. 자동 축에 맡기면 아래가 잘려 비율이 어긋나 보인다.
+            "yMin": 0,
             "source": (f"엠버 Yearly Electricity Data, {ko}의 발전원별 "
                        f"발전량. {yrs[0]}~{last}년. 단위: TWh."),
             "sourceUrl": HOME,
