@@ -35,6 +35,13 @@
   없어 어느 주인지도 알 수 없으므로 되살리지 않고 버린다. 그래서
   검산은 '못 찾은 값이 앞쪽에 몰려 있는가'를 함께 본다.
 
+  고친 결과를 c2122 에도 쓴다.
+    옛 주소 c2122(slide-1071)가 그대로 남아 라벨이 연도뿐인 채 2026년
+    8월에서 멈춰 있었다. 같은 자료를 그 주소에도 써서 가로축은
+    sparseTick 이 알아서 솎아내고 마우스를 올리면 '26.12.14' 처럼 주를
+    정확히 읽을 수 있게 한다. 한 차트에 쓰는 어댑터는 하나여야 하므로
+    c2122 는 이 어댑터만 건드린다.
+
 같이 그리는 권역 변동률.
   강북지역(CLS_ID 50009)과 강남지역(50013)의 전주 대비 변동률을 선으로
   겹친다. c2034 가 같은 숫자를 서울까지 셋을 막대로 그리는데, 둘만
@@ -286,6 +293,36 @@ def main():
         "updated": ymd,
     }
 
+    # ---- 같은 내용을 옛 주소 c2122 에도 ---------------------------
+    old_rate = {
+        "id": "c2122", "category": "부동산",
+        "title": "주간 아파트 매매 가격 변동률(서울)",
+        "labels": rlab, "series": [rate],
+        "seriesNames": ["전주 대비"],
+        "signColors": {"plus": BLUE, "minus": "#c0322f"},
+        "unit": "%", "vizType": "column",
+        "source": (f"한국부동산원 주간 아파트 매매가격지수(R-ONE "
+                   f"T244183132827305), 서울 전체의 전주 대비 변동률, "
+                   f"{rlab[0]}~{rlab[-1]}. 단위: %."),
+        "sourceUrl": URL,
+        "notes": [
+            f"{len(rate)}주 가운데 오른 주가 {up}주이고 내린 주가 "
+            f"{dn}주입니다.",
+            f"가장 크게 오른 주는 {rhi}의 {max(rate):+.2f}%이고 가장 "
+            f"크게 내린 주는 {rlo}의 {min(rate):+.2f}%입니다.",
+            f"끝 주는 {rlab[-1]}로 {rate[-1]:+.2f}%입니다.",
+            "가로축에는 해가 바뀌는 자리만 찍습니다. 막대에 마우스를 "
+            "올리면 그 주의 날짜가 나옵니다.",
+            "전에는 라벨이 연도뿐이어서 어느 주의 값인지 알 수 "
+            "없었고 출처도 비어 있었습니다. 2012년 앞쪽 구간이 "
+            "있었지만 어느 주인지 알 수 없어 되살리지 않았습니다.",
+            "설과 추석 연휴 주에는 조사를 쉬어 두 주치가 한 칸에 "
+            "담깁니다. 그 주의 막대는 다른 주보다 큽니다.",
+            "서울 전체입니다. 전체가 보합이어도 자치구는 갈립니다.",
+        ],
+        "updated": ymd,
+    }
+
     # ---- 권역 변동률 ---------------------------------------------
     zts = sorted(set.intersection(*[set(zv[c]) for c, _, _ in ZONE]))
     item_zone = None
@@ -426,6 +463,8 @@ def main():
         f"{l} {v}" for l, v in zip(labs[-6:], item["series"][0][-6:])))
     print(f"  {item_rate['slide']} {len(rate)}주, 오른 주 {up} / "
           f"내린 주 {dn}, 끝 {rate[-1]:+.2f}%")
+    print(f"  c2122 {len(rate)}주 {rlab[0]}~{rlab[-1]} (같은 내용, "
+          f"옛 주소)")
     if not a.apply:
         print("\n  (--apply 를 붙이면 overrides.json 과 캐시에 씁니다)")
         return 0
@@ -438,6 +477,11 @@ def main():
     ov.setdefault(CID, {}).update(item)
     if item_wk3:
         ov.setdefault("c2034", {}).update(item_wk3)
+    # 옛 주소 c2122 에도 같은 내용을 쓴다. 라벨이 연도뿐이던 것을
+    # 날짜로 바꾸고 2026년 8월에서 멈춰 있던 것을 끝까지 잇는다.
+    prev22 = ov.get("c2122", {})
+    keep22 = {k: prev22[k] for k in ("slide",) if k in prev22}
+    ov["c2122"] = {**old_rate, **keep22}
     with open(op, "w", encoding="utf-8") as fh:
         json.dump(ov, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
