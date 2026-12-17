@@ -13,16 +13,14 @@
 0을 넘나드는 지표라 늘어난 달과 줄어든 달을 두 계열로 나눠 쌓는다.
 늘어난 쪽이 파랑, 줄어든 쪽이 빨강이다.
 
-c0056 은 한 장에 둘을 담는다.
-  건설업은 취업자 수(c0056)와 증감률(c0054)이 따로 있었다. 같은 표에서
-  나오는 같은 이야기라 한 장으로 합쳤다. 왼쪽 축에 취업자 수를 선으로,
-  오른쪽 축에 전년 동월 대비 증감률을 막대로 그린다. 막대는 늘어난 달이
-  파랑, 줄어든 달이 빨강이다. 계열 하나로는 부호별 색을 낼 수 없어서
-  (signColors 는 계열이 하나일 때만 먹는다) 증가와 감소를 두 계열로
-  나눠 쌓는다.
+건설업은 두 장으로 간다.
+  c0056 은 취업자 수(만 명, 선), m-0047 은 전년 동월 대비 증감률(%, 막대)
+  이다. 한 장에 합쳐 봤지만 축이 둘이면 읽기가 어려워 갈라 두기로 했다.
+  증감률은 제조업(c0053)과 같은 방식으로 늘어난 달과 줄어든 달을 두
+  계열로 나눠 쌓는다. 늘어난 쪽이 파랑, 줄어든 쪽이 빨강이다.
 
-  c0054 는 내린다(drop). api_map.json 에서도 빼야 한다. 그러지 않으면
-  자동 갱신이 되살린다.
+  옛 c0054(건설업 취업자수 증감 추이)는 내렸다. api_map.json 에서도
+  뺐다. 같은 수치를 m-0047 이 맡는다.
 """
 import argparse
 import datetime
@@ -48,6 +46,9 @@ CHARTS = {"c0053": ("10", "제조업", "2014-01")}
 # 증감률이 아니라 취업자 수 자체를 그리는 차트.
 # 차트 id: (산업코드, 산업이름, 계열이 시작하는 달)
 LEVELS = {"c0056": ("41", "건설업", "2013-01")}
+# data/manual.json 에 새로 넣는 증감률 차트.
+# slide 키: (산업코드, 산업이름, 계열이 시작하는 달, 제목)
+MANUAL = {"m-0047": ("41", "건설업", "2014-01", "건설업 취업자 증감률")}
 
 
 def half_up(x, nd=1):
@@ -242,88 +243,18 @@ def main():
         print(f"    검산 재현: {cid} 기존 {tot}달이 모두 일치 "
               f"({oL[-1]} -> {labs[-1]})")
 
-        # 같은 표에서 전년 동월 대비 증감률도 만든다. 앞 열두 달은
-        # 견줄 전년이 없어 빈칸이다.
-        up, dn = [], []
-        for l in labs:
-            k = l[:4] + l[5:]
-            prev = f"{int(l[:4]) - 1}{l[5:]}"
-            if prev in v and v[prev]:
-                r = (v[k] / v[prev] - 1) * 100
-                up.append(round(max(r, 0), 2))
-                dn.append(round(min(r, 0), 2))
-            else:
-                up.append(None)
-                dn.append(None)
-
-        # 검산. 증감률이 옛 c0054 와 맞는가.
-        o54 = old.get("c0054")
-        if o54:
-            oL54 = [str(x) for x in (o54.get("labels") or [])]
-            s54 = o54.get("series") or [[]]
-            pos2 = {l: i for i, l in enumerate(labs)}
-            h2 = t2 = 0
-            g2 = []
-            for i, l in enumerate(oL54):
-                xs = [ser[i] for ser in s54
-                      if i < len(ser) and ser[i] is not None]
-                if not xs or l not in pos2:
-                    continue
-                x = sum(xs)
-                j = pos2[l]
-                if up[j] is None:
-                    continue
-                t2 += 1
-                if abs(x - (up[j] + dn[j])) < 0.08:
-                    h2 += 1
-                elif len(g2) < 4:
-                    g2.append((l, x, round(up[j] + dn[j], 2)))
-            if t2 < 100 or h2 / t2 < 0.98:
-                print(f"  검산 실패: 증감률이 옛 c0054 와 {h2}/{t2} 만 "
-                      f"일치 {g2}")
-                return 1
-            print(f"    검산 재현: 증감률이 옛 c0054 의 {t2}개 값과 "
-                  f"일치 ({oL54[-1]} -> {labs[-1]})")
-
         top = max(range(len(labs)), key=lambda i: vals[i])
-        rr = [(up[i] + dn[i]) if up[i] is not None else None
-              for i in range(len(labs))]
-        big = max((i for i in range(len(labs)) if rr[i] is not None),
-                  key=lambda i: abs(rr[i]))
         out[cid] = {
-            "id": cid,
-            "title": f"{name} 취업자 수와 증감률",
-            "labels": labs, "series": [vals, up, dn],
-            "seriesNames": [f"{name} 취업자(왼쪽).", "늘어난 달(오른쪽).",
-                            "줄어든 달(오른쪽)."],
-            "seriesColors": ["#333333", UP, DOWN],
-            "seriesKinds": ["line", "bar", "bar"],
-            "seriesAxes": [0, 1, 1],
-            "stacked": True,
-            "unit": "만 명", "vizType": "combo",
+            "labels": labs, "series": [vals],
+            "seriesNames": [f"{name} 취업자"],
+            "unit": "만 명", "vizType": "line",
             "source": (f"국가데이터처 경제활동인구조사 산업별 취업자"
-                       f"(KOSIS 101/{TBL}). {name}({code}~42) 취업자 수와 "
-                       f"전년 동월 대비 증감률, {labs[0]}~{labs[-1]}. "
-                       f"단위: 만 명, %."),
+                       f"(KOSIS 101/{TBL}). {name}({code}~42) 취업자 수, "
+                       f"{labs[0]}~{labs[-1]}. 단위: 만 명."),
             "sourceUrl": URL,
             "notes": [
-                f"{labs[-1]} {name} 취업자는 {vals[-1]:,.1f}만 명으로 한 해 "
-                f"전 같은 달보다 {abs(rr[-1]):.1f}% "
-                f"{'늘었습니다' if rr[-1] > 0 else '줄었습니다'}.",
-                f"가장 크게 움직인 달은 {labs[big]}으로 "
-                f"{abs(rr[big]):.1f}% "
-                f"{'늘었습니다' if rr[big] > 0 else '줄었습니다'}.",
-                "축이 둘입니다. 취업자 수는 왼쪽, 증감률은 오른쪽을 "
-                "읽어야 합니다. 늘어난 달은 파랑, 줄어든 달은 "
-                "빨강입니다.",
-                "전에는 취업자 수와 증감률이 두 장으로 나뉘어 "
-                "있었습니다. 같은 표에서 나오는 같은 이야기라 한 장으로 "
-                "합쳤습니다.",
-                "증감률은 앞 열두 달이 비어 있습니다. 견줄 전년 같은 "
-                "달이 없어서입니다.",
-            ] + [
-                f"가장 많았던 달은 {labs[top]}으로 {vals[top]:,.1f}만 "
-                f"명이었습니다. 지금은 그보다 "
+                f"{labs[-1]} {name} 취업자는 {vals[-1]:,.1f}만 명입니다. "
+                f"가장 많았던 {labs[top]}의 {vals[top]:,.1f}만 명보다 "
                 f"{vals[top] - vals[-1]:,.1f}만 명 적습니다.",
                 "원 표의 단위는 천 명입니다. 만 명으로 고칠 때 소수점 "
                 "한 자리에서 반올림했습니다.",
@@ -342,7 +273,92 @@ def main():
             "updated": ymd,
         }
 
+    man = {}
+    for slide, (code, name, start, title) in MANUAL.items():
+        v = pull(key, code)
+        ks = sorted(v)
+        labs, up, dn = [], [], []
+        for k in ks:
+            prev = f"{int(k[:4]) - 1}{k[4:]}"
+            lab = f"{k[:4]}-{k[4:]}"
+            if prev not in v or not v[prev] or lab < start:
+                continue
+            r = (v[k] / v[prev] - 1) * 100
+            labs.append(lab)
+            up.append(round(max(r, 0), 2))
+            dn.append(round(min(r, 0), 2))
+        if len(labs) < 100:
+            print(f"  검산 실패: {slide} 가 {len(labs)}달뿐이다")
+            return 1
+
+        # 검산. 옛 c0054 가 담고 있던 값과 맞는가.
+        o54 = old.get("c0054")
+        if o54 and o54.get("labels"):
+            oL = [str(x) for x in o54["labels"]]
+            s54 = o54.get("series") or [[]]
+            pos = {l: i for i, l in enumerate(labs)}
+            hit = tot = 0
+            gap = []
+            for i, l in enumerate(oL):
+                xs = [ser[i] for ser in s54
+                      if i < len(ser) and ser[i] is not None]
+                if not xs or l not in pos:
+                    continue
+                tot += 1
+                j = pos[l]
+                if abs(sum(xs) - (up[j] + dn[j])) < 0.08:
+                    hit += 1
+                elif len(gap) < 4:
+                    gap.append((l, sum(xs), round(up[j] + dn[j], 2)))
+            if tot < 100 or hit / tot < 0.98:
+                print(f"  검산 실패: {slide} 가 옛 c0054 와 {hit}/{tot} "
+                      f"만 일치 {gap}")
+                return 1
+            print(f"    검산 재현: {slide} 가 옛 c0054 의 {tot}개 값과 "
+                  f"일치 ({oL[-1]} -> {labs[-1]})")
+
+        rr = [up[i] + dn[i] for i in range(len(labs))]
+        big = max(range(len(labs)), key=lambda i: abs(rr[i]))
+        neg = sum(1 for x in rr if x < 0)
+        run = cur = 0
+        for x in rr:
+            cur = cur + 1 if x < 0 else 0
+            run = max(run, cur)
+        man[slide] = {
+            "slide": slide, "category": "노동", "title": title,
+            "labels": labs, "series": [up, dn],
+            "seriesNames": ["늘어난 달.", "줄어든 달."],
+            "seriesColors": [UP, DOWN],
+            "unit": "%", "vizType": "stacked_bar",
+            "source": (f"국가데이터처 경제활동인구조사 산업별 취업자"
+                       f"(KOSIS 101/{TBL}). {name}({code}~42) 취업자 수의 "
+                       f"전년 동월 대비 증감률, {labs[0]}~{labs[-1]}. "
+                       f"단위: %."),
+            "sourceUrl": URL,
+            "notes": [
+                f"{labs[-1]}은 한 해 전 같은 달보다 {abs(rr[-1]):.1f}% "
+                f"{'늘었습니다' if rr[-1] > 0 else '줄었습니다'}. "
+                f"{name} 취업자는 {v[ks[-1]] / 100:,.1f}만 명입니다.",
+                f"가장 크게 움직인 달은 {labs[big]}으로 "
+                f"{abs(rr[big]):.1f}% "
+                f"{'늘었습니다' if rr[big] > 0 else '줄었습니다'}.",
+                f"{len(labs)}달 가운데 {neg}달이 한 해 전보다 줄었습니다. "
+                f"내리 줄어든 가장 긴 구간은 {run}달입니다.",
+                "전년 같은 달과 견준 것이라 계절 차이는 지워집니다. "
+                "늘어난 달은 파랑, 줄어든 달은 빨강입니다.",
+                "취업자 수 자체는 따로 봐야 합니다. 같은 자료로 그린 "
+                "건설업 취업자 수 차트가 있습니다.",
+                "경제활동인구조사의 산업 분류는 2024년에 11차로 "
+                "개정됐습니다. 분류가 바뀐 자리에서는 증감률을 읽을 때 "
+                "조심해야 합니다.",
+            ],
+            "updated": ymd,
+        }
+
     print()
+    for slide, x in man.items():
+        print(f"  {slide} {x['title']} {len(x['labels'])}점 "
+              f"{x['labels'][0]}~{x['labels'][-1]}")
     for cid, x in out.items():
         print(f"  {cid} {len(x['labels'])}점 {x['labels'][0]}~"
               f"{x['labels'][-1]}")
@@ -360,6 +376,25 @@ def main():
         fh.write("\n")
     json.load(open(ovp, encoding="utf-8"))
     print(f"-> data/overrides.json 에 {len(out)}장을 반영했습니다.")
+
+    if man:
+        mp = os.path.join(DATA, "manual.json")
+        mj = json.load(open(mp, encoding="utf-8"))
+        its = mj["items"]
+        for slide, x in man.items():
+            hit = [i for i, y in enumerate(its)
+                   if y.get("slide") == slide]
+            if hit:
+                ex = its[hit[0]]
+                keep = {k: ex[k] for k in ("slide", "id") if k in ex}
+                its[hit[0]] = {**x, **keep}
+            else:
+                its.append(x)
+        with open(mp, "w", encoding="utf-8") as fh:
+            json.dump(mj, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
+        json.load(open(mp, encoding="utf-8"))
+        print(f"-> data/manual.json 에 {len(man)}장을 반영했습니다.")
     return 0
 
 
