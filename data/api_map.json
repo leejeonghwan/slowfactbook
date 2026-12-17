@@ -90,21 +90,6 @@
   "source": "국가데이터처 경제활동인구조사. 연령계층별 고용률, 단위: %.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7002S"
  },
- "c0054": {
-  "label": "건설업 취업자수 증감 추이",
-  "provider": "kosis",
-  "orgId": "101",
-  "tblId": "DT_1DA7E06S_NEW",
-  "itmId": "T30+",
-  "objL1": "41+",
-  "prdSe": "M",
-  "startPrdDe": "201301",
-  "endPrdDe": "203512",
-  "transform": "yoy",
-  "unit": "%",
-  "source": "국가데이터처 경제활동인구조사 산업별 취업자. 건설업 취업자 수의 전년 동월 대비 증감률. 단위: %.",
-  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7E06S_NEW"
- },
  "c2275": {
   "label": "건설업 취업자 수",
   "provider": "kosis",

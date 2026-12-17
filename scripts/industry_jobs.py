@@ -13,10 +13,16 @@
 0을 넘나드는 지표라 늘어난 달과 줄어든 달을 두 계열로 나눠 쌓는다.
 늘어난 쪽이 파랑, 줄어든 쪽이 빨강이다.
 
-섞으면 안 되는 것.
-  c0054(건설업 취업자수 증감 추이)는 같은 표를 쓰지만 api_map.json 에
-  등록돼 자동으로 갱신된다. 여기서 건드리지 않는다. 한 차트에 쓰는
-  어댑터는 하나여야 한다.
+c0056 은 한 장에 둘을 담는다.
+  건설업은 취업자 수(c0056)와 증감률(c0054)이 따로 있었다. 같은 표에서
+  나오는 같은 이야기라 한 장으로 합쳤다. 왼쪽 축에 취업자 수를 선으로,
+  오른쪽 축에 전년 동월 대비 증감률을 막대로 그린다. 막대는 늘어난 달이
+  파랑, 줄어든 달이 빨강이다. 계열 하나로는 부호별 색을 낼 수 없어서
+  (signColors 는 계열이 하나일 때만 먹는다) 증가와 감소를 두 계열로
+  나눠 쌓는다.
+
+  c0054 는 내린다(drop). api_map.json 에서도 빼야 한다. 그러지 않으면
+  자동 갱신이 되살린다.
 """
 import argparse
 import datetime
@@ -236,18 +242,88 @@ def main():
         print(f"    검산 재현: {cid} 기존 {tot}달이 모두 일치 "
               f"({oL[-1]} -> {labs[-1]})")
 
+        # 같은 표에서 전년 동월 대비 증감률도 만든다. 앞 열두 달은
+        # 견줄 전년이 없어 빈칸이다.
+        up, dn = [], []
+        for l in labs:
+            k = l[:4] + l[5:]
+            prev = f"{int(l[:4]) - 1}{l[5:]}"
+            if prev in v and v[prev]:
+                r = (v[k] / v[prev] - 1) * 100
+                up.append(round(max(r, 0), 2))
+                dn.append(round(min(r, 0), 2))
+            else:
+                up.append(None)
+                dn.append(None)
+
+        # 검산. 증감률이 옛 c0054 와 맞는가.
+        o54 = old.get("c0054")
+        if o54:
+            oL54 = [str(x) for x in (o54.get("labels") or [])]
+            s54 = o54.get("series") or [[]]
+            pos2 = {l: i for i, l in enumerate(labs)}
+            h2 = t2 = 0
+            g2 = []
+            for i, l in enumerate(oL54):
+                xs = [ser[i] for ser in s54
+                      if i < len(ser) and ser[i] is not None]
+                if not xs or l not in pos2:
+                    continue
+                x = sum(xs)
+                j = pos2[l]
+                if up[j] is None:
+                    continue
+                t2 += 1
+                if abs(x - (up[j] + dn[j])) < 0.08:
+                    h2 += 1
+                elif len(g2) < 4:
+                    g2.append((l, x, round(up[j] + dn[j], 2)))
+            if t2 < 100 or h2 / t2 < 0.98:
+                print(f"  검산 실패: 증감률이 옛 c0054 와 {h2}/{t2} 만 "
+                      f"일치 {g2}")
+                return 1
+            print(f"    검산 재현: 증감률이 옛 c0054 의 {t2}개 값과 "
+                  f"일치 ({oL54[-1]} -> {labs[-1]})")
+
         top = max(range(len(labs)), key=lambda i: vals[i])
+        rr = [(up[i] + dn[i]) if up[i] is not None else None
+              for i in range(len(labs))]
+        big = max((i for i in range(len(labs)) if rr[i] is not None),
+                  key=lambda i: abs(rr[i]))
         out[cid] = {
-            "labels": labs, "series": [vals],
-            "seriesNames": [f"{name} 취업자"],
-            "unit": "만 명", "vizType": "line",
+            "id": cid,
+            "title": f"{name} 취업자 수와 증감률",
+            "labels": labs, "series": [vals, up, dn],
+            "seriesNames": [f"{name} 취업자(왼쪽).", "늘어난 달(오른쪽).",
+                            "줄어든 달(오른쪽)."],
+            "seriesColors": ["#333333", UP, DOWN],
+            "seriesKinds": ["line", "bar", "bar"],
+            "seriesAxes": [0, 1, 1],
+            "stacked": True,
+            "unit": "만 명", "vizType": "combo",
             "source": (f"국가데이터처 경제활동인구조사 산업별 취업자"
-                       f"(KOSIS 101/{TBL}). {name}({code}~42) 취업자 수, "
-                       f"{labs[0]}~{labs[-1]}. 단위: 만 명."),
+                       f"(KOSIS 101/{TBL}). {name}({code}~42) 취업자 수와 "
+                       f"전년 동월 대비 증감률, {labs[0]}~{labs[-1]}. "
+                       f"단위: 만 명, %."),
             "sourceUrl": URL,
             "notes": [
-                f"{labs[-1]} {name} 취업자는 {vals[-1]:,.1f}만 명입니다. "
-                f"가장 많았던 {labs[top]}의 {vals[top]:,.1f}만 명보다 "
+                f"{labs[-1]} {name} 취업자는 {vals[-1]:,.1f}만 명으로 한 해 "
+                f"전 같은 달보다 {abs(rr[-1]):.1f}% "
+                f"{'늘었습니다' if rr[-1] > 0 else '줄었습니다'}.",
+                f"가장 크게 움직인 달은 {labs[big]}으로 "
+                f"{abs(rr[big]):.1f}% "
+                f"{'늘었습니다' if rr[big] > 0 else '줄었습니다'}.",
+                "축이 둘입니다. 취업자 수는 왼쪽, 증감률은 오른쪽을 "
+                "읽어야 합니다. 늘어난 달은 파랑, 줄어든 달은 "
+                "빨강입니다.",
+                "전에는 취업자 수와 증감률이 두 장으로 나뉘어 "
+                "있었습니다. 같은 표에서 나오는 같은 이야기라 한 장으로 "
+                "합쳤습니다.",
+                "증감률은 앞 열두 달이 비어 있습니다. 견줄 전년 같은 "
+                "달이 없어서입니다.",
+            ] + [
+                f"가장 많았던 달은 {labs[top]}으로 {vals[top]:,.1f}만 "
+                f"명이었습니다. 지금은 그보다 "
                 f"{vals[top] - vals[-1]:,.1f}만 명 적습니다.",
                 "원 표의 단위는 천 명입니다. 만 명으로 고칠 때 소수점 "
                 "한 자리에서 반올림했습니다.",
