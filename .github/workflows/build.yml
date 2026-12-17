@@ -172,6 +172,7 @@ jobs:
           run "달러-엔 환율"      python scripts/usd_jpy.py --apply
           run "오피스텔 월세"      python scripts/officetel_rent.py --apply
           run "방송산업 실태조사"  python scripts/broadcast_industry.py --apply
+          run "육아휴직"          python scripts/parental_leave.py --apply
           run "엠버 발전원"        python scripts/ember_generation.py --apply
           run "엠버 나라별 구성"   python scripts/ember_stack.py --apply
           run "IRENA 발전비용"    python scripts/irena_lcoe.py --apply
