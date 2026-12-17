@@ -22,9 +22,18 @@
   그래서 두 차트의 가장 최근 해가 다를 수 있다. 비고에 밝힌다.
 
 조율과 표준화율.
-  KOSIS 표에는 조율(CR)과 표준화율(SR)이 함께 있다. 통계집의 중앙값과
-  맞춰 보니 조율 쪽이 맞아서 조율을 쓴다. 연령 구조를 보정한 값이
-  아니므로 고령 지역이 불리하게 보일 수 있다. 비고에 적는다.
+  KOSIS 표에는 조율(CR)과 표준화율(SR)이 함께 있다. 시도별은 표준화율을
+  쓴다. 연령 구조를 보정한 값이라 고령 지역이 불리하게 보이는 일을
+  줄인다. 앞서 있던 시도별 비만율 차트(c2383, 질병관리청 「한 눈에 보는
+  건강수명」 2023년)도 표준화율이었고 16개 시도가 소수점까지 같았다.
+  그 차트는 이 차트와 겹쳐 내렸다.
+
+  추이 차트의 중앙값은 통계집 값이라 조율에 가깝다. 두 차트의 기준이
+  다르므로 같은 해 숫자를 곧바로 견주면 안 된다. 비고에 적는다.
+
+세종.
+  세종은 광역이면서 기초가 없어 지역 코드가 네 자리(0071)다. 세 자리만
+  고르면 빠지므로 따로 넣는다.
 
 검산.
   통계집 값과 KOSIS 값이 같은 해에 서로 어긋나지 않는지, 시도 값이
@@ -68,7 +77,7 @@ def sido(key, tbl, year):
     """{시도이름: 조율}. 지역 코드가 세 자리인 것만 고른다."""
     u = ("https://kosis.kr/openapi/Param/statisticsParameterData.do"
          "?method=getList&apiKey=" + key
-         + "&itmId=CR+&objL1=ALL&format=json&jsonVD=Y&prdSe=Y"
+         + "&itmId=SR+&objL1=ALL&format=json&jsonVD=Y&prdSe=Y"
          + f"&startPrdDe={year}&endPrdDe={year}&orgId={ORG}&tblId={tbl}")
     req = urllib.request.Request(u, headers={"User-Agent": "slowfactbook/1.0"})
     with urllib.request.urlopen(req, timeout=150) as r:
@@ -78,7 +87,8 @@ def sido(key, tbl, year):
     out = {}
     for x in d:
         c, v = x.get("C1"), x.get("DT")
-        if c and len(c) == 3 and v not in (None, "", "-"):
+        if c and (len(c) == 3 or c == "0071") \
+                and v not in (None, "", "-"):
             out[x["C1_NM"]] = float(v)
     return out
 
@@ -252,11 +262,12 @@ def main():
             "가로축은 걷기 실천율이 높은 순서입니다. 걷기가 많은 곳이 "
             "비만이 적은 경향이 보이지만 뒤집히는 시도도 있어서 둘을 "
             "곧바로 인과로 읽으면 안 됩니다.",
-            "연령 구조를 보정하지 않은 조율입니다. 고령 인구가 많은 "
-            "지역은 그 때문에 불리하게 보일 수 있습니다. 같은 표에 "
-            "표준화율도 있습니다.",
-            f"시도가 {len(lab)}곳입니다. 세종은 이 표에 값이 없어 "
-            f"빠졌습니다.",
+            "연령 구조를 보정한 표준화율입니다. 고령 인구가 많은 "
+            "지역이 그 때문에 불리하게 보이는 일을 줄인 값입니다. "
+            "같은 표의 조율과는 몇 십분의 1 퍼센트포인트씩 다릅니다.",
+            f"추이 차트의 중앙값은 통계집 값이라 조율에 가깝습니다. "
+            f"기준이 달라 두 차트의 같은 해 숫자를 곧바로 견주면 "
+            f"안 됩니다.",
             (f"걷기와 비만의 기준 연도가 다릅니다({note_y}). KOSIS 에 "
              f"올라오는 때가 달라서입니다."
              if wy != oy else
