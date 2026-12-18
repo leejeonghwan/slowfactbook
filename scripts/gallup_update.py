@@ -132,6 +132,12 @@ def parse(path, section="대통령 직무 수행 평가"):
 
 IDEO_CHART = "c0402"
 IDEO_NAMES = ["진보", "중도+무응답", "보수"]
+# c0402 에서 갈라 쓰는 두 차트.
+#   c0403 은 중도 계열만 떼어 월별로 그린다.
+#   c0404 는 1월과 7월 값만 뽑아 반기로 그린다. 옛 차트의 2026-H1 값
+#   (보수 28, 중도 45, 진보 27)이 c0402 의 2026-01 과 같아서 확인했다.
+IDEO_MID = "c0403"
+IDEO_HALF = "c0404"
 # '전체' 행: 사례수 둘 뒤에 매우보수·약간보수·중도적·약간진보·매우진보·유보·보수계·진보계.
 IDEO_ROW = re.compile(r"전\s*체\s+[\d,]+\s+[\d,]+((?:\s+\d+%){8})")
 
@@ -341,6 +347,7 @@ def main():
         prev = annual_pdf(int(min(ideo)[:4]) - 1)
         if prev:
             ideo = {**parse_ideology(prev), **ideo}
+    ideo_full = {}          # c0402 의 최종 계열. 아래 두 차트가 쓴다.
     base = next((x for x in pool if x.get("id") == IDEO_CHART), None)
     if ideo and base is not None:
         it = {**base, **(ov.get(IDEO_CHART) or {})}
@@ -363,11 +370,15 @@ def main():
                 new = [L for L in sorted(ideo) if L not in labs and (not labs or L > labs[-1])]
                 if not new:
                     print(f"      새로 붙일 달 없음 ({len(labs)}점)")
+                    ideo_full = {L: tuple(ser[k][j] for k in range(3))
+                                 for j, L in enumerate(labs)}
                 elif a.apply:
                     for L in new:
                         labs.append(L)
                         for k in range(3):
                             ser[k].append(ideo[L][k])
+                    ideo_full = {L: tuple(ser[k][j] for k in range(3))
+                                 for j, L in enumerate(labs)}
                     o = dict(ov.get(IDEO_CHART) or {})
                     o.pop("revised", None)
                     o.update({"labels": labs, "series": ser, "unit": "%",
@@ -377,6 +388,128 @@ def main():
                     touched.append((IDEO_CHART, base, new, len(labs)))
                 else:
                     print(f"      붙일 것: {', '.join(new)}")
+                    ideo_full = {L: tuple(ser[k][j] for k in range(3))
+                                 for j, L in enumerate(labs)}
+
+    # ---- c0402 에서 갈라 쓰는 두 차트 ----------------------------
+    if ideo_full and not fail:
+        ideo = ideo_full          # 아래에서는 c0402 의 전체 계열을 쓴다
+        ms = [L for L in sorted(ideo)
+              if all(v is not None for v in ideo[L])]
+
+        # c0403 중도 성향 응답자의 비율 (월별)
+        mid_lab = ms
+        mid_val = [float(ideo[L][1]) for L in ms]
+        prev3 = {**(next((x for x in pool if x.get("id") == IDEO_MID), None)
+                    or {}), **(ov.get(IDEO_MID) or {})}
+        pl = [str(x) for x in (prev3.get("labels") or [])]
+        ps = (prev3.get("series") or [[]])[0]
+        both3 = [L for L in pl if L in ideo]
+        off3 = [(L, ps[pl.index(L)], ideo[L][1]) for L in both3
+                if ps[pl.index(L)] is not None
+                and abs(ps[pl.index(L)] - ideo[L][1]) > 1.01]
+        if len(both3) >= 100 and not off3:
+            print(f"  {IDEO_MID} 중도 성향 응답자의 비율: 겹치는 "
+                  f"{len(both3)}개월이 1%포인트 안에서 같다 "
+                  f"({pl[-1] if pl else '?'} -> {mid_lab[-1]})")
+            if a.apply:
+                o = dict(ov.get(IDEO_MID) or {})
+                o.pop("revised", None)
+                o.update({
+                    "id": IDEO_MID, "category": "정치",
+                    "title": "중도 성향 응답자의 비율",
+                    "labels": mid_lab, "series": [mid_val],
+                    "seriesNames": ["중도와 성향 유보."],
+                    "seriesColors": ["#9a9a9a"],
+                    "unit": "%", "vizType": "line",
+                    "source": ("한국갤럽 데일리 오피니언 월별 통합 "
+                               "교차집계표, 주관적 정치 성향에서 중도와 "
+                               f"성향 유보를 합한 비율. {mid_lab[0]}~"
+                               f"{mid_lab[-1]}. 단위: %."),
+                    "sourceUrl": url, "updated": stamp,
+                    "notes": [
+                        f"{mid_lab[-1]} 중도와 성향 유보를 합한 비율은 "
+                        f"{mid_val[-1]:.0f}% 입니다. 같은 달 진보는 "
+                        f"{ideo[ms[-1]][0]}%, 보수는 {ideo[ms[-1]][2]}% "
+                        f"입니다.",
+                        f"가장 높았던 달은 "
+                        f"{mid_lab[mid_val.index(max(mid_val))]}의 "
+                        f"{max(mid_val):.0f}%, 가장 낮았던 달은 "
+                        f"{mid_lab[mid_val.index(min(mid_val))]}의 "
+                        f"{min(mid_val):.0f}% 입니다.",
+                        "스스로 고른 성향입니다. 조사기관이 가른 것이 "
+                        "아닙니다. 성향을 밝히지 않은 사람(유보)도 "
+                        "함께 셉니다.",
+                        "주관적 정치적 성향 분포 차트와 같은 자료입니다. "
+                        "그쪽은 진보와 보수까지 셋을 쌓아 그리고 "
+                        "이쪽은 가운데만 떼어 흐름을 봅니다.",
+                    ],
+                })
+                ov[IDEO_MID] = o
+                touched.append((IDEO_MID, prev3, [mid_lab[-1]],
+                                len(mid_lab)))
+        else:
+            print(f"  {IDEO_MID} 는 건드리지 않는다: 겹침 {len(both3)}개월, "
+                  f"어긋남 {len(off3)}건 {off3[:3]}")
+
+        # c0404 주관적 정치적 성향 분포 (반기, 1월과 7월)
+        half = [(L, ideo[L]) for L in ms if L[5:7] in ("01", "07")]
+        hlab = [f"{L[:4]}-H{1 if L[5:7] == '01' else 2}" for L, _ in half]
+        hcon = [float(v[2]) for _, v in half]
+        hmid = [float(v[1]) for _, v in half]
+        hpro = [float(v[0]) for _, v in half]
+        prev4 = {**(next((x for x in pool if x.get("id") == IDEO_HALF), None)
+                    or {}), **(ov.get(IDEO_HALF) or {})}
+        p4 = [str(x) for x in (prev4.get("labels") or [])]
+        s4 = prev4.get("series") or []
+        both4 = [L for L in p4 if L in hlab]
+        off4 = []
+        if len(s4) == 3:
+            for L in both4:
+                i, j = p4.index(L), hlab.index(L)
+                for k, new in enumerate((hcon, hmid, hpro)):
+                    if s4[k][i] is not None and abs(s4[k][i] - new[j]) > 1.01:
+                        off4.append((L, k, s4[k][i], new[j]))
+        if len(both4) >= 15 and not off4:
+            print(f"  {IDEO_HALF} 주관적 정치적 성향 분포(반기): 겹치는 "
+                  f"{len(both4)}개 반기가 1%포인트 안에서 같다 "
+                  f"({p4[-1] if p4 else '?'} -> {hlab[-1]})")
+            if a.apply:
+                o = dict(ov.get(IDEO_HALF) or {})
+                o.pop("revised", None)
+                o.update({
+                    "id": IDEO_HALF, "category": "정치",
+                    "title": "주관적 정치적 성향 분포",
+                    "labels": hlab, "series": [hcon, hmid, hpro],
+                    "seriesNames": ["보수.", "중도와 성향 유보.", "진보."],
+                    "seriesColors": ["#c0322f", "#9a9a9a", "#2a5ca8"],
+                    "unit": "%", "vizType": "line",
+                    "source": ("한국갤럽 데일리 오피니언 월별 통합 "
+                               "교차집계표, 주관적 정치 성향. 해마다 "
+                               f"1월과 7월 값. {hlab[0]}~{hlab[-1]}. "
+                               f"단위: %."),
+                    "sourceUrl": url, "updated": stamp,
+                    "notes": [
+                        f"{hlab[-1]}({half[-1][0]}) 기준으로 보수 "
+                        f"{hcon[-1]:.0f}%, 중도와 성향 유보 "
+                        f"{hmid[-1]:.0f}%, 진보 {hpro[-1]:.0f}% 입니다.",
+                        f"{hlab[0]} 에는 보수 {hcon[0]:.0f}%, 중도와 성향 "
+                        f"유보 {hmid[0]:.0f}%, 진보 {hpro[0]:.0f}% "
+                        f"였습니다.",
+                        "반기마다 한 점이 아니라 1월과 7월 한 달의 값을 "
+                        "찍은 것입니다. 반기 전체를 평균한 값이 "
+                        "아닙니다.",
+                        "스스로 고른 성향입니다. 조사기관이 가른 것이 "
+                        "아닙니다.",
+                        "달마다 보려면 같은 자료로 그린 월별 차트가 "
+                        "있습니다.",
+                    ],
+                })
+                ov[IDEO_HALF] = o
+                touched.append((IDEO_HALF, prev4, [hlab[-1]], len(hlab)))
+        else:
+            print(f"  {IDEO_HALF} 는 건드리지 않는다: 겹침 {len(both4)}개, "
+                  f"어긋남 {len(off4)}건 {off4[:3]}")
 
     if fail:
         print("\n겹치는 구간이 어긋나거나 양식이 달라진 차트가 있습니다. "
