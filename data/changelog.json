@@ -12232,5 +12232,33 @@
   "sourceUrl": "https://finance.yahoo.com/quote/TSLA/",
   "keynoteSynced": false,
   "note": ""
+ },
+ {
+  "date": "2026-12-20",
+  "slide": "slide-1444",
+  "id": "c0982",
+  "title": "태양광 패널 가격과 설치 용량",
+  "category": "기후와 에너지",
+  "keynoteSynced": false,
+  "mode": "replace",
+  "from": "1975~2024",
+  "to": "1975~2025",
+  "n": 51,
+  "sourceUrl": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity",
+  "source": "Our World in Data(IRENA 등 가공), 세계 태양광 모듈 평균 가격(2025년 불변 달러, W당)과 누적 설치 용량. 1975~2025년."
+ },
+ {
+  "date": "2026-12-20",
+  "slide": "m-0056",
+  "id": "c2531",
+  "title": "독일 재생 에너지 부담금(EEG-Umlage)",
+  "category": "기후와 에너지",
+  "mode": "new",
+  "from": "2010",
+  "to": "2023",
+  "n": 14,
+  "sourceUrl": "https://www.netztransparenz.de/en/Renewable-energies-and-levies/EEG/EEG-financing/EEG-levies",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
