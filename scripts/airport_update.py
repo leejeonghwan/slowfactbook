@@ -36,13 +36,15 @@ def fetch(y0, m0, y1, m1):
     m = re.search(r"<table.*?</table>", html, re.S)
     if not m:
         raise RuntimeError("결과 표를 찾지 못했습니다")
-    cells = [re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", c))
-             for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", m.group(0), re.S)]
-    # 머리글 14칸(년·월 + 3그룹×3칸 + 그룹명 3칸)을 지나면 11칸씩 한 줄이다
-    body = cells[14:]
+    # 해가 바뀌는 자리마다 'YYYY년소계' 줄이 끼어든다. 그 줄은 칸이 열 개라
+    # 칸을 통째로 늘어놓고 열한 개씩 끊으면 거기서부터 박자가 어긋난다.
+    # 그래서 줄(tr) 단위로 끊고, 첫 두 칸이 연도와 달인 줄만 읽는다.
     out = {}
-    for i in range(0, len(body) - 10, 11):
-        row = body[i:i + 11]
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(0), re.S):
+        row = [re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", c))
+               for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
+        if len(row) < 11:
+            continue
         if not (re.fullmatch(r"\d{4}", row[0]) and re.fullmatch(r"\d{1,2}", row[1])):
             continue
         key = f"{row[0]}-{int(row[1]):02d}"

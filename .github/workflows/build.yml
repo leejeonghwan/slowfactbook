@@ -60,6 +60,7 @@ jobs:
           run "한국갤럽 주간"       python scripts/gallup_weekly.py --apply
           run "갤럽 성향별"      python scripts/gallup_ideology.py --apply
           run "갤럽 출생연도"    python scripts/gallup_birthyear.py --fetch --apply
+          run "외국인 주민"      python scripts/foreign_residents.py --apply
           run "갤럽 응답률"       python scripts/gallup_response.py --apply
           run "리얼미터 주간"       python scripts/realmeter_weekly.py --apply
           run "리얼미터 지역별"     python scripts/realmeter_region.py --fetch 3 --apply
