@@ -133,6 +133,14 @@ def main():
         if day > cutoff:
             print(f"  {s} 는 아직 장이 끝나지 않았습니다 — 다음에 붙입니다.")
             break
+        # 종가가 없는 날. 사흘 안이면 아직 안 올라온 것으로 보고 멈춘다.
+        # 한 번 빈 칸으로 넣으면 다음 실행에서 되메우지 않아 구멍이 남는다.
+        # 사흘이 지나도 없으면 휴장으로 보고 빈 칸으로 넣는다.
+        if px.get(s) is None and (now.date() - day).days < 3:
+            print(f"  {s} 종가가 아직 없습니다 — 다음에 붙입니다.")
+            break
+        if px.get(s) is None:
+            print(f"  {s} 는 휴장으로 보고 지수를 비웁니다.")
         labels.append(s)
         s_app.append(app[i])
         s_px.append(px.get(s))
