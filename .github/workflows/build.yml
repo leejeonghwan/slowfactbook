@@ -178,6 +178,7 @@ jobs:
           run "지역건강통계"      python scripts/community_health.py --apply
           run "일반정부 부채"      python scripts/gov_debt.py --apply
           run "OWID 에너지"       python scripts/owid_energy.py --apply --fetch
+          run "가임 여성 인구"    python scripts/fertile_women.py --fetch --apply
           run "엠버 발전원"        python scripts/ember_generation.py --apply
           run "엠버 나라별 구성"   python scripts/ember_stack.py --apply
           run "IRENA 발전비용"    python scripts/irena_lcoe.py --apply --fetch

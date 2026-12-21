@@ -12260,5 +12260,19 @@
   "sourceUrl": "https://www.netztransparenz.de/en/Renewable-energies-and-levies/EEG/EEG-financing/EEG-levies",
   "note": "",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-21",
+  "slide": "m-0057",
+  "id": "c2537",
+  "title": "전국일간지 월별 기사 건수(빅카인즈 수록 기준)",
+  "category": "미디어와 저널리즘",
+  "mode": "new",
+  "from": "1990-01",
+  "to": "2026-11",
+  "n": 443,
+  "sourceUrl": "https://www.bigkinds.or.kr",
+  "note": "신문사가 실제로 낸 기사 수가 아니라 빅카인즈에 수록된 기사 수다. 수록 시작 시점이 신문마다 다르다(문화일보 1991년 11월, 내일신문 2003년 10월, 아시아투데이 2013년 1월, 조선일보 2018년 1월). 빈칸은 수록이 없는 달이다. 수록 기준 변경으로 보이는 급변이 여럿 있다(세계일보 2013~2015년, 국민일보와 중앙일보 2014년 말~2015년, 아시아투데이 2018년 7월 급증과 2026년 급감, 서울신문 2026년 2~3월 급감). 연도 간 비교에 주의해야 한다. 2026년 12월은 집계에서 뺐다.",
+  "keynoteSynced": false
  }
 ]
