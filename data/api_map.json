@@ -733,5 +733,39 @@
     "objL2": "60+"
    }
   ]
+ },
+ "c0842": {
+  "label": "E-7 체류자격 이주노동자 규모",
+  "provider": "kosis",
+  "orgId": "111",
+  "tblId": "DT_1B040A5A",
+  "itmId": "T01+",
+  "objL1": "AAC000+",
+  "objL2": "13102870964B.0+",
+  "objL3": "AAB065+",
+  "prdSe": "Y",
+  "startPrdDe": "2013",
+  "endPrdDe": "2035",
+  "round": 0,
+  "unit": "명",
+  "source": "법무부 출입국·외국인정책 통계, 국적(지역) 및 체류자격별 체류외국인 현황. 해마다 12월 31일 기준. 단위: 명.",
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=111&tblId=DT_1B040A5A"
+ },
+ "c0843": {
+  "label": "E-9 체류자격 이주노동자 규모",
+  "provider": "kosis",
+  "orgId": "111",
+  "tblId": "DT_1B040A5A",
+  "itmId": "T01+",
+  "objL1": "AAC000+",
+  "objL2": "13102870964B.0+",
+  "objL3": "AAB068+",
+  "prdSe": "Y",
+  "startPrdDe": "2013",
+  "endPrdDe": "2035",
+  "round": 0,
+  "unit": "명",
+  "source": "법무부 출입국·외국인정책 통계, 국적(지역) 및 체류자격별 체류외국인 현황. 해마다 12월 31일 기준. 단위: 명.",
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=111&tblId=DT_1B040A5A"
  }
 }
