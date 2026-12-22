@@ -12428,5 +12428,33 @@
   "sourceUrl": "https://www.fnnews.com/news/202607060551374331",
   "note": "",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-22",
+  "slide": "m-0075",
+  "id": "c2555",
+  "title": "한국 커피 수입 중량과 금액",
+  "category": "식량",
+  "mode": "new",
+  "from": "2010",
+  "to": "2025",
+  "n": 16,
+  "sourceUrl": "https://comtradeplus.un.org/",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-22",
+  "slide": "m-0076",
+  "id": "c2556",
+  "title": "2026년 1~10월 커피 생두와 원두 수입량 증감률",
+  "category": "식량",
+  "mode": "new",
+  "from": "일반 커피",
+  "to": "디카페인 커피",
+  "n": 2,
+  "sourceUrl": "https://www.heraldk.com/article/2026112719240438081",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
