@@ -12484,5 +12484,19 @@
   "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
   "note": "",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-22",
+  "slide": "m-0079",
+  "id": "c2559",
+  "title": "세계 커피 생산량, 아라비카와 로부스타",
+  "category": "식량",
+  "mode": "new",
+  "from": "2005/06",
+  "to": "2026/27",
+  "n": 22,
+  "sourceUrl": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
