@@ -12456,5 +12456,33 @@
   "sourceUrl": "https://www.heraldk.com/article/2026112719240438081",
   "note": "",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-22",
+  "slide": "m-0077",
+  "id": "c2557",
+  "title": "아라비카와 로부스타 커피 국제 가격",
+  "category": "식량",
+  "mode": "new",
+  "from": "2010-01",
+  "to": "2026-11",
+  "n": 203,
+  "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-22",
+  "slide": "m-0078",
+  "id": "c2558",
+  "title": "아라비카와 로부스타 커피 가격 배율",
+  "category": "식량",
+  "mode": "new",
+  "from": "2010-01",
+  "to": "2026-11",
+  "n": 203,
+  "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
