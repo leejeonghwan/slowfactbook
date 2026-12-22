@@ -123021,7 +123021,7 @@
    "category": "식량",
    "source": "미국 농무부(USDA) 해외농업청 PSD 커피 통계(2026년 12월). 나라별 작물연도 합계. 2005는 2005/06 작물연도. 2026(2026/27)은 전망치, 단위: 백만 포대(60kg)",
    "sourceUrl": "https://apps.fas.usda.gov/psdonline/app/index.html#/app/downloads",
-   "vizType": "stacked_bar",
+   "vizType": "line",
    "labels": [
     "2005",
     "2006",
