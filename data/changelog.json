@@ -12386,5 +12386,47 @@
   "revised": 0,
   "filled": 0,
   "source": "ICE 뉴욕 아라비카 커피 선물 연평균 가격. 2025년까지는 기존 키노트 값, 2026년은 야후 파이낸스 KC=F 일별 종가를 12월 22일까지 평균한 값(같은 방식으로 계산한 2025년 값은 3.68로 기존 값과 1% 남짓 차이), 단위: 달러/파운드"
+ },
+ {
+  "date": "2026-12-22",
+  "slide": "m-0072",
+  "id": "c2552",
+  "title": "커피음료점 사업자 수",
+  "category": "소비와 물가",
+  "mode": "new",
+  "from": "2020-01",
+  "to": "2026-09",
+  "n": 81,
+  "sourceUrl": "https://www.data.go.kr/data/15061118/fileData.do",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-22",
+  "slide": "m-0073",
+  "id": "c2553",
+  "title": "저가 커피 6대 브랜드 매장 수",
+  "category": "소비와 물가",
+  "mode": "new",
+  "from": "2023",
+  "to": "2026",
+  "n": 4,
+  "sourceUrl": "https://www.fnnews.com/news/202611301451468841",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-22",
+  "slide": "m-0074",
+  "id": "c2554",
+  "title": "폐업 사업자 수와 5년 이상 영업한 사업자 비중",
+  "category": "소비와 물가",
+  "mode": "new",
+  "from": "2016",
+  "to": "2025",
+  "n": 10,
+  "sourceUrl": "https://www.fnnews.com/news/202607060551374331",
+  "note": "",
+  "keynoteSynced": false
  }
 ]

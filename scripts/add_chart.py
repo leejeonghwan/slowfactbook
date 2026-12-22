@@ -84,8 +84,8 @@ def main():
             "seriesNames": names, "series": [[None if v is None else round(v, 6) for v in s] for s in series],
             "updated": stamp}
     if viz == "combo":
-        item["seriesKinds"] = ["column"] * (len(series) - 1) + ["line"]
-        item["seriesAxes"] = ["y"] * (len(series) - 1) + ["y2"]
+        item["seriesKinds"] = ["bar"] * (len(series) - 1) + ["line"]
+        item["seriesAxes"] = [0] * (len(series) - 1) + [1]
 
     print(f"새 차트: {slide} [{a.category}] {a.title}  ({viz})")
     print(f"  {labels[0]} ~ {labels[-1]}  {len(labels)}점 × {len(series)}계열  {names}" +
