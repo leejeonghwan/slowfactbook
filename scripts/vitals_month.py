@@ -258,13 +258,21 @@ def main():
                   if abs(o["series"][0][i] - bir[i]) < 1200)
     straight = sum(1 for i in range(12)
                    if abs(o["series"][0][i] - mar[i]) < 1200)
-    if swapped < 10 or straight > 2:
-        print(f"  검산 실패: c0116 이 뒤바뀐 것이 아닌 듯하다 "
+    # 처음 돌릴 때는 이름이 맞바뀐 것을 바로잡는 일이었다. 한 번 고치고
+    # 나면 그 다음부터는 이미 제자리이므로, 제자리인 것도 통과로 본다.
+    # 둘 다 아니면 다른 자료가 들어온 것이라 멈춘다.
+    if swapped >= 10 and straight <= 2:
+        print(f"    검산 뒤바뀜: c0116 의 '혼인' 계열이 열두 달 가운데 "
+              f"{swapped}달에서 출생아 평균과 맞고 혼인 평균과는 "
+              f"{12-straight}달이 다름 — 이름이 맞바뀐 것이 맞습니다")
+    elif straight >= 10 and swapped <= 2:
+        print(f"    검산 제자리: c0116 의 '혼인' 계열이 열두 달 가운데 "
+              f"{straight}달에서 혼인 평균과 맞음 — 이미 바로잡힌 "
+              f"차트입니다. 평균 구간만 새로 셉니다")
+    else:
+        print(f"  검산 실패: c0116 이 뒤바뀐 것도 제자리도 아니다 "
               f"(뒤바뀜 {swapped}/12, 그대로 {straight}/12)")
         return 1
-    print(f"    검산 뒤바뀜: c0116 의 '혼인' 계열이 열두 달 가운데 "
-          f"{swapped}달에서 출생아 평균과 맞고 혼인 평균과는 "
-          f"{12-straight}달이 다름 — 이름이 맞바뀐 것이 맞습니다")
     out["c0116"] = {
         "labels": [f"{i}월" for i in range(1, 13)],
         "series": [mar, bir], "seriesNames": ["혼인", "출생"],

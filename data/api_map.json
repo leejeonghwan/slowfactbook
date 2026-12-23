@@ -767,5 +767,23 @@
   "unit": "명",
   "source": "법무부 출입국·외국인정책 통계, 국적(지역) 및 체류자격별 체류외국인 현황. 해마다 12월 31일 기준. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=111&tblId=DT_1B040A5A"
+ },
+ "c0602": {
+  "label": "전남과 전국 합계출산율 추이",
+  "provider": "kosis",
+  "orgId": "101",
+  "tblId": "DT_1B81A17",
+  "itmId": "T1+",
+  "objL1": "36+00+",
+  "prdSe": "Y",
+  "startPrdDe": "1993",
+  "endPrdDe": "2035",
+  "round": 3,
+  "names": [
+   "전남",
+   "전국"
+  ],
+  "source": "국가데이터처 인구동향조사. 시도별 합계출산율. 단위: 명.",
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B81A17"
  }
 }
