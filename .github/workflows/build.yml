@@ -62,6 +62,7 @@ jobs:
           run "갤럽 출생연도"    python scripts/gallup_birthyear.py --fetch --apply
           run "외국인 주민"      python scripts/foreign_residents.py --apply
           run "이민자 고용"      python scripts/immigrant_labor.py --apply
+          run "카페 창업"        python scripts/cafe_startup.py --apply
           run "청년 이행기"      python scripts/youth_transition.py --apply
           run "갤럽 응답률"       python scripts/gallup_response.py --apply
           run "리얼미터 주간"       python scripts/realmeter_weekly.py --apply
