@@ -238210,5 +238210,29 @@
  "slide-1417": {
   "drop": true,
   "dropNote": "slide-1412(c0962)과 같은 차트의 사본. c0962 갱신 뒤 사본이 옛 값으로 임베드를 덮어 내림(2026-12-06)."
+ },
+ "m-0085": {
+  "signColors": {
+   "minus": "#c0322f",
+   "plus": "#2a5ca8"
+  }
+ },
+ "m-0086": {
+  "signColors": {
+   "minus": "#c0322f",
+   "plus": "#2a5ca8"
+  }
+ },
+ "m-0087": {
+  "signColors": {
+   "minus": "#c0322f",
+   "plus": "#2a5ca8"
+  }
+ },
+ "m-0088": {
+  "seriesColors": [
+   "#2a5ca8",
+   "#8E9099"
+  ]
  }
 }

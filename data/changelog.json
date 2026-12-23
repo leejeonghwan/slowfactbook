@@ -12736,5 +12736,61 @@
   "sourceUrl": "",
   "note": "",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-23",
+  "slide": "m-0085",
+  "id": "c2565",
+  "title": "한국 대형주 2026년 주가 등락률",
+  "category": "주식",
+  "mode": "new",
+  "from": "삼성전기",
+  "to": "HD현대중공업",
+  "n": 22,
+  "sourceUrl": "https://www.ft.com/content/9c5caedc-cac6-44b8-bd66-176f82ecbafd",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-23",
+  "slide": "m-0086",
+  "id": "c2566",
+  "title": "세계 시가총액 상위 15개 기업 2026년 주가 등락률",
+  "category": "주식",
+  "mode": "new",
+  "from": "마이크론",
+  "to": "엔비디아",
+  "n": 15,
+  "sourceUrl": "https://www.ft.com/content/9c5caedc-cac6-44b8-bd66-176f82ecbafd",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-23",
+  "slide": "m-0087",
+  "id": "c2567",
+  "title": "2026년 세계 대형주 상승률과 하락률 상위 10개",
+  "category": "주식",
+  "mode": "new",
+  "from": "삼성전기(한국)",
+  "to": "썬그로우(중국)",
+  "n": 20,
+  "sourceUrl": "https://www.ft.com/content/9c5caedc-cac6-44b8-bd66-176f82ecbafd",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-23",
+  "slide": "m-0088",
+  "id": "c2568",
+  "title": "국가별 대형주 2026년 주가 등락률",
+  "category": "주식",
+  "mode": "new",
+  "from": "한국",
+  "to": "홍콩",
+  "n": 22,
+  "sourceUrl": "https://www.ft.com/content/9c5caedc-cac6-44b8-bd66-176f82ecbafd",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
