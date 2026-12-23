@@ -12680,5 +12680,61 @@
   "sourceUrl": "https://finance.yahoo.com/quote/TSLA/",
   "keynoteSynced": false,
   "note": ""
+ },
+ {
+  "date": "2026-12-23",
+  "slide": "m-0081",
+  "id": "c2561",
+  "title": "월별 수출과 반도체 비중",
+  "category": "수출과 무역",
+  "mode": "new",
+  "from": "2024-01",
+  "to": "2026-11",
+  "n": 35,
+  "sourceUrl": "https://www.motir.go.kr/",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-23",
+  "slide": "m-0082",
+  "id": "c2562",
+  "title": "반도체 업종 제외 경제 성장률",
+  "category": "지속가능한 성장",
+  "mode": "new",
+  "from": "2026",
+  "to": "2027",
+  "n": 2,
+  "sourceUrl": "",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-23",
+  "slide": "m-0083",
+  "id": "c2563",
+  "title": "엔비디아 GPU 26만 장 공급처",
+  "category": "기업과 산업",
+  "mode": "new",
+  "from": "네이버클라우드",
+  "to": "현대차그룹",
+  "n": 5,
+  "sourceUrl": "",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-23",
+  "slide": "m-0084",
+  "id": "c2564",
+  "title": "미래대응기금 재원",
+  "category": "조세와 재정",
+  "mode": "new",
+  "from": "추가세수",
+  "to": "초과세수",
+  "n": 2,
+  "sourceUrl": "",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
