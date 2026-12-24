@@ -36,5 +36,18 @@
   ],
   "source": "IMF World Economic Outlook, 1인당 명목 GDP(현재 미국 달러). 2024년까지는 실적, 2025년부터는 IMF 전망. 단위: 달러.",
   "sourceUrl": "https://www.imf.org/external/datamapper/NGDPDPC@WEO/KOR/JPN"
+ },
+ "c2569": {
+  "indicator": "NGDPDPC",
+  "country": "KOR",
+  "from": "1980",
+  "split": 2024,
+  "unit": "달러",
+  "seriesNames": [
+   "1인당 GDP",
+   "IMF 전망"
+  ],
+  "source": "IMF World Economic Outlook, 1인당 명목 GDP(현재 미국 달러). 2024년까지는 실적, 2025년부터는 IMF 전망. 단위: 달러.",
+  "sourceUrl": "https://www.imf.org/external/datamapper/NGDPDPC@WEO/KOR"
  }
 }
