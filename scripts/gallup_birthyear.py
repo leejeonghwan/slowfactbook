@@ -69,8 +69,17 @@ AGE = re.compile(r"(\d{1,2})세\s")
 NET_YEAR = re.compile(r"(-?\d{1,3})\s+((?:19|20)\d{2})\s")
 BARE_YEAR = re.compile(r"(?<![\d,])((?:19|20)\d{2})(?![\d%])")
 
-# 조사 연도별 선 색. 오래된 해일수록 연하고 가장 최근 해를 세워 놓는다.
-TONE = ["#d4d4d4", "#b4b4b4", "#949494", "#6e6e6e", "#454545", "#c0322f"]
+# 조사 연도별 선 색. 오래된 해일수록 연하고 가장 최근 해만 빨강으로
+# 세워 놓는다. 해가 늘어도 회색이 고르게 벌어지도록 그때그때 만든다.
+def tones(n):
+    if n <= 1:
+        return ["#c0322f"]
+    lo, hi = 0xd8, 0x3c                      # 연한 회색에서 짙은 회색으로
+    out = []
+    for i in range(n - 1):
+        v = round(lo + (hi - lo) * i / max(n - 2, 1))
+        out.append("#%02x%02x%02x" % (v, v, v))
+    return out + ["#c0322f"]
 
 
 def years_available():
@@ -233,8 +242,7 @@ def main():
         "title": "출생 연도별 보수와 진보",
         "labels": labels, "series": ser,
         "seriesNames": [f"{y}년 조사." for y in ys],
-        "seriesColors": TONE[-len(ys):] if len(ys) <= len(TONE)
-        else ["#9a9a9a"] * (len(ys) - 1) + ["#c0322f"],
+        "seriesColors": tones(len(ys)),
         "unit": "%포인트", "vizType": "line",
         "source": (f"한국갤럽 데일리 오피니언 연간 통합, 출생 연도 한 해 "
                    f"단위 주관적 정치 성향. '보수' 응답 비율에서 '진보' "

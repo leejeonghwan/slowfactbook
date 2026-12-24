@@ -62,7 +62,17 @@ def latest_pdf():
         if not os.path.exists(path):
             open(path, "wb").write(_get(url))
         return path, url
-    raise SystemExit("목록에서 'N월 통합 포함' 호를 찾지 못했습니다 — 페이지 구조가 바뀐 듯합니다.")
+    # 연말에는 주간 호가 쉬고 '월별·연간 통합' 한 건으로 나온다. 그때는
+    # 목록에 '통합 포함' 이 붙은 호가 없다. 연간 통합 파일에 그 해 열두
+    # 달의 통합표가 다 들어 있으므로 그쪽으로 넘어간다.
+    now = datetime.datetime.now(KST)
+    for y in (now.year, now.year - 1):
+        path = annual_pdf(y)
+        if path:
+            print(f"  목록에 '통합 포함' 호가 없어 {y}년 연간 통합호를 "
+                  f"씁니다")
+            return path, LIST
+    raise SystemExit("목록에서 'N월 통합 포함' 호도, 연간 통합호도 찾지 못했습니다 — 페이지 구조가 바뀐 듯합니다.")
 
 
 def annual_pdf(year):
