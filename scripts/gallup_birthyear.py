@@ -313,56 +313,72 @@ def main():
         "updated": ymd,
     }
 
-    # ---- 차트 3. 같은 값을 눕혀 그린 것 --------------------------
-    dl = data[last]
-    bl = sorted(dl)
-    net = [dl[b][0] - dl[b][1] for b in bl]
-    pos = [b for b, v in zip(bl, net) if v > 0]
-    neg = [b for b, v in zip(bl, net) if v < 0]
-    tip = max(zip(net, bl))
-    dip = min(zip(net, bl))
-    three = {
-        "slide": "m-0063", "category": "정치와 선거",
-        "title": "출생 연도별 보수와 진보",
-        "labels": [str(b) for b in bl], "series": [net],
-        "seriesNames": ["보수에서 진보를 뺀 값."],
-        "seriesColors": ["#5f5f5f"],
-        "signColors": {"plus": "#c0322f", "minus": "#2a5ca8"},
-        "unit": "%포인트", "vizType": "bar",
-        "source": (f"한국갤럽 데일리 오피니언 {last}년 연간 통합, 출생 "
-                   f"연도 한 해 단위 주관적 정치 성향. '보수' 응답 "
-                   f"비율에서 '진보' 응답 비율을 뺀 값. 단위: %포인트."),
-        "sourceUrl": HOME,
-        "notes": [
-            f"오른쪽으로 뻗으면 그 해에 태어난 사람들 가운데 보수가 "
-            f"많다는 뜻이고 왼쪽으로 뻗으면 진보가 많다는 뜻입니다. "
-            f"{last}년 조사에서 {bl[0]}년생부터 {bl[-1]}년생까지 "
-            f"{len(bl)}개 출생 연도를 한 줄씩 그렸습니다.",
-            f"가장 오른쪽은 {tip[1]}년생으로 {tip[0]:+d}%포인트, 가장 "
-            f"왼쪽은 {dip[1]}년생으로 {dip[0]:+d}%포인트입니다. "
-            f"보수가 많은 출생 연도가 {len(pos)}개, 진보가 많은 출생 "
-            f"연도가 {len(neg)}개입니다.",
-            "같은 값을 선으로 겹쳐 그린 차트가 따로 있습니다. 해마다 "
-            "어떻게 움직였는지는 그쪽이 낫고, 한 해 안에서 세대가 "
-            "갈리는 자리는 이쪽이 낫습니다.",
-            "한 살 단위로 쪼갠 집계라 한 해 치 조사를 모두 모아야 "
-            "합니다. 한국갤럽이 12월 말에 내는 연간 통합호에만 "
-            f"실립니다. {last}년 통합호의 표본은 3만 8000명대입니다.",
-            "'귀하의 정치적 성향은 어떻습니까'라고 묻고 보수, 중도, "
-            "진보 가운데 고르게 한 결과입니다. 스스로 붙인 이름표이지 "
-            "정책 태도를 재서 매긴 값이 아닙니다.",
-            "같은 사람을 따라간 조사가 아닙니다. 해마다 다른 사람을 "
-            "뽑아 묻고 출생 연도로 다시 묶은 것입니다.",
-        ],
-        "updated": ymd,
-    }
+    # ---- 차트 3. 같은 값을 눕혀, 조사 연도마다 한 장씩 -----------
+    # 한 해 안에서 세대가 갈리는 자리를 보는 차트라 해를 겹쳐 그리면
+    # 읽을 수가 없다. 조사 연도마다 따로 그린다. m-0063 은 가장 최근
+    # 해이고 번호가 이미 붙어 있어 그대로 쓴다.
+    SLIDES = {2026: "m-0063", 2020: "m-0095", 2021: "m-0096",
+              2022: "m-0097", 2023: "m-0098", 2024: "m-0099",
+              2025: "m-0100"}
+    bars = []
+    for yr in ys:
+        slide = SLIDES.get(yr)
+        if not slide:
+            print(f"  건너뜀: {yr}년에 붙일 슬라이드 번호가 없다")
+            continue
+        dl = data[yr]
+        bl = sorted(dl)
+        net = [dl[b][0] - dl[b][1] for b in bl]
+        pos = [b for b, v in zip(bl, net) if v > 0]
+        neg = [b for b, v in zip(bl, net) if v < 0]
+        tip = max(zip(net, bl))
+        dip = min(zip(net, bl))
+        bars.append({
+            "slide": slide, "category": "정치와 선거",
+            "title": f"출생 연도별 보수와 진보({yr})",
+            "labels": [str(x) for x in bl], "series": [net],
+            "seriesNames": ["보수에서 진보를 뺀 값."],
+            "seriesColors": ["#5f5f5f"],
+            "signColors": {"plus": "#c0322f", "minus": "#2a5ca8"},
+            "unit": "%포인트", "vizType": "bar",
+            "source": (f"한국갤럽 데일리 오피니언 {yr}년 연간 통합, 출생 "
+                       f"연도 한 해 단위 주관적 정치 성향. '보수' 응답 "
+                       f"비율에서 '진보' 응답 비율을 뺀 값. 단위: %포인트."),
+            "sourceUrl": HOME,
+            "notes": [
+                f"오른쪽으로 뻗으면 그 해에 태어난 사람들 가운데 보수가 "
+                f"많다는 뜻이고 왼쪽으로 뻗으면 진보가 많다는 뜻입니다. "
+                f"{yr}년 조사에서 {bl[0]}년생부터 {bl[-1]}년생까지 "
+                f"{len(bl)}개 출생 연도를 한 줄씩 그렸습니다.",
+                f"가장 오른쪽은 {tip[1]}년생으로 {tip[0]:+d}%포인트, 가장 "
+                f"왼쪽은 {dip[1]}년생으로 {dip[0]:+d}%포인트입니다. "
+                f"보수가 많은 출생 연도가 {len(pos)}개, 진보가 많은 출생 "
+                f"연도가 {len(neg)}개입니다.",
+                "조사 연도마다 한 장씩 있습니다. 해마다 어떻게 움직였는지는 "
+                "선으로 겹쳐 그린 차트가 낫고, 한 해 안에서 세대가 갈리는 "
+                "자리는 이쪽이 낫습니다.",
+                "한 살 단위로 쪼갠 집계라 한 해 치 조사를 모두 모아야 "
+                "합니다. 한국갤럽이 12월 말에 내는 연간 통합호에만 "
+                "실립니다.",
+                "'귀하의 정치적 성향은 어떻습니까'라고 묻고 보수, 중도, "
+                "진보 가운데 고르게 한 결과입니다. 스스로 붙인 이름표이지 "
+                "정책 태도를 재서 매긴 값이 아닙니다.",
+                "같은 사람을 따라간 조사가 아닙니다. 해마다 다른 사람을 "
+                "뽑아 묻고 출생 연도로 다시 묶은 것입니다.",
+            ],
+            "updated": ymd,
+        })
 
-    for it in (one, two, three):
+    for it in [one, two] + bars:
         print(f"\n  {it['slide']} {it['title']} {len(it['labels'])}점")
-        if it["slide"] == "m-0063":
-            print(f"    보수 우위 {len(pos)}개, 진보 우위 {len(neg)}개 "
-                  f"| 최대 {tip[1]}년생 {tip[0]:+d}, "
-                  f"최소 {dip[1]}년생 {dip[0]:+d}")
+        if it["slide"] in SLIDES.values():
+            v = it["series"][0]
+            lb = it["labels"]
+            t = max(zip(v, lb))
+            d = min(zip(v, lb))
+            print(f"    보수 우위 {sum(1 for x in v if x > 0)}개, 진보 "
+                  f"우위 {sum(1 for x in v if x < 0)}개 | 최대 "
+                  f"{t[1]}년생 {t[0]:+d}, 최소 {d[1]}년생 {d[0]:+d}")
         elif it["slide"] == "m-0058":
             for lb, v in zip(it["labels"], avg):
                 print(f"    {lb}  {v:+.1f}")
@@ -378,7 +394,7 @@ def main():
     mp = os.path.join(DATA, "manual.json")
     man = json.load(open(mp, encoding="utf-8"))
     items = man["items"]
-    for it in (one, two, three):
+    for it in [one, two] + bars:
         hit = [i for i, x in enumerate(items) if x.get("slide") == it["slide"]]
         if hit:
             ex = items[hit[0]]
