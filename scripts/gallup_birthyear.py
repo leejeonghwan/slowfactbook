@@ -65,7 +65,9 @@ PDF = ("https://www.gallup.co.kr/dir/GallupKoreaDaily/"
 HOME = "https://www.gallup.co.kr/gallupdb/report.asp"
 FIRST = 2020
 
-AGE = re.compile(r"(\d{1,2})세\s")
+# '80세+' 는 세 뒤에 공백이 아니라 + 가 온다. 이걸 놓치면 그 줄이
+# 두 기록을 한 덩어리로 읽어 왼쪽 나이 칸에 80세 이상 값이 들어간다.
+AGE = re.compile(r"(\d{1,2})세\+?\s")
 NET_YEAR = re.compile(r"(-?\d{1,3})\s+((?:19|20)\d{2})\s")
 BARE_YEAR = re.compile(r"(?<![\d,])((?:19|20)\d{2})(?![\d%])")
 
@@ -222,6 +224,26 @@ def main():
               f"{len(jump)}군데 {jump[:3]}")
         return 1
     print("    검산 통과: 이웃한 두 해 사이에 45%포인트 넘게 튄 자리가 없다")
+
+    # 한 해 안에서 이웃한 출생 연도끼리도 완만하게 움직인다. 양옆 모두와
+    # 25%포인트 넘게, 그것도 같은 쪽으로 벌어진 칸은 읽기를 잘못한
+    # 자리다. '80세+' 를 못 잡아 옆 기록을 집어 오던 버그가 이렇게 났다.
+    spike = []
+    for y in ys:
+        dd = data[y]
+        bs = sorted(dd)
+        for i in range(1, len(bs) - 1):
+            lo, mid, hi = (dd[bs[i - 1]][0] - dd[bs[i - 1]][1],
+                           dd[bs[i]][0] - dd[bs[i]][1],
+                           dd[bs[i + 1]][0] - dd[bs[i + 1]][1])
+            if ((mid - lo > 25 and mid - hi > 25)
+                    or (lo - mid > 25 and hi - mid > 25)):
+                spike.append((y, bs[i], lo, mid, hi))
+    if spike:
+        print(f"  검산 실패: 양옆과 25%포인트 넘게 어긋난 칸 "
+              f"{len(spike)}개 {spike[:3]}")
+        return 1
+    print("    검산 통과: 한 해 안에서 양옆과 크게 어긋난 출생 연도가 없다")
 
     # ---- 차트 1. 출생 연도별 순지수 ------------------------------
     lo = max(min(data[y]) for y in ys)
