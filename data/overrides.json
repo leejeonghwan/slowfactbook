@@ -1009,7 +1009,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1YL20531E",
   "title": "15~29세 실업률",
   "unit": "%",
-  "updated": "2026-12-24 14:43",
+  "updated": "2026-12-25 14:54",
   "vizType": "line"
  },
  "c0015": {
@@ -1419,7 +1419,7 @@
   "revised": "2026-10-10 08:40",
   "source": "고용노동부 근로실태 조사.",
   "unit": "만 명",
-  "updated": "2026-12-24 14:47"
+  "updated": "2026-12-25 14:57"
  },
  "c0017": {
   "labels": [
@@ -1841,7 +1841,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1FL_7006",
   "title": "20대 이하 일자리",
   "unit": "만 명",
-  "updated": "2026-12-24 14:37",
+  "updated": "2026-12-25 14:48",
   "vizType": "stacked_bar"
  },
  "c0019": {
@@ -1969,7 +1969,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1FL_7006",
   "title": "30대 일자리",
   "unit": "만 명",
-  "updated": "2026-12-24 14:37",
+  "updated": "2026-12-25 14:48",
   "vizType": "stacked_bar"
  },
  "c0020": {
@@ -2097,7 +2097,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1FL_7006",
   "title": "20대 이하 일자리",
   "unit": "만 명",
-  "updated": "2026-12-24 14:37",
+  "updated": "2026-12-25 14:48",
   "vizType": "line"
  },
  "c0021": {
@@ -2773,7 +2773,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_118N_LCE0002",
   "title": "남녀 노동시간 격차",
   "unit": "시간",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:46"
  },
  "c0027": {
   "id": "c0027",
@@ -2861,7 +2861,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_118N_LCE0002",
   "title": "남녀 시간당 임금 총액",
   "unit": "원",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:46"
  },
  "c0028": {
   "source": "노동부 근로 실태 조사.",
@@ -10757,7 +10757,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7011S",
   "title": "취업시간별 취업자 수(월별)",
   "unit": "만 명",
-  "updated": "2026-12-24 14:43",
+  "updated": "2026-12-25 14:54",
   "vizType": "area"
  },
  "c0041": {
@@ -12830,7 +12830,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7002S",
   "title": "청년 실업자와 쉬었음 인구",
   "unit": "만 명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0050": {
@@ -12926,7 +12926,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1FL_7001",
   "title": "임금근로 일자리 증감",
   "unit": "만 명",
-  "updated": "2026-12-24 14:37",
+  "updated": "2026-12-25 14:48",
   "vizType": "column"
  },
  "c0051": {
@@ -13822,7 +13822,7 @@
   "source": "고용노동부 고용센터 구인/구직 및 취업현황(워크넷, 고용정보통합분석시스템). 2002-01~2025-12. 월별 신규구인인원과 신규구직건수. 단위: 만 명.",
   "sourceUrl": "https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1505",
   "unit": "만 명",
-  "updated": "2026-12-24 14:47"
+  "updated": "2026-12-25 14:57"
  },
  "c0052": {
   "labels": [
@@ -14610,7 +14610,7 @@
   "source": "국가데이터처 경제활동인구조사 산업별 취업자(KOSIS 101/DT_1DA7E06S_NEW). 제조업 취업자 수의 전년 동월 대비 증감률, 2014-01~2026-11. 단위: %.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7E06S_NEW",
   "unit": "%",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "stacked_bar"
  },
  "c0054": {
@@ -14985,7 +14985,7 @@
   "source": "국가데이터처 경제활동인구조사 산업별 취업자(KOSIS 101/DT_1DA7E06S_NEW). 건설업(41~42) 취업자 수, 2013-01~2026-11. 단위: 만 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DA7E06S_NEW",
   "unit": "만 명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0057": {
@@ -15596,7 +15596,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_118N_LCE0002",
   "title": "정규직과 비정규직 시간당 임금",
   "unit": "원",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:46"
  },
  "c0065": {
   "category": "노동",
@@ -16170,7 +16170,7 @@
    "1994년 이전은 비워 뒀습니다. 적용 연도로 맞출 수 있는 자료를 아직 확인하지 못했습니다.",
    "물가는 소비자물가지수 총지수의 전년 대비 등락률입니다."
   ],
-  "revised": "2026-12-24 15:15",
+  "revised": "2026-12-25 15:22",
   "series": [
    [
     null,
@@ -16361,7 +16361,7 @@
   "source": "고용노동부",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_11806_N013",
   "unit": "명, 고용노동부",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:47"
  },
  "c0082": {
   "category": "노동",
@@ -16443,7 +16443,7 @@
   "source": "고용노동부.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_11806_N013",
   "unit": "명",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:47"
  },
  "c0084": {
   "category": "노동",
@@ -16512,7 +16512,7 @@
   "source": "고용노동부.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_11806_N013",
   "unit": "명",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:47"
  },
  "c0085": {
   "category": "건강과 보건",
@@ -21078,7 +21078,7 @@
   "sourceUrl": "https://mods.go.kr/board.es?mid=a10301010000&bid=203&list_no=448072&act=view&mainXml=Y",
   "title": "남성 미혼자 비율",
   "unit": "%",
-  "updated": "2026-12-24 14:53",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0097": {
@@ -24461,7 +24461,7 @@
   "source": "국가데이터처 인구동향조사(KOSIS 101/DT_1B8000G). 1981~2025년 월 평균. 혼인은 건, 출생은 명입니다.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B8000G",
   "unit": "건, 명",
-  "updated": "2026-12-24 14:53",
+  "updated": "2026-12-25 15:04",
   "vizType": "column"
  },
  "c0117": {
@@ -24508,7 +24508,7 @@
   "source": "국가데이터처 2025 인구주택총조사 표본조사. 2025년 기준. 단위: %.",
   "sourceUrl": "https://mods.go.kr/board.es?mid=a10301010000&bid=203&list_no=448072&act=view&mainXml=Y",
   "unit": "%",
-  "updated": "2026-12-24 14:53",
+  "updated": "2026-12-25 15:04",
   "vizType": "stacked_bar_h"
  },
  "c0118": {
@@ -24655,7 +24655,7 @@
    "휴직을 시작한 날이 그해에 든 사람을 셉니다. 한 해 걸쳐 쉬면 시작한 해에만 잡힙니다.",
    "고용보험 가입자 가운데 육아휴직 급여를 받은 사람이 기준이라 자영업자와 특수고용직은 빠져 있습니다."
   ],
-  "updated": "2026-12-24 15:13"
+  "updated": "2026-12-25 15:20"
  },
  "c0126": {
   "id": "c0126",
@@ -24763,7 +24763,7 @@
    "급여를 받은 사람이라 휴직한 사람과 다릅니다. 국가데이터처가 세는 육아휴직자는 같은 해 엄마 185,171명, 아빠 94,328명으로 더 많습니다. 급여를 신청하지 않았거나 요건을 채우지 못한 경우가 있어서입니다.",
    "2016년까지는 국가지표체계가 표로 내려 주지 않아 옛 차트에 담겨 있던 값을 그대로 이었습니다. 겹치는 해는 모두 같은 것을 확인했습니다."
   ],
-  "updated": "2026-12-24 15:13"
+  "updated": "2026-12-25 15:20"
  },
  "c0127": {
   "id": "c0127",
@@ -24829,7 +24829,7 @@
    "분모를 출생아 전체로 잡으면 수치가 크게 낮아집니다. 국가데이터처가 따로 내는 '출생아 100명당 육아휴직자'로는 2025년 엄마가 37.8명, 아빠가 10.4명입니다.",
    "전에는 2010년부터 2024년까지 그려 놓고 출처가 '고용노동부' 뿐이었습니다. 국가데이터처 육아휴직통계의 사용률 어느 것과도 맞지 않아 분모를 알 수 없었습니다. 기준이 분명한 자료로 다시 세우면서 2015년부터로 짧아졌습니다. 옛 차트와 같은 해의 값이 다릅니다."
   ],
-  "updated": "2026-12-24 15:13"
+  "updated": "2026-12-25 15:20"
  },
  "c0128": {
   "id": "c0128",
@@ -24964,7 +24964,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_118N_PAY0004 https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_PAY0004",
   "title": "50~54세 남녀 평균 근속 연수",
   "unit": "년",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:46"
  },
  "c0130": {
   "id": "c0130",
@@ -25093,7 +25093,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_118N_PAY0004 https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_PAY0004",
   "title": "남녀 평균 근속 연수",
   "unit": "년",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:46"
  },
  "c0131": {
   "source": "OECD.",
@@ -25747,7 +25747,7 @@
   "source": "국가데이터처 인구동향조사(KOSIS 101/DT_1B8000G). 한 해 출생아 가운데 그 달이 차지하는 비율, 1981~2025년. 단위: %.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B8000G",
   "unit": "%",
-  "updated": "2026-12-24 14:53",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0140": {
@@ -26386,7 +26386,7 @@
   "source": "국가데이터처 인구동향조사(KOSIS 101/DT_1B8000G). 한 해 혼인 건수 가운데 그 달이 차지하는 비율, 1981~2025년. 단위: %.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B8000G",
   "unit": "%",
-  "updated": "2026-12-24 14:53",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0142": {
@@ -28032,7 +28032,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B8000G",
   "title": "전년 대비 월별 출생아 증감",
   "unit": "명",
-  "updated": "2026-12-24 14:53",
+  "updated": "2026-12-25 15:04",
   "vizType": "stacked_bar"
  },
  "c0143": {
@@ -30106,7 +30106,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_118N_MON051",
   "title": "경제 성장률과 실질임금 상승률.",
   "unit": "%",
-  "updated": "2026-12-24 15:00",
+  "updated": "2026-12-25 15:10",
   "vizType": "column"
  },
  "c0157": {
@@ -30411,7 +30411,7 @@
    "연도는 소득 연도입니다. 2025년 값은 2026년 조사에서 나온 2025년 1년치 소득입니다. 자산 차트는 조사 연도로 라벨을 달기 때문에 한 해 어긋납니다.",
    "이 표는 2011년부터입니다. 가계동향조사로 낸 옛 지니계수와 이어 붙이면 안 됩니다. 조사가 다릅니다."
   ],
-  "revised": "2026-12-24 15:14",
+  "revised": "2026-12-25 15:21",
   "series": [
    [
     0.418,
@@ -30518,7 +30518,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EP_2005",
   "title": "성별 연도별 임금 격차",
   "unit": "만 원",
-  "updated": "2026-12-24 14:36"
+  "updated": "2026-12-25 14:47"
  },
  "c0185": {
   "id": "c0185",
@@ -30566,7 +30566,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EP_2012",
   "title": "대기업 성별 연도별 임금 격차",
   "unit": "만 원",
-  "updated": "2026-12-24 14:36"
+  "updated": "2026-12-25 14:47"
  },
  "c0186": {
   "id": "c0186",
@@ -30614,7 +30614,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EP_2012",
   "title": "중소기업 성별 연도별 임금 격차",
   "unit": "만 원",
-  "updated": "2026-12-24 14:36"
+  "updated": "2026-12-25 14:47"
  },
  "c0187": {
   "drop": true,
@@ -30674,7 +30674,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EP_2014",
   "title": "2024년 대기업과 중소기업 연령대별 임금 격차",
   "unit": "만 원",
-  "updated": "2026-12-24 14:36"
+  "updated": "2026-12-25 14:47"
  },
  "c0189": {
   "drop": true,
@@ -30742,7 +30742,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EP_2001",
   "title": "기업규모별 연도별 임금 격차",
   "unit": "만 원",
-  "updated": "2026-12-24 14:36"
+  "updated": "2026-12-25 14:47"
  },
  "c0192": {
   "id": "c0192",
@@ -30791,7 +30791,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EP_3021",
   "title": "2025년 종사자 규모별 남녀 일자리 수",
   "unit": "만 개",
-  "updated": "2026-12-24 14:36",
+  "updated": "2026-12-25 14:47",
   "vizType": "column"
  },
  "c0193": {
@@ -30936,7 +30936,7 @@
    "균등화 소득입니다. 가구 소득을 가구원 수의 제곱근으로 나눠 1인 가구와 4인 가구를 견줄 수 있게 맞춘 값입니다. 가구당 평균 소득과 다릅니다.",
    "연도는 소득 연도입니다. 2025년 값은 2026년 조사에서 나온 2025년 1년치 소득입니다. 자산 차트는 조사 연도로 라벨을 달기 때문에 한 해 어긋납니다."
   ],
-  "revised": "2026-12-24 15:14",
+  "revised": "2026-12-25 15:21",
   "series": [
    [
     8.25,
@@ -31332,7 +31332,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=117&tblId=DT_11777_N220",
   "title": "GDP 대비 공공사회복지지출",
   "unit": "%",
-  "updated": "2026-12-24 15:04"
+  "updated": "2026-12-25 15:16"
  },
  "c0232": {
   "source": "질병관리청 국민건강영양조사.",
@@ -31468,7 +31468,7 @@
   "sourceUrl": "https://www.kdca.go.kr/",
   "title": "소득수준별 건강수명.",
   "unit": "세",
-  "updated": "2026-12-24 14:47",
+  "updated": "2026-12-25 14:57",
   "vizType": "column"
  },
  "c0237": {
@@ -31551,7 +31551,7 @@
   "sourceUrl": "https://www.kdca.go.kr/",
   "title": "기대수명과 건강수명.",
   "unit": "세",
-  "updated": "2026-12-24 14:47",
+  "updated": "2026-12-25 14:57",
   "vizType": "column"
  },
  "c0238": {
@@ -34668,7 +34668,7 @@
   "sourceUrl": "https://data-explorer.oecd.org/",
   "title": "국민부담률",
   "unit": "%",
-  "updated": "2026-12-24 15:10",
+  "updated": "2026-12-25 15:18",
   "vizType": "line"
  },
  "c0272": {
@@ -34809,7 +34809,7 @@
   "sourceUrl": "https://data-explorer.oecd.org/",
   "title": "조세부담률과 국민부담률",
   "unit": "%",
-  "updated": "2026-12-24 15:10",
+  "updated": "2026-12-25 15:18",
   "vizType": "line"
  },
  "c0275": {
@@ -34964,7 +34964,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=110&tblId=TX_11007_A785",
   "title": "국세 수입과 전망",
   "unit": "조 원",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "line"
  },
  "c0278": {
@@ -35099,6 +35099,7 @@
    "2026(전망)",
    "2026(전망)",
    "2026(전망)",
+   "2026(전망)",
    "2026(전망)"
   ],
   "notes": [
@@ -35109,7 +35110,7 @@
    "가장 큰 결손은 2023년 -56.4조 원이고 실적으로 가장 큰 초과는 2021년 +29.8조 원입니다.",
    "총국세 기준입니다. 관세를 포함합니다. 국세청 국세통계의 세목별 세수 현황은 관세가 빠져 해마다 몇 조 원 적습니다."
   ],
-  "revised": "2026-12-24 15:15",
+  "revised": "2026-12-25 15:22",
   "series": [
    [
     null,
@@ -35130,6 +35131,7 @@
     null,
     5.8,
     29.8,
+    null,
     null,
     null,
     null,
@@ -35227,9 +35229,11 @@
     null,
     null,
     null,
+    null,
     null
    ],
    [
+    null,
     null,
     null,
     null,
@@ -35947,7 +35951,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=133&tblId=TX_13301_A075",
   "title": "국세 징수 현황",
   "unit": "조 원",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "stacked_bar"
  },
  "c0302": {
@@ -36034,7 +36038,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=133&tblId=TX_13301_A075",
   "title": "법인세 징수 현황",
   "unit": "조 원",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "column"
  },
  "c0303": {
@@ -36190,7 +36194,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=133&tblId=TX_13301_A075",
   "title": "법인세와 근로소득세",
   "unit": "조 원",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "line"
  },
  "c0307": {
@@ -36317,7 +36321,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=133&tblId=TX_13301_A075",
   "title": "법인세와 근로소득세",
   "unit": "조 원",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "column"
  },
  "c0308": {
@@ -36536,7 +36540,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=133&tblId=TX_13301_A075",
   "title": "국세 징수 현황",
   "unit": "조 원",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "stacked_bar"
  },
  "c0312": {
@@ -36638,7 +36642,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=133&tblId=TX_13301_A075",
   "title": "국세 징수 현황",
   "unit": "조 원",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "stacked_bar_h"
  },
  "c0325": {
@@ -36918,7 +36922,7 @@
   "sourceUrl": "https://data-explorer.oecd.org/",
   "title": "국민부담률, 나라 비교",
   "unit": "%",
-  "updated": "2026-12-24 15:10",
+  "updated": "2026-12-25 15:18",
   "vizType": "line"
  },
  "c0337": {
@@ -37226,7 +37230,7 @@
   "sourceUrl": "https://www.kmta.or.kr/kr/data/stats_spend.php",
   "title": "1인당 육류 소비량",
   "unit": "kg",
-  "updated": "2026-12-24 15:02"
+  "updated": "2026-12-25 15:12"
  },
  "c0345": {
   "source": "",
@@ -37344,7 +37348,7 @@
   "source": "육류는 한국육류유통수출협회 소비현황, 쌀은 국가데이터처 양곡소비량조사. 1인당 연간 소비량. 단위: kg.",
   "sourceUrl": "https://www.kmta.or.kr/kr/data/stats_spend.php",
   "unit": "kg",
-  "updated": "2026-12-24 15:02"
+  "updated": "2026-12-25 15:12"
  },
  "c0347": {
   "source": "국가데이터처 양곡소비 조사. (.",
@@ -37758,7 +37762,7 @@
    "2026-12"
   ],
   "notes": [
-   "2026-12 기준 63,385원입니다. 1996-01 37,587원에서 1.69배가 됐습니다. 같은 기간 물가는 반영하지 않은 명목 금액입니다.",
+   "2026-12 기준 63,420원입니다. 1996-01 37,587원에서 1.69배가 됐습니다. 같은 기간 물가는 반영하지 않은 명목 금액입니다.",
    "가장 비쌌던 달은 2025-10 65,270원, 가장 쌌던 달은 2017-07 34,565원입니다.",
    "소매가격이고 등급은 상품입니다. 같은 쪽에 도매(중도매인 판매가격)와 중품 등급도 함께 나오는데 값이 다릅니다. 섞어 읽으면 안 됩니다.",
    "같은 사이트의 친환경농산물 쌀값은 또 다른 계열입니다. 품목과 단위가 같아 보여도 값이 전혀 다르니 함께 쓰지 마십시오.",
@@ -38138,7 +38142,7 @@
     61528,
     62956,
     63346,
-    63385
+    63420
    ]
   ],
   "seriesNames": [
@@ -38148,7 +38152,7 @@
   "sourceUrl": "https://www.kamis.or.kr/",
   "title": "한국의 소매 쌀값.",
   "unit": "원",
-  "updated": "2026-12-24 14:50",
+  "updated": "2026-12-25 14:59",
   "vizType": "line"
  },
  "c0360": {
@@ -39066,10 +39070,6 @@
  },
  "c0399": {
   "id": "c0399",
-  "revised": "2026-10-10 22:04",
-  "source": "한국갤럽 데일리 오피니언 연간 통합, 역대 대통령 직무 수행 평가 긍정률. 가로축은 취임 뒤 분기다. 1988~2011년은 분기 안 여러 조사의 중위수이고 2012년부터는 데일리 오피니언 주간 조사의 분기 평균이다. 단위: %.",
-  "unit": "%",
-  "updated": "2026-12-25",
   "labels": [
    "1년차 1분기",
    "1년차 2분기",
@@ -39092,6 +39092,14 @@
    "5년차 3분기",
    "5년차 4분기"
   ],
+  "notes": [
+   "이재명 대통령은 6분기째이고 가장 최근 분기가 38%입니다. 첫 분기는 60%였습니다.",
+   "재임 연차별 1분기 기준이 대통령마다 다릅니다. 13~18대는 2월 취임이라 1~3월, 19대와 20대는 5월 취임이라 4~6월, 21대는 6월 취임이라 7~9월이 1년차 1분기입니다.",
+   "박근혜 대통령은 4년차 4분기 뒤 직무가 정지돼 선이 끊깁니다. 그 분기 긍정률 12%는 10월 4주간 24%와 11~12월 6주간 5%가 섞인 값입니다. 윤석열 대통령도 3년차 3분기 뒤 끊깁니다.",
+   "빈 분기는 그때 조사가 없었던 것입니다. 노태우 대통령 구간에 특히 많습니다.",
+   "질문은 아홉 명 모두 같습니다. 2점 척도로 묻고 답하지 않으면 한 번 다시 묻습니다."
+  ],
+  "revised": "2026-10-10 22:04",
   "series": [
    [
     29,
@@ -39292,17 +39300,6 @@
     null
    ]
   ],
-  "seriesNames": [
-   "노태우.",
-   "김영삼.",
-   "김대중.",
-   "노무현.",
-   "이명박.",
-   "박근혜.",
-   "문재인.",
-   "윤석열.",
-   "이재명."
-  ],
   "seriesColors": [
    "#b0b0b0",
    "#8a8a8a",
@@ -39314,16 +39311,23 @@
    "#8a2a28",
    "#e0a63c"
   ],
-  "vizType": "line",
-  "yMin": 0,
+  "seriesNames": [
+   "노태우.",
+   "김영삼.",
+   "김대중.",
+   "노무현.",
+   "이명박.",
+   "박근혜.",
+   "문재인.",
+   "윤석열.",
+   "이재명."
+  ],
+  "source": "한국갤럽 데일리 오피니언 연간 통합, 역대 대통령 직무 수행 평가 긍정률. 가로축은 취임 뒤 분기다. 1988~2011년은 분기 안 여러 조사의 중위수이고 2012년부터는 데일리 오피니언 주간 조사의 분기 평균이다. 단위: %.",
   "sourceUrl": "https://www.gallup.co.kr/gallupdb/report.asp",
-  "notes": [
-   "이재명 대통령은 6분기째이고 가장 최근 분기가 38%입니다. 첫 분기는 60%였습니다.",
-   "재임 연차별 1분기 기준이 대통령마다 다릅니다. 13~18대는 2월 취임이라 1~3월, 19대와 20대는 5월 취임이라 4~6월, 21대는 6월 취임이라 7~9월이 1년차 1분기입니다.",
-   "박근혜 대통령은 4년차 4분기 뒤 직무가 정지돼 선이 끊깁니다. 그 분기 긍정률 12%는 10월 4주간 24%와 11~12월 6주간 5%가 섞인 값입니다. 윤석열 대통령도 3년차 3분기 뒤 끊깁니다.",
-   "빈 분기는 그때 조사가 없었던 것입니다. 노태우 대통령 구간에 특히 많습니다.",
-   "질문은 아홉 명 모두 같습니다. 2점 척도로 묻고 답하지 않으면 한 번 다시 묻습니다."
-  ]
+  "unit": "%",
+  "updated": "2026-12-25",
+  "vizType": "line",
+  "yMin": 0
  },
  "c0400": {
   "source": "NBS 전국지표조사."
@@ -41540,7 +41544,7 @@
   "sourceUrl": "https://www.realmeter.net/",
   "title": "성별 연령대별 대통령 지지율",
   "unit": "%",
-  "updated": "2026-12-24 14:30",
+  "updated": "2026-12-25 14:42",
   "vizType": "line"
  },
  "c0414": {
@@ -43355,7 +43359,7 @@
   ],
   "source": "국가데이터처 증권·파생상품시장통계.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=343&tblId=DT_343_2010_S0029",
-  "updated": "2026-12-24 15:05"
+  "updated": "2026-12-25 15:17"
  },
  "c0495": {
   "category": "주식",
@@ -45026,7 +45030,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=343&tblId=DT_343_2010_S0029",
   "title": "코스피 지수와 S&P 500 지수.",
   "unit": "",
-  "updated": "2026-12-24 15:05",
+  "updated": "2026-12-25 15:17",
   "vizType": "line"
  },
  "c0496": {
@@ -52064,7 +52068,7 @@
   "sourceUrl": "https://ecos.bok.or.kr/opensearch",
   "title": "금값",
   "unit": "달러/트로이온스",
-  "updated": "2026-12-24 15:10",
+  "updated": "2026-12-25 15:18",
   "vizType": "line"
  },
  "c0531": {
@@ -53025,7 +53029,7 @@
   "sourceUrl": "https://finance.yahoo.com/quote/GC=F/",
   "title": "금값과 은값 상대 비교",
   "unit": "2020년 1월 = 100",
-  "updated": "2026-12-24 15:10",
+  "updated": "2026-12-25 15:18",
   "vizType": "line"
  },
  "c0533": {
@@ -57534,7 +57538,7 @@
   "source": "한국은행 가계신용(ECOS 151Y001)과 국민계정 명목 국내총생산(ECOS 200Y113). 연말 가계신용을 그 해 명목 GDP 로 나눈 값, 2002~2025. 단위: %.",
   "sourceUrl": "https://ecos.bok.or.kr/#/StatisticsByTheme",
   "unit": "%",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0668": {
@@ -58956,7 +58960,7 @@
   "sourceUrl": "https://ecos.bok.or.kr/",
   "title": "주택 담보 대출.",
   "unit": "조 원",
-  "updated": "2026-12-24 14:50",
+  "updated": "2026-12-25 14:59",
   "vizType": "line"
  },
  "c0674": {
@@ -59065,7 +59069,7 @@
   "source": "한국은행 가계신용(ECOS 151Y001)과 국민계정 명목 국내총생산(ECOS 200Y113). 막대는 연말 가계신용(조 원), 선은 그 해 명목 GDP 대비 비율(%). 2002~2026_3Q.",
   "sourceUrl": "https://ecos.bok.or.kr/#/StatisticsByTheme",
   "unit": "조 원, %",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "combo"
  },
  "c0675": {
@@ -59180,7 +59184,7 @@
   "stacked": true,
   "title": "가계부채와 기업부채 현황",
   "unit": "조 원, %",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "combo"
  },
  "c0676": {
@@ -60582,7 +60586,7 @@
    "2026-06"
   ],
   "revised": "2026-10-10 08:40",
-  "updated": "2026-12-24 15:05"
+  "updated": "2026-12-25 15:17"
  },
  "c0687": {
   "id": "c0687",
@@ -60659,7 +60663,7 @@
    "1995년 이전 값은 기존 팩트북 계열을 그대로 두었습니다. 한국은행 ECOS 의 KOSPI 일별 자료가 1995년 1월부터여서 그 앞은 대조할 원천이 없습니다. 노태우 정부 전체와 김영삼 정부 앞부분이 여기에 해당합니다.",
    "야후 파이낸스의 월간 자료는 쓰지 않았습니다. 1990년대 증시는 토요일 오전에도 열렸는데 야후 월간 캔들이 그 장을 빠뜨립니다. 1997년 5월과 1998년 5월, 10월의 월말이 모두 토요일이고 세 달 모두 값이 달라집니다."
   ],
-  "revised": "2026-12-24 15:05",
+  "revised": "2026-12-25 15:17",
   "series": [
    [
     612.35,
@@ -62840,7 +62844,7 @@
   "source": "에스씨케이컴퍼니(스타벅스코리아) 연간 실적. 2000~2025년. 단위: 억 원.",
   "sourceUrl": "https://dart.fss.or.kr/",
   "unit": "억 원",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "column"
  },
  "c0697": {
@@ -66024,7 +66028,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=408&tblId=DT_304004_WEEK_002_C",
   "spanGaps": true,
   "unit": "지수",
-  "updated": "2026-12-24 14:40",
+  "updated": "2026-12-25 14:51",
   "vizType": "line"
  },
  "c0711": {
@@ -73853,7 +73857,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=408&tblId=DT_304004_WEEK_002_C",
   "spanGaps": true,
   "unit": "지수",
-  "updated": "2026-12-24 14:40",
+  "updated": "2026-12-25 14:51",
   "vizType": "line"
  },
  "c0713": {
@@ -81615,7 +81619,7 @@
   "sourceUrl": "https://ecos.bok.or.kr/ https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B81A17",
   "title": "GDP 대비 주택 시가총액과 합계출산율",
   "unit": "배",
-  "updated": "2026-12-24 15:02",
+  "updated": "2026-12-25 15:12",
   "vizType": "combo"
  },
  "c0740": {
@@ -82673,7 +82677,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=408&tblId=DT_408_2006_S0064",
   "title": "아파트 매매 거래량(서울)",
   "unit": "호",
-  "updated": "2026-12-24 14:40",
+  "updated": "2026-12-25 14:51",
   "vizType": "line"
  },
  "c0753": {
@@ -83199,7 +83203,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=408&tblId=DT_408_2006_S0064",
   "title": "아파트 매매 거래량(전국)",
   "unit": "호",
-  "updated": "2026-12-24 14:40",
+  "updated": "2026-12-25 14:51",
   "vizType": "line"
  },
  "c0754": {
@@ -83227,7 +83231,7 @@
    "2020년 수치와 섞지 마십시오. 코로나 지출로 모든 나라가 부풀었던 해라 그 해의 OECD 평균(21.2%)을 최근 한국 값과 나란히 놓으면 격차가 왜곡됩니다.",
    "GDP 대비 비율이라 분모인 경제 규모가 커지면 지출을 늘려도 비율은 그대로일 수 있습니다."
   ],
-  "revised": "2026-12-24 15:10",
+  "revised": "2026-12-25 15:18",
   "series": [
    [
     16.2,
@@ -83304,7 +83308,7 @@
    "회색 막대는 나라가 아니라 OECD 가 공표한 평균입니다. 보고한 나라만으로 낸 단순평균과 다릅니다.",
    "공공지출만입니다. 법정민간지출과 자발적민간지출은 빠져 있습니다."
   ],
-  "revised": "2026-12-24 15:10",
+  "revised": "2026-12-25 15:18",
   "series": [
    [
     31.363,
@@ -84974,7 +84978,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B04005N",
   "title": "연천군 청산면 연령대별 인구",
   "unit": "명",
-  "updated": "2026-12-24 15:04"
+  "updated": "2026-12-25 15:16"
  },
  "c0759": {
   "category": "지역",
@@ -86236,7 +86240,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 여성 자살 사망률, 해당 연령 인구 10만 명당, 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0800": {
@@ -86488,7 +86492,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 남성 자살 사망률, 해당 연령 인구 10만 명당, 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0802": {
@@ -86981,7 +86985,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 연령 10년 구간별 자살 사망자 수, 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0806": {
@@ -87470,7 +87474,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 연령 10년 구간별 자살 사망자 수(여성), 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0807": {
@@ -87628,7 +87632,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 10~19세 자살 사망자 수, 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0808": {
@@ -87880,7 +87884,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 성별 연령별 자살 사망자 수, 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0809": {
@@ -88038,7 +88042,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 성별 연령별 자살 사망자 수, 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0810": {
@@ -88196,7 +88200,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 10~19세 자살 사망자 수, 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0811": {
@@ -88685,7 +88689,7 @@
   "source": "국가데이터처 사망원인통계(KOSIS 101/DT_1B34E01). 연령 10년 구간별 자살 사망자 수(남성), 1983~2025년. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01",
   "unit": "명",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c0813": {
@@ -91652,7 +91656,7 @@
    "전에는 출처 문구가 비어 있었고 점마다 기준일이 달랐습니다. 한국은행 자료로 다시 세우면서 1977년 4월까지 거슬러 올라갔습니다. 옛 차트와 같은 달의 값이 다를 수 있습니다.",
    "출처가 다른 야후 파이낸스 JPYKRW=X 의 월말과 겹치는 120달을 대조해 110달이 1% 안에서 같은 것을 확인했습니다."
   ],
-  "updated": "2026-12-24 15:10"
+  "updated": "2026-12-25 15:18"
  },
  "c0833": {
   "category": "금융",
@@ -94170,7 +94174,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=110&tblId=TX_11025_A000_A",
   "title": "외국인 주민 현황",
   "unit": "명",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "vizType": "stacked_bar",
   "yMin": 0
  },
@@ -94963,7 +94967,8 @@
    "2026-12-20",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "revised": "2026-10-11 02:57",
   "series": [
@@ -95293,7 +95298,8 @@
     1814.84,
     1812.3,
     1810.24,
-    1808.76
+    1808.76,
+    1807.74
    ],
    [
     1581.51,
@@ -95621,13 +95627,14 @@
     1806.63,
     1804.52,
     1802.51,
-    1800.99
+    1800.99,
+    1800.17
    ]
   ],
   "source": "오피넷.",
   "sourceUrl": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgSelect.do",
   "unit": "원/리터",
-  "updated": "2026-12-24 08:21"
+  "updated": "2026-12-25 14:42"
  },
  "c0851": {
   "source": "국가데이터처 경제활동인구.",
@@ -95814,7 +95821,7 @@
    "2004년부터 담았습니다. 더 긴 구간은 최저임금 인상률과 소비자 물가 상승률 차트에 있습니다.",
    "물가는 소비자물가지수 총지수의 전년 대비 등락률입니다."
   ],
-  "revised": "2026-12-24 15:15",
+  "revised": "2026-12-25 15:22",
   "series": [
    [
     3.6,
@@ -110303,7 +110310,7 @@
    "2026-05"
   ],
   "revised": "2026-10-11 02:57",
-  "updated": "2026-12-24 15:05"
+  "updated": "2026-12-25 15:17"
  },
  "c1049": {
   "category": "주식",
@@ -110589,7 +110596,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=343&tblId=DT_343_2010_S0029",
   "title": "코스피 지수와 S&P 500 지수.",
   "unit": "",
-  "updated": "2026-12-24 15:05",
+  "updated": "2026-12-25 15:17",
   "vizType": "line"
  },
  "c1052": {
@@ -118157,7 +118164,7 @@
   "sourceUrl": "https://finance.yahoo.com/quote/BTC-USD/",
   "title": "비트코인 가격.",
   "unit": "달러",
-  "updated": "2026-12-24 15:00",
+  "updated": "2026-12-25 15:10",
   "vizType": "line"
  },
  "c1115": {
@@ -119459,7 +119466,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_2OEST001",
   "title": "GDP 대비 연구개발비, 나라 비교",
   "unit": "%",
-  "updated": "2026-12-24 15:05",
+  "updated": "2026-12-25 15:16",
   "vizType": "bar"
  },
  "c1120": {
@@ -120066,7 +120073,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=127&tblId=DT_KBA0001",
   "title": "GDP 대비 연구개발비, 재원별",
   "unit": "%",
-  "updated": "2026-12-24 15:05",
+  "updated": "2026-12-25 15:16",
   "vizType": "line"
  },
  "c1131": {
@@ -120361,7 +120368,7 @@
   "sourceUrl": "https://finance.yahoo.com/quote/003230.KS/",
   "title": "삼양식품과 엔비디아 주가.",
   "unit": "2020-01=100",
-  "updated": "2026-12-24 15:00",
+  "updated": "2026-12-25 15:10",
   "vizType": "line"
  },
  "c1134": {
@@ -120638,7 +120645,7 @@
   "sourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=8-K",
   "title": "엔비디아 매출과 영업이익",
   "unit": "백만 달러",
-  "updated": "2026-12-24 15:05",
+  "updated": "2026-12-25 15:17",
   "vizType": "column",
   "yMin": 0
  },
@@ -121062,7 +121069,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=354&tblId=DT_HIRA45_1",
   "title": "한국의 의료기관 병상 수.",
   "unit": "개",
-  "updated": "2026-12-24 14:53",
+  "updated": "2026-12-25 15:02",
   "vizType": "stacked_bar"
  },
  "c1174": {
@@ -121921,7 +121928,7 @@
   "sourceUrl": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
   "title": "핵탄두 보유량.",
   "unit": "개",
-  "updated": "2026-12-24 14:48",
+  "updated": "2026-12-25 14:57",
   "vizType": "bar"
  },
  "c1268": {
@@ -123713,7 +123720,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=314&tblId=DT_TRD_SEX_ENT_AGG_MONTH",
   "title": "중국과 일본 관광객 수.",
   "unit": "만 명",
-  "updated": "2026-12-24 15:00",
+  "updated": "2026-12-25 15:11",
   "vizType": "line"
  },
  "c1333": {
@@ -125760,7 +125767,7 @@
   "sourceUrl": "https://www.nytco.com/investors/",
   "title": "뉴욕타임스 디지털 구독자 분기 순증",
   "unit": "만 명",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "column"
  },
  "c1477": {
@@ -136177,7 +136184,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1FL_7006",
   "title": "20대 인구 대비 20대 이하 일자리 비중",
   "unit": "%",
-  "updated": "2026-12-24 14:37",
+  "updated": "2026-12-25 14:48",
   "vizType": "stacked_bar"
  },
  "c1512": {
@@ -136258,7 +136265,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1FL_7006",
   "title": "20대 인구와 20대 이하 일자리",
   "unit": "만 명",
-  "updated": "2026-12-24 14:37",
+  "updated": "2026-12-25 14:48",
   "vizType": "column"
  },
  "c1515": {
@@ -140649,7 +140656,7 @@
   "sourceUrl": "https://www.nytco.com/investors/",
   "title": "뉴욕타임스 유료 구독(분기)",
   "unit": "만 명",
-  "updated": "2026-12-24 15:04",
+  "updated": "2026-12-25 15:15",
   "vizType": "line"
  },
  "c1668": {
@@ -142517,7 +142524,7 @@
    "연준이 정하는 목표금리는 따로 있습니다. 제목이 '미국 기준금리'였는데 값은 실효 금리라서 제목을 바로잡았습니다.",
    "월평균입니다. 금리를 바꾼 달에는 바꾸기 전과 뒤가 섞입니다."
   ],
-  "revised": "2026-12-24 15:02",
+  "revised": "2026-12-25 15:12",
   "series": [
    [
     0.8,
@@ -146865,7 +146872,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1IN1503",
   "title": "산업도시의 연령대별 남녀 성비",
   "unit": "여자 100명당 남자",
-  "updated": "2026-12-24 14:48",
+  "updated": "2026-12-25 14:57",
   "vizType": "line"
  },
  "c1963": {
@@ -150100,7 +150107,7 @@
   "sourceUrl": "https://ecos.bok.or.kr/",
   "title": "역대 정부 누적 물가 상승률",
   "unit": "%",
-  "updated": "2026-12-24 15:05"
+  "updated": "2026-12-25 15:16"
  },
  "c1978": {
   "source": "2023년 기준.",
@@ -151544,10 +151551,11 @@
    "2026-11-23",
    "2026-11-30",
    "2026-12-07",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-21"
   ],
   "notes": [
-   "끝 주 2026-12-14는 -0.10% 입니다.",
+   "끝 주 2026-12-21는 -0.11% 입니다.",
    "오른 주는 파랑, 내린 주는 빨강입니다.",
    "전에는 같은 숫자를 KOSIS 를 거쳐 받았습니다. 부동산원이 R-ONE 에는 바로 올리고 KOSIS 에는 한 주 늦게 반영해 늘 한 주 뒤처졌습니다. 출처를 R-ONE 으로 옮겨 시차를 없앴습니다. 같은 기관 같은 통계라 값은 같습니다.",
    "전에는 강북권역과 강남권역을 함께 그렸는데 서울만 남겼습니다. 두 권역의 갈림은 '강남권역과 강북권역 주간 변동률' 차트가 선으로 보여 줍니다.",
@@ -151863,7 +151871,8 @@
     0.0106,
     -0.012,
     -0.0456,
-    -0.0973
+    -0.0973,
+    -0.1081
    ]
   ],
   "seriesColors": [
@@ -151878,11 +151887,11 @@
    "minus": "#c0322f",
    "plus": "#2a5ca8"
   },
-  "source": "한국부동산원 주간 아파트 매매가격지수(R-ONE T244183132827305)의 전주 대비 변동률. 서울 전체, 2021-01-11~2026-12-14. 단위: %.",
+  "source": "한국부동산원 주간 아파트 매매가격지수(R-ONE T244183132827305)의 전주 대비 변동률. 서울 전체, 2021-01-11~2026-12-21. 단위: %.",
   "sourceUrl": "https://www.reb.or.kr/r-one/",
   "title": "주간 아파트 매매가격 변동률(부동산원)",
   "unit": "%",
-  "updated": "2026-12-24 14:40",
+  "updated": "2026-12-25 14:52",
   "vizType": "column"
  },
  "c2036": {
@@ -152895,7 +152904,7 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_118N_PAY0004 https://kosis.kr/statHtml/statHtml.do?orgId=118&tblId=DT_PAY0004",
   "title": "남녀 월 임금 총액",
   "unit": "만 원",
-  "updated": "2026-12-24 14:35"
+  "updated": "2026-12-25 14:46"
  },
  "c2047": {
   "category": "노동",
@@ -157001,7 +157010,7 @@
   "sourceUrl": "https://www.realmeter.net/",
   "title": "연령대별 대통령 지지율",
   "unit": "%",
-  "updated": "2026-12-24 14:30",
+  "updated": "2026-12-25 14:42",
   "vizType": "line"
  },
  "c2079": {
@@ -159572,7 +159581,7 @@
   "sourceUrl": "https://ecos.bok.or.kr/opensearch",
   "title": "외환보유액 구성",
   "unit": "억 달러",
-  "updated": "2026-12-24 15:10",
+  "updated": "2026-12-25 15:18",
   "vizType": "line"
  },
  "c2091": {
@@ -166894,7 +166903,7 @@
   "source": "이마트 분기 실적 발표에 함께 공개되는 연결 자회사 에스씨케이컴퍼니(스타벅스코리아) 실적. 분기 영업이익, 2020-Q1~2026-Q3. 단위: 억 원.",
   "sourceUrl": "https://dart.fss.or.kr/",
   "unit": "억 원",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "column"
  },
  "c2115": {
@@ -166975,7 +166984,7 @@
   "source": "이마트 분기 실적 발표에 함께 공개되는 연결 자회사 에스씨케이컴퍼니(스타벅스코리아) 실적. 분기 매출, 2020-Q1~2026-Q3. 단위: 억 원.",
   "sourceUrl": "https://dart.fss.or.kr/",
   "unit": "억 원",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "column"
  },
  "c2116": {
@@ -173398,17 +173407,18 @@
    "26.11.23",
    "26.11.30",
    "26.12.07",
-   "26.12.14"
+   "26.12.14",
+   "26.12.21"
   ],
   "notes": [
-   "끝 주는 2026년 12월 14일로 103.16이고 전주 대비 -0.10%입니다.",
+   "끝 주는 2026년 12월 21일로 103.05이고 전주 대비 -0.11%입니다.",
    "가장 높았던 주는 2026년 11월 23일 103.32이고 가장 낮았던 주는 2013년 8월 26일 65.90입니다.",
    "고치기 전에는 라벨이 모두 연도뿐이어서 어느 주의 값인지 알 수 없었습니다. 출처도 비어 있었습니다. 날짜를 되살리고 원천을 밝혀 다시 그렸습니다.",
    "지수입니다. 값 자체가 아니라 기준 시점 대비 비율입니다. 기준 시점이 바뀌면 전 구간의 숫자가 다시 매겨지므로 옛 기사의 지수와 섞으면 안 됩니다.",
    "설과 추석 연휴 주에는 조사를 쉬어 두 주치가 한 칸에 담깁니다.",
    "변동률로 보려면 서울 아파트값 주간 변동률 차트를 보십시오. 자치구별은 따로 있습니다."
   ],
-  "revised": "2026-12-24 14:40",
+  "revised": "2026-12-25 14:52",
   "series": [
    [
     66.9769,
@@ -174136,7 +174146,8 @@
     103.3218,
     103.3094,
     103.2623,
-    103.1619
+    103.1619,
+    103.0504
    ]
   ],
   "seriesColors": [
@@ -174145,7 +174156,7 @@
   "seriesNames": [
    "서울"
   ],
-  "source": "한국부동산원 주간 아파트 매매가격지수(R-ONE T244183132827305), 서울 전체, 2012.12.31~2026.12.14. 2025년 1월 6일 = 100. 단위: 지수.",
+  "source": "한국부동산원 주간 아파트 매매가격지수(R-ONE T244183132827305), 서울 전체, 2012.12.31~2026.12.21. 2025년 1월 6일 = 100. 단위: 지수.",
   "sourceUrl": "https://www.reb.or.kr/r-one/",
   "title": "주간 아파트 매매가격 지수(서울)",
   "unit": "지수",
@@ -177627,7 +177638,7 @@
   "source": "한국거래소 사이드카 발동일과 코스피 일별 등락률. 2026년 1월 2일부터 11월 25일까지. 단위: %.",
   "sourceUrl": "",
   "unit": "%",
-  "updated": "2026-12-24 14:54",
+  "updated": "2026-12-25 15:04",
   "vizType": "stacked_bar"
  },
  "c2156": {
@@ -188263,7 +188274,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "revised": "2026-10-11 02:57",
   "series": [
@@ -188763,13 +188775,14 @@
     24888.18,
     25017.28,
     24745.98,
-    25028.96
+    25028.96,
+    25187.15
    ]
   ],
   "source": "야후 파이낸스.",
   "sourceUrl": "https://finance.yahoo.com/quote/%5EIXIC/",
   "unit": "",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2214": {
   "category": "주식",
@@ -189020,7 +189033,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "revised": "2026-10-11 02:57",
   "series": [
@@ -189270,13 +189284,14 @@
     24888.18,
     25017.28,
     24745.98,
-    25028.96
+    25028.96,
+    25187.15
    ]
   ],
   "source": "야후 파이낸스.",
   "sourceUrl": "https://finance.yahoo.com/quote/%5EIXIC/",
   "unit": "",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2215": {
   "category": "주식",
@@ -190798,7 +190813,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "revised": "2026-10-11 02:57",
   "series": [
@@ -191298,13 +191314,14 @@
     7301.33,
     7349.16,
     7318.07,
-    7378.44
+    7378.44,
+    7430.93
    ]
   ],
   "source": "야후 파이낸스.",
   "sourceUrl": "https://finance.yahoo.com/quote/%5EGSPC/",
   "unit": "",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2217": {
   "category": "주식",
@@ -191555,7 +191572,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "revised": "2026-10-11 02:57",
   "series": [
@@ -191805,13 +191823,14 @@
     7301.33,
     7349.16,
     7318.07,
-    7378.44
+    7378.44,
+    7430.93
    ]
   ],
   "source": "야후 파이낸스.",
   "sourceUrl": "https://finance.yahoo.com/quote/%5EGSPC/",
   "unit": "",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2218": {
   "category": "주식",
@@ -193165,7 +193184,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "revised": "2026-10-11 02:57",
   "series": [
@@ -193665,13 +193685,14 @@
     49574.63,
     49799.83,
     49781.23,
-    50106.46
+    50106.46,
+    50539.15
    ]
   ],
   "source": "야후 파이낸스.",
   "sourceUrl": "https://finance.yahoo.com/quote/%5EDJI/",
   "unit": "",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2220": {
   "category": "주식",
@@ -193922,7 +193943,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "revised": "2026-10-11 02:57",
   "series": [
@@ -194172,13 +194194,14 @@
     49574.63,
     49799.83,
     49781.23,
-    50106.46
+    50106.46,
+    50539.15
    ]
   ],
   "source": "야후 파이낸스.",
   "sourceUrl": "https://finance.yahoo.com/quote/%5EDJI/",
   "unit": "",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2225": {
   "labels": [
@@ -194236,7 +194259,7 @@
   "source": "국가데이터처 2025 인구주택총조사 표본조사 보도자료. 여성 가운데 미혼인 사람의 비율, 2000~2025년. 단위: %.",
   "sourceUrl": "https://mods.go.kr/board.es?mid=a10301010000&bid=203&list_no=448072&act=view&mainXml=Y",
   "unit": "%",
-  "updated": "2026-12-24 14:53",
+  "updated": "2026-12-25 15:04",
   "vizType": "line"
  },
  "c2228": {
@@ -204468,9 +204491,8 @@
   "revised": "2026-10-10 22:04"
  },
  "c2241": {
-  "id": "c2241",
   "category": "정치",
-  "title": "한국갤럽 조사 접촉률과 응답률",
+  "id": "c2241",
   "labels": [
    "25.04.18",
    "25.04.25",
@@ -204540,6 +204562,14 @@
    "26.12.04",
    "26.12.11",
    "26.12.18"
+  ],
+  "notes": [
+   "687호(26.12.18) 기준으로 접촉률 39.4%, 응답률 12.0% 입니다. 둘을 곱한 총접촉률은 4.73% 로, 전화를 건 번호 100개 가운데 끝까지 답한 사람이 4.73명이라는 뜻입니다.",
+   "응답률은 623호의 17.8% 가 가장 높고 675호의 9.4% 가 가장 낮습니다. 접촉률은 23.8~49.8% 사이에서 움직였습니다.",
+   "접촉률은 전체 투입 유효 번호 가운데 통화가 연결된 비율이고 응답률은 통화한 사람 가운데 조사를 끝까지 마친 비율입니다. 접촉률은 크게 변하지 않는데 응답률이 내려가면 조사가 어려워지고 있다는 뜻입니다.",
+   "총접촉률은 갤럽이 따로 내는 수치가 아니라 접촉률과 응답률을 곱한 값입니다. 고치기 전 이 차트가 담고 있던 계열이 바로 이것이었습니다.",
+   "전에는 라벨이 '07-20' 처럼 월과 일뿐이어서 어느 해인지 알 수 없었고 2025년 5월에서 멈춰 있었습니다. 앞 구간은 어느 호인지 가릴 수 없어 되살리지 않았습니다. 그만큼 기간이 짧아졌습니다.",
+   "응답률이 낮다고 조사가 틀린 것은 아닙니다. 다만 응답하는 사람과 하지 않는 사람이 체계적으로 다르면 가중치로도 메우기 어려운 치우침이 생깁니다."
   ],
   "series": [
    [
@@ -204753,29 +204783,22 @@
     4.73
    ]
   ],
-  "seriesNames": [
-   "접촉률.",
-   "응답률.",
-   "총접촉률."
-  ],
   "seriesColors": [
    "#9a9a9a",
    "#2a5ca8",
    "#c0322f"
   ],
-  "unit": "%",
-  "vizType": "line",
+  "seriesNames": [
+   "접촉률.",
+   "응답률.",
+   "총접촉률."
+  ],
   "source": "한국갤럽 데일리 오피니언 각 호의 조사 개요. 620호(25.04.18)~687호(26.12.18), 68개 호. 단위: %.",
   "sourceUrl": "https://www.gallup.co.kr/gallupdb/report.asp",
-  "notes": [
-   "687호(26.12.18) 기준으로 접촉률 39.4%, 응답률 12.0% 입니다. 둘을 곱한 총접촉률은 4.73% 로, 전화를 건 번호 100개 가운데 끝까지 답한 사람이 4.73명이라는 뜻입니다.",
-   "응답률은 623호의 17.8% 가 가장 높고 675호의 9.4% 가 가장 낮습니다. 접촉률은 23.8~49.8% 사이에서 움직였습니다.",
-   "접촉률은 전체 투입 유효 번호 가운데 통화가 연결된 비율이고 응답률은 통화한 사람 가운데 조사를 끝까지 마친 비율입니다. 접촉률은 크게 변하지 않는데 응답률이 내려가면 조사가 어려워지고 있다는 뜻입니다.",
-   "총접촉률은 갤럽이 따로 내는 수치가 아니라 접촉률과 응답률을 곱한 값입니다. 고치기 전 이 차트가 담고 있던 계열이 바로 이것이었습니다.",
-   "전에는 라벨이 '07-20' 처럼 월과 일뿐이어서 어느 해인지 알 수 없었고 2025년 5월에서 멈춰 있었습니다. 앞 구간은 어느 호인지 가릴 수 없어 되살리지 않았습니다. 그만큼 기간이 짧아졌습니다.",
-   "응답률이 낮다고 조사가 틀린 것은 아닙니다. 다만 응답하는 사람과 하지 않는 사람이 체계적으로 다르면 가중치로도 메우기 어려운 치우침이 생깁니다."
-  ],
-  "updated": "2026-12-25 08:39"
+  "title": "한국갤럽 조사 접촉률과 응답률",
+  "unit": "%",
+  "updated": "2026-12-25 08:39",
+  "vizType": "line"
  },
  "c2242": {
   "drop": true,
@@ -225794,7 +225817,7 @@
   "sourceUrl": "https://fred.stlouisfed.org/series/DFEDTARU",
   "stepped": true,
   "unit": "%",
-  "updated": "2026-12-24 15:02",
+  "updated": "2026-12-25 15:12",
   "vizType": "line"
  },
  "c2327": {
@@ -226294,7 +226317,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "series": [
    [
@@ -226793,11 +226817,12 @@
     337.76,
     342.01,
     341.54,
-    342.43
+    342.43,
+    345.67
    ]
   ],
   "sourceUrl": "https://finance.yahoo.com/quote/AAPL/",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2328": {
   "labels": [
@@ -228312,7 +228337,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "series": [
    [
@@ -228811,11 +228837,12 @@
     452.15,
     458.76,
     458.91,
-    460.21
+    460.21,
+    466.63
    ]
   ],
   "sourceUrl": "https://finance.yahoo.com/quote/MSFT/",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2330": {
   "labels": [
@@ -230302,7 +230329,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "series": [
    [
@@ -230801,11 +230829,12 @@
     282.49,
     290.16,
     289.92,
-    289.42
+    289.42,
+    292.91
    ]
   ],
   "sourceUrl": "https://finance.yahoo.com/quote/GOOGL/",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2332": {
   "labels": [
@@ -231850,7 +231879,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "series": [
    [
@@ -232349,11 +232379,12 @@
     264.38,
     269.62,
     272.83,
-    273.24
+    273.24,
+    274.21
    ]
   ],
   "sourceUrl": "https://finance.yahoo.com/quote/AMZN/",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2334": {
   "labels": [
@@ -233572,7 +233603,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "series": [
    [
@@ -234071,11 +234103,12 @@
     141.22,
     141.44,
     134.93,
-    140.81
+    140.81,
+    141.83
    ]
   ],
   "sourceUrl": "https://finance.yahoo.com/quote/NVDA/",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2336": {
   "labels": [
@@ -235254,7 +235287,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "series": [
    [
@@ -235753,11 +235787,12 @@
     712.46,
     722.49,
     732.04,
-    730.22
+    730.22,
+    736.89
    ]
   ],
   "sourceUrl": "https://finance.yahoo.com/quote/META/",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2338": {
   "labels": [
@@ -236616,7 +236651,8 @@
    "2026-12-18",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "series": [
    [
@@ -237115,11 +237151,12 @@
     393.33,
     391.54,
     392.16,
-    394.02
+    394.02,
+    393.52
    ]
   ],
   "sourceUrl": "https://finance.yahoo.com/quote/TSLA/",
-  "updated": "2026-12-24 08:52"
+  "updated": "2026-12-25 15:17"
  },
  "c2340": {
   "labels": [
