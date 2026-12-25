@@ -368,32 +368,46 @@ def main():
               f"1%포인트 안에서 같다. 그쪽은 주간 값을 평균한 것이라 "
               f"월별 통합과 몇 점씩 다를 수 있다")
 
-    rser = [[reg[m].get(r) for m in rm] for r in SHOW]
-    out_man.append({
-        "slide": "m-0093", "category": "정치와 선거",
-        "title": "지역별 대통령 지지율",
-        "labels": rm, "series": rser,
-        "seriesNames": [r + "." for r in SHOW],
-        "seriesColors": [RCOL[r] for r in SHOW],
-        "unit": "%", "vizType": "line", "yMin": 0,
-        "source": ("한국갤럽 데일리 오피니언 월별 통합, 대통령 직무 수행 "
-                   f"평가에서 '잘하고 있다'고 답한 비율. {rm[0]}~{rm[-1]}. "
-                   f"단위: %."),
-        "sourceUrl": HOME,
-        "notes": [
-            f"{rm[-1]} 기준으로 "
-            + ", ".join(f"{r} {reg[rm[-1]].get(r)}%" for r in SHOW
-                        if reg[rm[-1]].get(r) is not None)
-            + "입니다.",
-            "대통령이 바뀌는 자리에서 선이 크게 뜁니다. 같은 사람의 지지율 "
-            "변화가 아니라 다른 사람으로 넘어간 것입니다.",
-            "제주는 한 달 사례수가 쉰 명 안팎이라 들쭉날쭉합니다. 그래서 "
-            "그렸지만 빼 두었습니다. 강원도 백 명 안팎이라 주의해 봐야 "
-            "합니다.",
-            "월별 통합이라 그달 네댓 주 조사를 합친 값입니다.",
-        ],
-        "updated": ymd,
-    })
+    # 대통령이 바뀌는 자리에서 선이 크게 뛰는 걸 피하려고 사람마다
+    # 한 장씩 나눈다. 2022-05 와 2025-01~06 은 표에 없다. 탄핵 심판
+    # 구간에는 직무 수행 평가 문항을 묻지 않았다.
+    TERMS = [
+        ("m-0093", "이재명", "2025-07", "2026-12"),
+        ("m-0094", "윤석열", "2022-06", "2024-12"),
+    ]
+    for slide, who, lo, hi in TERMS:
+        mm = [m for m in rm if lo <= m <= hi]
+        if len(mm) < 12:
+            print(f"  검산 실패: {who} 구간을 {len(mm)}달밖에 읽지 못했다")
+            return 1
+        ser = [[reg[m].get(r) for m in mm] for r in SHOW]
+        last = reg[mm[-1]]
+        pair = [(r, last.get(r)) for r in SHOW if last.get(r) is not None]
+        pair.sort(key=lambda x: -x[1])
+        gap = pair[0][1] - pair[-1][1]
+        out_man.append({
+            "slide": slide, "category": "정치와 선거",
+            "title": f"지역별 대통령 지지율, {who}",
+            "labels": mm, "series": ser,
+            "seriesNames": [r + "." for r in SHOW],
+            "seriesColors": [RCOL[r] for r in SHOW],
+            "unit": "%", "vizType": "line", "yMin": 0,
+            "source": ("한국갤럽 데일리 오피니언 월별 통합, 대통령 직무 "
+                       f"수행 평가에서 '잘하고 있다'고 답한 비율. "
+                       f"{mm[0]}~{mm[-1]}. 단위: %."),
+            "sourceUrl": HOME,
+            "notes": [
+                f"{mm[-1]} 기준으로 "
+                + ", ".join(f"{r} {v}%" for r, v in pair) + "입니다.",
+                f"가장 높은 {pair[0][0]}와 가장 낮은 {pair[-1][0]}의 "
+                f"차이가 {gap}%포인트입니다.",
+                "제주는 한 달 사례수가 쉰 명 안팎이라 들쭉날쭉해서 "
+                "뺐습니다. 강원도 백 명 안팎이라 주의해 봐야 합니다.",
+                "월별 통합이라 그달 네댓 주 조사를 합친 값입니다. "
+                "취임 달과 탄핵 심판 구간은 표에 없어 비어 있습니다.",
+            ],
+            "updated": ymd,
+        })
 
     print(f"\n  c0399 역대 대통령 지지율 {len(order)}명")
     for n, s in zip(order, series):
