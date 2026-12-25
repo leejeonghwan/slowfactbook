@@ -60,8 +60,12 @@ RCOL = {"서울": "#2a5ca8", "인천/경기": "#6e91c4", "강원": "#7a9a4a",
         "대구/경북": "#c0322f", "부산/울산/경남": "#8a6fb0"}
 
 MONTH_RE = re.compile(r"(\d{1,2})월\([^)]*\)\s*통합")
+# 같은 권역을 달마다 '광주/전라' 로도 '전남광주/전북' 으로도 적는다.
+# 한쪽만 찾으면 그 달이 통째로 빈다. 둘 다 받아 하나로 모은다.
+ALIAS = {"전남광주/전북": "광주/전라", "광주/전남/전북": "광주/전라"}
 REG_RE = re.compile(
-    r"(서울|인천/경기|강원|대전/세종/충청|광주/전라|대구/경북|부산/울산/경남|제주)"
+    r"(서울|인천/경기|강원|대전/세종/충청|광주/전라|전남광주/전북|"
+    r"광주/전남/전북|대구/경북|부산/울산/경남|제주)"
     r"[^\S\n]+[\d,]+[^\S\n]+[\d,]+[^\S\n]+(\d+)%")
 TOT_RE = re.compile(r"전체[^\S\n]+[\d,]+[^\S\n]+[\d,]+[^\S\n]+(\d+)%")
 PRES_RE = re.compile(r"(\d{1,2})대[^\S\n]*(\S+)[^\S\n]+긍정"
@@ -136,7 +140,8 @@ def regions_of(raw, year):
         got, tot = {}, []
         for line in blk:
             for m in REG_RE.finditer(line):
-                got.setdefault(m.group(1), []).append(int(m.group(2)))
+                name = ALIAS.get(m.group(1), m.group(1))
+                got.setdefault(name, []).append(int(m.group(2)))
             for m in TOT_RE.finditer(line):
                 tot.append(int(m.group(1)))
         for col, mo in enumerate(mos):
