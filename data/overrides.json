@@ -39899,7 +39899,12 @@
   "source": "한국갤럽. 월간 기준. 단위: %.",
   "sourceUrl": "https://www.gallup.co.kr/gallupdb/report.asp",
   "unit": "%",
-  "updated": "2026-12-25 08:40"
+  "updated": "2026-12-25 08:40",
+  "seriesColors": [
+   "#2a5ca8",
+   "#9a9a9a",
+   "#c0322f"
+  ]
  },
  "c0403": {
   "category": "정치",

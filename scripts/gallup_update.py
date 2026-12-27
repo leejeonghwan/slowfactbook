@@ -148,6 +148,8 @@ IDEO_NAMES = ["진보", "중도+무응답", "보수"]
 #   (보수 28, 중도 45, 진보 27)이 c0402 의 2026-01 과 같아서 확인했다.
 IDEO_MID = "c0403"
 IDEO_HALF = "c0404"
+# c0402 의 계열 순서는 진보, 중도+무응답, 보수다.
+IDEO_COLORS = ["#2a5ca8", "#9a9a9a", "#c0322f"]
 # '전체' 행: 사례수 둘 뒤에 매우보수·약간보수·중도적·약간진보·매우진보·유보·보수계·진보계.
 IDEO_ROW = re.compile(r"전\s*체\s+[\d,]+\s+[\d,]+((?:\s+\d+%){8})")
 
@@ -391,7 +393,10 @@ def main():
                                  for j, L in enumerate(labs)}
                     o = dict(ov.get(IDEO_CHART) or {})
                     o.pop("revised", None)
+                    # 진보 파랑, 중도 회색, 보수 빨강으로 못 박는다.
+                    # 기본값으로 두면 해마다 색이 달라 보인다.
                     o.update({"labels": labs, "series": ser, "unit": "%",
+                              "seriesColors": IDEO_COLORS,
                               "sourceUrl": url, "updated": stamp})
                     o.setdefault("source", "한국갤럽. 월간 기준. 단위: %.")
                     ov[IDEO_CHART] = o
