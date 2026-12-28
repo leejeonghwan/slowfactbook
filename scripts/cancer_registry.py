@@ -132,7 +132,7 @@ def main():
     ratio_c = cnt[-1] / cnt[0]
     ratio_a = asr[-1] / asr[0]
     out.append({
-        "slide": "m-0101", "category": "건강과 의료",
+        "slide": "m-0101", "category": "건강과 보건",
         "title": "암 발생자수와 연령표준화발생률",
         "labels": years,
         "series": [cnt, asr],
@@ -196,7 +196,7 @@ def main():
     gap0 = ss[2][0] - ss[1][0]
     gap1 = ss[2][-1] - ss[1][-1]
     out.append({
-        "slide": "m-0102", "category": "건강과 의료",
+        "slide": "m-0102", "category": "건강과 보건",
         "title": "암 5년 상대생존율",
         "labels": [p.replace("년", "") for p in per],
         "series": ss,
@@ -241,7 +241,7 @@ def main():
     mtop = max(zip(m, order))
     ftop = max(zip(f, order))
     out.append({
-        "slide": "m-0103", "category": "건강과 의료",
+        "slide": "m-0103", "category": "건강과 보건",
         "title": "성별 암종별 암 발생자수",
         "labels": order, "series": [m, f],
         "seriesNames": ["남자.", "여자."],
@@ -280,7 +280,7 @@ def main():
         return 1
     print("    검산 통과: 암종 %d개 생존율이 모두 0~110 안에 있다" % len(so))
     out.append({
-        "slide": "m-0104", "category": "건강과 의료",
+        "slide": "m-0104", "category": "건강과 보건",
         "title": "암종별 5년 상대생존율",
         "labels": so, "series": [vs],
         "seriesNames": ["5년 상대생존율."],
