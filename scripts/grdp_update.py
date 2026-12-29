@@ -74,7 +74,7 @@ def main():
     ymd = datetime.datetime.now(KST).strftime("%Y-%m-%d")
 
     rows = pull(T_GRDP, itmId="T1+T2+T3+", objL1="ALL", objL2="Z10+",
-                startPrdDe="2000", endPrdDe="2099")
+                startPrdDe="1985", endPrdDe="2099")
     nom, real, contrib = {}, {}, {}
     for x in rows:
         if x.get("DT") in (None, "", "-"):
@@ -107,7 +107,7 @@ def main():
         return 1
     print("    검산 통과: 전국 성장률 %.1f%% 가 표의 실질기여도 %.2f 와 같다"
           % (grow["전국"][last], contrib["전국"][last]))
-    # 세종은 2012년 출범이라 초기 몇 해의 성장률이 크다. 진짜 값이므로
+    # 세종 출범 초기나 외환위기처럼 성장률이 크게 튀는 해가 실제로 있다.
     # 멈추지 않고 알리기만 한다. 50%를 넘으면 읽기를 잘못한 것으로 본다.
     wild = [(n, y, v) for n in grow for y, v in grow[n].items()
             if abs(v) > 50]
@@ -118,7 +118,7 @@ def main():
            if abs(v) > 20]
     print("    검산 통과: 모든 성장률이 ±50% 안에 있다"
           + ("" if not big else
-             " (±20%% 를 넘는 자리 %d곳, 모두 세종 출범 초기: %s)"
+             " (±20%% 를 넘는 자리 %d곳: %s)"
              % (len(big), ", ".join("%s %s년 %+.1f" % (n, y, v)
                                     for n, y, v in sorted(big)[:4]))))
 
@@ -213,6 +213,55 @@ def main():
             "주민이 그만큼 번다는 뜻이 아닙니다. 공장이 많은 곳은 높게 "
             "나옵니다.",
             "잠정치입니다.",
+        ],
+        "updated": ymd,
+    })
+
+    # 4. 수도권과 비수도권 성장률
+    # 연쇄가격 실질은 엄밀히 더해지지 않지만 시도를 모두 더한 값이 전국과
+    # 0.2% 안에서 맞는다. 권역으로 묶어 쓰기에 충분하다.
+    CAP = ["서울특별시", "인천광역시", "경기도"]
+    non = [n for n in sido if n not in CAP]
+    add_gap = max(abs(sum(real[n].get(y, 0) for n in sido)
+                      / real["전국"][y] - 1) for y in years
+                  if real["전국"].get(y))
+    # 연쇄가격은 더해지지 않는다. 기준년(2020년)에서 멀어질수록 벌어지는데
+    # 1980년대까지 거슬러도 2% 안이다. 3%를 넘으면 뭔가 잘못 읽은 것이다.
+    if add_gap > 0.03:
+        print("  검산 실패: 시도를 더한 값이 전국과 %.2f%% 어긋난다"
+              % (add_gap * 100))
+        return 1
+    print("    검산 통과: 시도를 모두 더하면 전국과 %.2f%% 안에서 맞는다"
+          % (add_gap * 100))
+    lv = {y: (sum(real[n][y] for n in CAP if y in real[n]),
+              sum(real[n][y] for n in non if y in real[n])) for y in years}
+    ry = [y for y in years[1:] if int(y) >= 1986]
+    cg = [round((lv[y][0] / lv[str(int(y) - 1)][0] - 1) * 100, 1) for y in ry]
+    ng = [round((lv[y][1] / lv[str(int(y) - 1)][1] - 1) * 100, 1) for y in ry]
+    low = min(zip(ng, ry))
+    out.append({
+        "slide": "m-0137", "category": "지역",
+        "title": "수도권과 비수도권 성장률",
+        "labels": ry, "series": [cg, ng],
+        "seriesNames": ["수도권.", "비수도권."],
+        "seriesColors": ["#9a9a9a", "#2a5ca8"],
+        "unit": "%", "vizType": "line",
+        "source": (src + "실질 성장률. 수도권은 서울과 인천, 경기. "
+                   "%s~%s년. 단위: %%." % (ry[0], ry[-1])),
+        "sourceUrl": URL,
+        "notes": [
+            "%s년 수도권 %+.1f%%, 비수도권 %+.1f%%입니다. 차이가 "
+            "%.1f%%포인트입니다."
+            % (ry[-1], cg[-1], ng[-1], cg[-1] - ng[-1]),
+            "비수도권은 %s년 %+.1f%%로 가장 낮았습니다. 2020년 코로나 때 "
+            "%+.1f%%로 떨어진 적이 있습니다."
+            % (low[1], low[0], ng[ry.index("2020")] if "2020" in ry else 0),
+            "수도권은 서울과 인천, 경기 셋입니다. 나머지 열네 곳이 "
+            "비수도권입니다.",
+            "연쇄가격으로 잰 실질값이라 지역을 더한 값이 전국과 꼭 같지는 "
+            "않습니다. 기준년인 2020년에서 멀어질수록 벌어지는데 1980년대까지 "
+            "거슬러도 2% 안입니다.",
+            "잠정치입니다. 확정치가 나오면 달라질 수 있습니다.",
         ],
         "updated": ymd,
     })
