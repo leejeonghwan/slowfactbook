@@ -138,7 +138,7 @@ def main():
         "series": [cnt, asr],
         "seriesNames": ["발생자수(왼쪽 축).", "연령표준화발생률(오른쪽 축)."],
         "seriesColors": ["#c2c2c2", "#c0322f"],
-        "seriesKinds": ["column", "line"],
+        "seriesKinds": ["bar", "line"],
         "seriesAxes": [0, 1],
         "vizType": "combo", "front": [1],
         "yMin": 0, "y1Min": 0,

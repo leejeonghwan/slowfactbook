@@ -785,5 +785,26 @@
   ],
   "source": "국가데이터처 인구동향조사. 시도별 합계출산율. 단위: 명.",
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B81A17"
+ },
+ "c0814": {
+  "label": "연간 성별 자살자 수",
+  "provider": "kosis",
+  "orgId": "101",
+  "tblId": "DT_1B34E01",
+  "itmId": "T1+",
+  "objL1": "J06+",
+  "objL2": "1+2+",
+  "objL3": "00+",
+  "prdSe": "Y",
+  "startPrdDe": "2017",
+  "endPrdDe": "2099",
+  "round": 0,
+  "names": [
+   "남성",
+   "여성"
+  ],
+  "unit": "명",
+  "source": "국가데이터처 사망원인통계, 성별 고의적 자해 사망자 수. 모든 연령. 단위: 명.",
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B34E01"
  }
 }

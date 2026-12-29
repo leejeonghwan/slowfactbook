@@ -137,6 +137,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--only")
+    # KB 월간은 매월 15일 기준이라 달이 끝나기 전에 확정된다. 달 하순에
+    # 이번 달 치를 당겨 붙이고 싶을 때만 쓴다. 기본값은 안 붙이는 것이다.
+    ap.add_argument("--with-current", action="store_true")
     a = ap.parse_args()
 
     mp = os.path.join(DATA, "kbapi_charts.json")
@@ -208,6 +211,8 @@ def main():
                 skipk = {mon}
             else:
                 skipk = {cut}
+            if a.with_current:
+                skipk = set()
             addk = [k for k in sorted(set.intersection(*[set(d) for d in got]))
                     if k > labels[-1] and k not in skipk]
             if not addk:

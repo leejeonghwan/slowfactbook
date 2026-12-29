@@ -235,7 +235,7 @@ def main():
         "labels": yrs, "series": [est, emp],
         "seriesNames": ["사업체 수(왼쪽 축).", "종사자 수(오른쪽 축)."],
         "seriesColors": ["#c2c2c2", "#2a5ca8"],
-        "seriesKinds": ["column", "line"], "seriesAxes": [0, 1],
+        "seriesKinds": ["bar", "line"], "seriesAxes": [0, 1],
         "vizType": "combo", "front": [1], "yMin": 0, "y1Min": 0,
         "unit": "천 개, 천 명",
         "source": (src_est + "2020년과 2025년은 경제총조사, 그 사이 네 해는 "
