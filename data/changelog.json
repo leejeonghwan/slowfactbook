@@ -13453,5 +13453,61 @@
   "sourceUrl": "",
   "note": "비고의 무역적자 설명과 격차 추이를 바로잡음",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "m-0128",
+  "id": "c2608",
+  "title": "2025년 대전 연령별 순이동",
+  "category": "지역",
+  "mode": "new",
+  "from": "0~4세",
+  "to": "80세 이상",
+  "n": 17,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B26002",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "m-0129",
+  "id": "c2609",
+  "title": "대전 관광여행 횟수, 숙박과 당일",
+  "category": "지역",
+  "mode": "new",
+  "from": "2023",
+  "to": "2025",
+  "n": 3,
+  "sourceUrl": "https://www.dji.re.kr/download.es?bid=0001&f_path=board&filename=17961981644671.pdf&type=board",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "m-0130",
+  "id": "c2610",
+  "title": "대전 연구개발비와 전국 대비 비중",
+  "category": "지역",
+  "mode": "new",
+  "from": "1995",
+  "to": "2025",
+  "n": 31,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=127&tblId=DT_KBA0019",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "m-0131",
+  "id": "c2611",
+  "title": "2025년 시도별 1인당 지역내총생산",
+  "category": "지역",
+  "mode": "new",
+  "from": "울산",
+  "to": "대구",
+  "n": 18,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1C96",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
