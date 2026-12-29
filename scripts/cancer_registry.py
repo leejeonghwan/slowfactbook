@@ -320,8 +320,16 @@ def main():
     for it in out:
         h = [i for i, x in enumerate(items) if x.get("slide") == it["slide"]]
         if h:
-            keep = {k: items[h[0]][k] for k in ("slide", "id")
-                    if k in items[h[0]]}
+            ex = items[h[0]]
+            # 번호가 남의 차트에 이미 쓰이고 있으면 덮지 않는다. 같은
+            # sourceUrl 이면 이 어댑터가 쓰던 자리로 보고 제목이 바뀌어도
+            # 넘어간다. 그렇지 않은데 제목까지 다르면 멈춘다.
+            same = ex.get("sourceUrl") and ex.get("sourceUrl") == it.get("sourceUrl")
+            if not same and ex.get("title") != it.get("title"):
+                print("  멈춤: %s 는 이미 '%s' 가 쓰고 있다. 빈 번호를 "
+                      "골라라" % (it["slide"], ex.get("title")))
+                return 1
+            keep = {k: ex[k] for k in ("slide", "id") if k in ex}
             items[h[0]] = {**it, **keep}
         else:
             items.append(it)
