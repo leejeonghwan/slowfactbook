@@ -13509,5 +13509,21 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1C96",
   "note": "",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "slide-1335",
+  "id": "c0912",
+  "title": "전기요금 단가",
+  "category": "기후와 에너지",
+  "keynoteSynced": false,
+  "mode": "revise",
+  "from": "2025",
+  "to": "2025",
+  "n": 0,
+  "revised": 2,
+  "filled": 0,
+  "source": "한국전력 한국전력통계, 2025년은 한국전력 ESG 데이터센터.",
+  "note": "2025년이 상반기 값(산업용 179.2원)이어서 연간 값으로 교체. https://www.kepco.co.kr/home/esg/esgdata/entire/conts.do"
  }
 ]
