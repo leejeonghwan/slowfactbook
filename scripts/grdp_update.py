@@ -265,6 +265,160 @@ def main():
                 print("\n  c0554 지역내총생산: %s 를 붙인다 (%d점)"
                       % (", ".join(add), len(clean)))
 
+    # ---- 오래된 차트 세 장을 같은 자료로 이어 붙인다 ----
+    PAIR = ["부산", "인천"]
+    plans = {}
+
+    def grab(short, year, box, scale):
+        full_nm = next((n for n in box if SHORT.get(n) == short), None)
+        v = box.get(full_nm, {}).get(year)
+        return None if v is None else round(v / scale, 3)
+
+    # c0586 부산과 인천 명목, 단위 10억원
+    cur = {**base.get("c0586", {}), **(ov.get("c0586") or {})}
+    nm0 = [str(x).strip().rstrip(".") for x in (cur.get("seriesNames") or [])]
+    if nm0 == PAIR:
+        labs = [str(x).split(" ")[0] for x in cur["labels"]]
+        ser = [list(x) for x in cur["series"]]
+        bad = [(c, y) for j, y in enumerate(labs) for k, c in enumerate(PAIR)
+               if ser[k][j] is not None and grab(c, y, nom, 1e3) is not None
+               and abs(ser[k][j] - grab(c, y, nom, 1e3))
+               > max(abs(grab(c, y, nom, 1e3)) * 0.02, 1)]
+        add = [y for y in years if y not in labs and y > labs[-1]]
+        # 기준년이 바뀌면 과거까지 다시 쓰인다. 어긋난 자리가 거의 전부이고
+        # 비율이 0.9~1.1 안에 고르게 들어오면 개편으로 보고 통째로 바꾼다.
+        pairs = [(ser[k][j], grab(c, y, nom, 1e3))
+                 for j, y in enumerate(labs) for k, c in enumerate(PAIR)
+                 if ser[k][j] and grab(c, y, nom, 1e3)]
+        rat = [b / a for a, b in pairs]
+        rebase = (len(bad) > len(pairs) * 0.8 and rat
+                  and 0.9 <= min(rat) and max(rat) <= 1.1)
+        if rebase:
+            ys2 = [y for y in years if y >= labs[0]]
+            plans["c0586"] = {
+                "labels": ys2,
+                "series": [[grab(c, y, nom, 1e3) for y in ys2] for c in PAIR],
+                "unit": "10억원",
+                "source": src + "명목 기준. 단위: 10억 원.",
+                "sourceUrl": URL, "updated": ymd,
+                "revised": ("%s 기준년 개편으로 과거까지 다시 쓰여 현재 "
+                            "공표치로 통째로 바꿨다." % ymd)}
+            print("\n  c0586: 기준년 개편으로 보고 %s~%s년을 통째로 바꾼다 "
+                  "(겹치는 %d곳 가운데 %d곳이 어긋나고 비율이 %.3f~%.3f)"
+                  % (ys2[0], ys2[-1], len(pairs), len(bad),
+                     min(rat), max(rat)))
+        elif bad:
+            print("\n  c0586: 겹치는 구간 %d곳이 어긋나 건드리지 않는다 %s"
+                  % (len(bad), bad[:2]))
+        elif add:
+            for y in add:
+                labs.append(y)
+                for k, c in enumerate(PAIR):
+                    ser[k].append(grab(c, y, nom, 1e3))
+            plans["c0586"] = {
+                "labels": labs, "series": ser, "unit": "10억원",
+                "source": src + "명목 기준. 단위: 10억 원.",
+                "sourceUrl": URL, "updated": ymd}
+            print("\n  c0586 지역내총생산: %s 를 붙인다 (%d점)"
+                  % (", ".join(add), len(labs)))
+        else:
+            print("\n  c0586: 이미 최신 (%s)" % labs[-1])
+
+    # c0588 부산과 인천 실질 성장률
+    cur = {**base.get("c0588", {}), **(ov.get("c0588") or {})}
+    nm0 = [str(x).strip().rstrip(".") for x in (cur.get("seriesNames") or [])]
+    if nm0 == PAIR:
+        labs = [str(x).split(" ")[0] for x in cur["labels"]]
+        ser = [list(x) for x in cur["series"]]
+        def gr(short, year):
+            full_nm = next((n for n in grow if SHORT.get(n) == short), None)
+            return grow.get(full_nm, {}).get(year)
+        bad = [(c, y) for j, y in enumerate(labs) for k, c in enumerate(PAIR)
+               if ser[k][j] is not None and gr(c, y) is not None
+               and abs(ser[k][j] - gr(c, y)) > 0.6]
+        pairs2 = [(ser[k][j], gr(c, y))
+                  for j, y in enumerate(labs) for k, c in enumerate(PAIR)
+                  if ser[k][j] is not None and gr(c, y) is not None]
+        if bad and len(bad) > len(pairs2) * 0.8:
+            ys2 = [y for y in years if y >= labs[0]]
+            plans["c0588"] = {
+                "labels": ys2,
+                "series": [[gr(c, y) for y in ys2] for c in PAIR],
+                "unit": "%",
+                "source": src + "실질 성장률. 단위: %.",
+                "sourceUrl": URL, "updated": ymd,
+                "revised": ("%s 기준년 개편으로 과거까지 다시 쓰여 현재 "
+                            "공표치로 통째로 바꿨다." % ymd)}
+            print("  c0588: 기준년 개편으로 보고 %s~%s년을 통째로 바꾼다 "
+                  "(겹치는 %d곳 가운데 %d곳이 어긋남)"
+                  % (ys2[0], ys2[-1], len(pairs2), len(bad)))
+        elif bad:
+            print("  c0588: 겹치는 구간 %d곳이 어긋나 건드리지 않는다 %s"
+                  % (len(bad), bad[:3]))
+        else:
+            # 끝이 빈 칸이면 채우고, 없는 해는 이어 붙인다
+            for j, y in enumerate(labs):
+                for k, c in enumerate(PAIR):
+                    if ser[k][j] is None and gr(c, y) is not None:
+                        ser[k][j] = gr(c, y)
+            add = [y for y in years if y not in labs and y > labs[-1]]
+            for y in add:
+                labs.append(y)
+                for k, c in enumerate(PAIR):
+                    ser[k].append(gr(c, y))
+            plans["c0588"] = {
+                "labels": labs, "series": ser, "unit": "%",
+                "source": src + "실질 성장률. 단위: %.",
+                "sourceUrl": URL, "updated": ymd}
+            print("  c0588 지역내총생산 성장률: %d점 (%s 를 붙임)"
+                  % (len(labs), ", ".join(add) or "없음"))
+
+    # c0566 전국과 17개 시도 1인당, 단위 만 원
+    cur = {**base.get("c0566", {}), **(ov.get("c0566") or {})}
+    want = ["전국"] + [SHORT[n] for n in sorted(SHORT, key=list(SHORT).index)]
+    nm0 = [str(x).strip().rstrip(".") for x in (cur.get("seriesNames") or [])]
+    allp = pull(T_PER, itmId="T1+", objL1="ALL",
+                startPrdDe="1985", endPrdDe="2099")
+    pall = {}
+    for x in allp:
+        if x["ITM_NM"].startswith("1인당 지역내총생산") \
+                and x.get("DT") not in (None, "", "-"):
+            pall.setdefault(x["C1_NM"], {})[x["PRD_DE"]] = float(x["DT"]) / 10
+    if nm0 != want:
+        print("  c0566: 계열이 예상과 달라 건너뛴다 (%d개)" % len(nm0))
+    else:
+        labs = [str(x).split(" ")[0] for x in cur["labels"]]
+        ser = [list(x) for x in cur["series"]]
+        def pg(short, year):
+            full_nm = ("전국" if short == "전국"
+                       else next((n for n in pall if SHORT.get(n) == short),
+                                 None))
+            return pall.get(full_nm, {}).get(year)
+        bad = [(c, y) for j, y in enumerate(labs) for k, c in enumerate(want)
+               if ser[k][j] is not None and pg(c, y) is not None
+               and abs(ser[k][j] - pg(c, y)) > max(abs(pg(c, y)) * 0.02, 10)]
+        add = [y for y in sorted(pall.get("전국", {}))
+               if y not in labs and y > labs[-1]]
+        if bad:
+            print("  c0566: 겹치는 구간 %d곳이 어긋나 건드리지 않는다 %s"
+                  % (len(bad), bad[:2]))
+        elif add:
+            for y in add:
+                labs.append(y)
+                for k, c in enumerate(want):
+                    ser[k].append(pg(c, y))
+            plans["c0566"] = {
+                "labels": labs, "series": ser, "unit": "만 원",
+                "source": ("국가데이터처 지역소득, 1인당 지역내총생산. "
+                           "%s~%s년. 단위: 만 원." % (labs[0], labs[-1])),
+                "sourceUrl": ("https://kosis.kr/statHtml/statHtml.do?"
+                              "orgId=101&tblId=" + T_PER),
+                "updated": ymd}
+            print("  c0566 1인당 GRDP 추이: %s 를 붙인다 (%d점)"
+                  % (", ".join(add), len(labs)))
+        else:
+            print("  c0566: 이미 최신 (%s)" % labs[-1])
+
     if not a.apply:
         print("\n  (--apply 를 붙이면 씁니다)")
         return 0
@@ -290,15 +444,19 @@ def main():
         fh.write("\n")
     json.load(open(mp, encoding="utf-8"))
     if plan:
-        o = dict(ov.get("c0554") or {})
-        o.update(plan)
-        ov["c0554"] = o
+        plans["c0554"] = plan
+    if plans:
+        for cid, body in plans.items():
+            o = dict(ov.get(cid) or {})
+            o.update(body)
+            ov[cid] = o
         with open(ovp, "w", encoding="utf-8") as fh:
             json.dump(ov, fh, ensure_ascii=False, indent=1)
             fh.write("\n")
         json.load(open(ovp, encoding="utf-8"))
     print("\n-> manual 에 %d장%s 반영했습니다."
-          % (len(out), ", overrides 에 c0554 를" if plan else ""))
+          % (len(out),
+             (", overrides 에 " + ", ".join(sorted(plans))) if plans else ""))
     return 0
 
 
