@@ -13425,5 +13425,33 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B26003_A01",
   "note": "",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "slide-1468",
+  "id": "c1724",
+  "title": "전기차 배터리 시장 점유율",
+  "category": "기후와 에너지",
+  "mode": "수정",
+  "from": "",
+  "to": "",
+  "n": 0,
+  "sourceUrl": "",
+  "note": "단위를 %에서 GWh로 바로잡음. 같은 데이터인 c0165와 맞춤",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "m-0126",
+  "id": "c2606",
+  "title": "한국의 대중국 승용차 수출과 수입",
+  "category": "기업과 산업",
+  "mode": "수정",
+  "from": "",
+  "to": "",
+  "n": 0,
+  "sourceUrl": "",
+  "note": "비고의 무역적자 설명과 격차 추이를 바로잡음",
+  "keynoteSynced": false
  }
 ]
