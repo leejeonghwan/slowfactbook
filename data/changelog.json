@@ -13385,5 +13385,45 @@
   "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1C96",
   "note": "",
   "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "m-0116",
+  "id": "c2596",
+  "title": "대전 방문자 수",
+  "category": "지역",
+  "keynoteSynced": false,
+  "mode": "replace",
+  "from": "2021~2025",
+  "to": "2019~2025",
+  "n": 7
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "m-0123",
+  "id": "c2603",
+  "title": "2025년 대전 시도별 순이동",
+  "category": "지역",
+  "mode": "new",
+  "from": "전북",
+  "to": "서울",
+  "n": 16,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B26003_A01",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2026-12-29",
+  "slide": "m-0124",
+  "id": "c2604",
+  "title": "대전 시도별 순이동 10년 누적(2016~2025년)",
+  "category": "지역",
+  "mode": "new",
+  "from": "전북",
+  "to": "세종",
+  "n": 16,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B26003_A01",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
