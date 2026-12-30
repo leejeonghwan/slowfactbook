@@ -63,7 +63,7 @@ table.lx{border-collapse:collapse;font-family:"IBM Plex Mono","IBM Plex Sans KR"
 table.lx th,table.lx td{padding:3px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 table.lx th{color:var(--muted);font-weight:500;font-family:"IBM Plex Sans KR",sans-serif}
 table.lx th.r{text-align:left;position:sticky;left:0;background:var(--surface)}
-table.lx td{cursor:default;color:#1b1d22}
+table.lx td{cursor:default}
 table.lx td.hl{outline:2px solid var(--accent);outline-offset:-2px}
 table.lx td.na{background:none!important;color:var(--muted)}
 .gridlegend{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
@@ -119,7 +119,7 @@ footer p{margin:0 0 6px}
       <button type="button" data-k="3" aria-pressed="false">1983</button>
       <button type="button" data-k="4" aria-pressed="false">1984</button>
     </div>
-    <p class="note">5세 연령대는 5년마다 같은 출생집단으로 정확히 겹치므로, 기준 연도를 바꾸면 다른 출생집단 묶음이 보입니다.</p></div>
+    <p class="note">5세 연령대는 5년마다 같은 출생집단으로 정확히 겹치므로, 기준 연도를 바꾸면 다른 출생집단 묶음이 보입니다. 다만 관측 시점이 5년 간격이어서 1980이 아닌 해를 고르면 마지막 관측이 그만큼 앞당겨집니다. 1981을 고르면 2021년이 마지막이고 그 뒤 네 해는 화면에서 빠집니다.</p></div>
   <div class="ctl" id="normctl"><label class="chk"><input type="checkbox" id="norm"> 첫 관측 시점 = 100</label></div>
   <div class="ctl"><label class="chk"><input type="checkbox" id="labels" checked> 선 끝에 이름 표시</label></div>
   <p class="note">취업자 수만 1980년까지 있고, 인구·고용률·참가율은 2000년부터입니다. 2000년 이전 취업자 수는 시계열 보정 전 자료라 인구총조사 뒤 표본을 새로 짤 때(1981·1988·1991·1998년 전후) 계단처럼 튀는 구간이 있습니다.</p>
@@ -134,7 +134,8 @@ footer p{margin:0 0 6px}
 </section>
 </main>
 <footer>
-  <p>출처: 국가데이터처 경제활동인구조사 「성/연령별 경제활동인구」(KOSIS DT_1DA7012S, 2000~) · 「성/연령별 취업자」(DT_1DA7024S, 1980~). 60~64세 취업자는 1989년, 65~69세는 2018년, 70~74세는 2023년부터 따로 집계돼 그 전은 비어 있습니다. 성·연령대별 15세 이상 인구는 KOSIS에 2000년부터만 있어 고용률·참가율도 2000년부터입니다.</p>
+  <p>출처: 국가데이터처 경제활동인구조사 「성/연령별 경제활동인구」(KOSIS DT_1DA7012S, 2000~) · 「성/연령별 취업자」(DT_1DA7024S, 1980~). 60~64세 취업자는 1989년, 65~69세는 2018년, 70~74세는 2023년부터 따로 집계돼 그 전은 비어 있습니다. 성별과 연령대별 15세 이상 인구는 KOSIS에 2000년부터만 있어 고용률과 참가율도 2000년부터입니다.</p>
+  <p>경제활동참가율과 경제활동인구는 65세 이상이 비어 있습니다. 원자료가 70~74세에는 인구와 취업자, 고용률만 주고, 65~69세 참가율은 전체만 주어 성별로 나뉘지 않기 때문입니다. 이 연령대를 세대별로 견주려면 고용률이나 취업자 수를 보셔야 합니다.</p>
   <p>1999년 이전 취업자 수는 시계열 보정 전 자료입니다. 당시 조사는 그때그때의 인구 추정치로 가중치를 매겼고 인구총조사 뒤 표본을 새로 짤 때마다 수준이 몇 % 뛰기 때문에, 지금의 추계인구로 나눠 고용률을 만들면 1980~90년 40대 남성이 100%를 넘는 식으로 어긋납니다. 그래서 고용률 근사는 싣지 않았습니다.</p>
   <p>읽는 법: 진짜 패널 조사가 아니라 해마다 새로 뽑는 표본조사를 출생연도 묶음으로 이어 붙인 유사 코호트(pseudo-cohort)입니다. 인구 항목은 사망·이민·군 입대 등으로 코호트 크기가 변할 수 있고, 취업자 수는 그 인구 변화까지 포함하므로 세대 간 비교에는 고용률·참가율이 더 안전합니다.</p>
 </footer>
@@ -267,7 +268,7 @@ function drawLexis(){
   Y.forEach(y => h += `<th>${String(y).slice(2)}</th>`); h += "</tr></thead><tbody>";
   B.forEach((b, bi) => { h += `<tr><th class="r">${bandName(b)}</th>`;
     Y.forEach((y, yi) => { const v = cell(bi, yi); const c = y - b.hi;
-      h += v == null ? `<td class="na" data-c="${c}">·</td>` : `<td class="${isApprox(S.metric, yi) ? "ap" : ""}" data-c="${c}" data-bi="${bi}" data-yi="${yi}" data-v="${v}" style="background:${colr(v)}">${fmt(v, S.metric)}</td>`; });
+      h += v == null ? `<td class="na" data-c="${c}">·</td>` : (bg => `<td class="${isApprox(S.metric, yi) ? "ap" : ""}" data-c="${c}" data-bi="${bi}" data-yi="${yi}" data-v="${v}" style="background:${bg};color:${fgFor(bg)}">${fmt(v, S.metric)}</td>`)(colr(v)); });
     h += "</tr>"; });
   h += "</tbody></table></div>";
   box.insertAdjacentHTML("beforeend", h);
@@ -284,6 +285,10 @@ function drawLexis(){
   tbl.addEventListener("mouseleave", () => { tip.style.display = "none"; tbl.querySelectorAll("td.hl").forEach(x => x.classList.remove("hl")); });
   $("legend").innerHTML = `<div class="gridlegend"><span>${fmt(lo,S.metric)}</span><span class="bar" style="${cmp?"":"background:linear-gradient(90deg,#e9e6e0,#b40426)"}"></span><span>${fmt(hi,S.metric)}</span><span style="margin-left:10px">같은 색 대각선 = 같은 출생집단. 칸에 올리면 그 코호트가 표시됩니다.</span></div>`;
 }
+function fgFor(rgb){ // 칸 배경 밝기에 맞춰 글씨 색을 고른다
+  const m = String(rgb).match(/\d+/g); if (!m) return "#1b1d22";
+  const [r, g, b] = m.map(Number);
+  return (0.299*r + 0.587*g + 0.114*b)/255 > 0.55 ? "#1b1d22" : "#f6f5f2"; }
 function mix(a, b, t){ const p = s => [1,3,5].map(i => parseInt(s.slice(i,i+2),16)); const A = p(a), C = p(b);
   return `rgb(${A.map((x,i) => Math.round(x + (C[i]-x)*t)).join(",")})`; }
 
