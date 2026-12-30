@@ -13707,5 +13707,19 @@
   "sourceUrl": "https://finance.yahoo.com/quote/TSLA/",
   "keynoteSynced": false,
   "note": ""
+ },
+ {
+  "date": "2026-12-30",
+  "slide": "m-0141",
+  "id": "c2621",
+  "title": "광역시 인구 추이, 대전과 부산 대구 광주 울산(1997년=100)",
+  "category": "지역",
+  "mode": "new",
+  "from": "1997",
+  "to": "2025",
+  "n": 29,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B040A3",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
