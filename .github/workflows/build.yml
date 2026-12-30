@@ -146,6 +146,7 @@ jobs:
           run "외래객 입국"     python scripts/visitors_cn_jp.py --apply
           run "주류 판매액"     python scripts/liquor_sales.py --apply
           run "한국거래소"          python scripts/krx_update.py --apply
+          run "고독사 통계"       python scripts/lonely_death.py --apply
           run "한국은행 ECOS"       python scripts/ecos_update.py --apply
           run "주택시총과 출산율"   python scripts/house_gdp_tfr.py --apply
           run "한국과 미국 기준금리"  python scripts/policy_rates.py --apply
