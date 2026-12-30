@@ -119,7 +119,7 @@ def months(a, b):
     return out
 
 
-def month_end():
+def month_end(with_current=False):
     """{'YYYY-MM': 그 달 마지막 거래일 종가}. ECOS 일별을 5년씩 끊어 받는다."""
     out, now = {}, datetime.datetime.now(KST)
     for y0 in range(1995, now.year + 1, 5):
@@ -154,6 +154,11 @@ def month_end():
         d = datetime.date(y, mo, calendar.monthrange(y, mo)[1])
         while d.weekday() >= 5:
             d -= datetime.timedelta(days=1)
+        if with_current:
+            keep[m] = v
+            print(f"  {m} 은 --with-current 로 월말로 인정했다(마지막 자료 "
+                  f"{t}): {v}")
+            continue
         if t >= d.strftime("%Y%m%d"):
             keep[m] = v
             print(f"  {m} 은 마지막 평일({d}) 종가가 들어와 월말로 "
@@ -164,13 +169,17 @@ def month_end():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--with-current", action="store_true",
+                    help="진행 중인 달도 월말로 친다. 폐장을 확인하고 쓸 것. "
+                         "12월 31일은 증시가 쉬므로 12월은 이 플래그 없이는 "
+                         "이듬해 1월에야 들어온다.")
     a = ap.parse_args()
 
     if not KEY:
         raise SystemExit("ECOS_API_KEY 가 필요합니다(.env).")
     ovp = os.path.join(DATA, "overrides.json")
     ov = json.load(open(ovp, encoding="utf-8"))
-    kospi = month_end()
+    kospi = month_end(a.with_current)
     have = sorted(kospi)
     print(f"코스피 월말 종가 {have[0]} ~ {have[-1]} ({len(kospi)}개월)")
 

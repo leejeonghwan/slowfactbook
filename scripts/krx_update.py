@@ -148,6 +148,26 @@ def days_of(ym, fold):
     return list(reversed(ds)) if fold == "last" else ds
 
 
+def month_idx(ym, key, cache):
+    """한 달치 지수. 그달 마지막 거래일 하나를 받아 "{ym}|idxlast" 로 쟁여 둔다.
+
+    종목 쪽 month_data 와 달리 하루치 지수만 부르면 되므로 호출이 가볍다.
+    월말부터 거꾸로 훑다가 거래가 있는 첫 날에서 멈춘다.
+    """
+    ck = ym + "|idxlast"
+    if ck in cache:
+        return cache[ck], 0
+    used = 0
+    for day in days_of(ym, "last"):
+        k = f"{day[:4]}-{day[4:6]}-{day[6:]}"
+        d, u = idx_data(k, key, cache)
+        used += u
+        if d:
+            cache[ck] = d
+            return d, used
+    return None, used
+
+
 def month_data(ym, fold, want, key, cache, budget):
     """한 달치를 쟁여 둔 것에서 꺼내거나, 없으면 부른다."""
     ck = f"{ym}|{fold}"
@@ -212,6 +232,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--only", help="이 차트 id 만")
+    ap.add_argument("--with-current", action="store_true",
+                    help="이번 달도 월말 종가로 친다. 폐장을 확인하고 쓸 것. "
+                         "달 중간에 켜면 그날 종가가 월말 종가로 박힌다.")
     ap.add_argument("--max-calls", type=int, default=60,
                     help="이번 실행에서 쓸 최대 호출 수 (백필은 여러 번 나눠 돌린다)")
     a = ap.parse_args()
@@ -240,6 +263,9 @@ def main():
     before = len(cache)
     now = datetime.datetime.now(KST)
     cut = now.strftime("%Y-%m")        # 이번 달은 아직 안 끝났다
+    if a.with_current:                 # 폐장을 확인했을 때만
+        y2, m2 = now.year + (now.month == 12), now.month % 12 + 1
+        cut = f"{y2}-{m2:02d}"
 
     _items = g.load_items(DATA)
     g.assign_ids(_items, os.path.join(DATA, "ids.json"))
@@ -267,8 +293,11 @@ def main():
         lo = max(spec.get("from", FIRST), FIRST if freq == "month" else FIRST + "-04")
         want = ALL_WANT
         tol = float(spec.get("tol", 0.5))
+        isidx_m = all(sp.get("index") for sp in sers)
         if freq == "day":
             fold = "day"
+        elif isidx_m:
+            fold = "idxlast"
 
         if freq == "day":
             # 거래일을 모른다. 주말만 빼고 훑고, 휴장일은 받아 보고 알게 된다.
@@ -349,7 +378,10 @@ def main():
             if budget is not None and budget <= 0:
                 break
             try:
-                _, used = month_data(k, fold, want, key, cache, budget)
+                if isidx_m:
+                    _, used = month_idx(k, key, cache)
+                else:
+                    _, used = month_data(k, fold, want, key, cache, budget)
                 if budget is not None:
                     budget -= used
             except Exception as e:
@@ -367,6 +399,9 @@ def main():
             d = cache.get(f"{k}|{fold}")
             if not d:
                 return None
+            if s.get("index"):
+                v = d.get(s["index"])
+                return None if v is None else round(v * float(s.get("scale", 1)), 4)
             f = s.get("field", "MKTCAP")
             tot = (d.get("*") or {}).get("MKTCAP")
             if f in ("SHARE", "SHARE_REST"):
@@ -409,7 +444,7 @@ def main():
                     continue
                 seen += 1
                 if abs(a0 - b0) > max(tol, abs(b0) * 0.01):
-                    bad.append((k, s["isu"], a0, b0))
+                    bad.append((k, s.get("isu") or s.get("index"), a0, b0))
         if seen < 6:
             skips.append((cid, f"대조할 달이 부족합니다({seen}곳)")); continue
 

@@ -165,5 +165,18 @@
    }
   ],
   "mode": "append"
+ },
+ "c0494": {
+  "fold": "last",
+  "from": "2010-01",
+  "sourceUrl": "https://openapi.krx.co.kr",
+  "tol": 0.5,
+  "series": [
+   {
+    "index": "코스피",
+    "name": "코스피 지수"
+   }
+  ],
+  "mode": "append"
  }
 }
