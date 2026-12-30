@@ -72,6 +72,7 @@ jobs:
           run "지역소득"        python scripts/grdp_update.py --apply
           run "은행 이자손익"    python scripts/fisis_bank.py --apply
           run "지역 연구개발비"  python scripts/rnd_region.py --apply
+          run "여성 고용률"      python scripts/women_employment.py --apply
           run "갤럽 응답률"       python scripts/gallup_response.py --apply
           run "리얼미터 주간"       python scripts/realmeter_weekly.py --apply
           run "리얼미터 지역별"     python scripts/realmeter_region.py --fetch 3 --apply
