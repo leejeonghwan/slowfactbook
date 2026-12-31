@@ -13931,5 +13931,18 @@
   "sourceUrl": "https://finance.yahoo.com/quote/TSLA/",
   "keynoteSynced": false,
   "note": ""
+ },
+ {
+  "date": "2026-12-31",
+  "slide": "c0153",
+  "id": "c0153",
+  "title": "월별 물가 상승률",
+  "category": "소비와 물가",
+  "mode": "auto",
+  "from": "2026-11",
+  "to": "2026-12",
+  "n": 1,
+  "sourceUrl": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1YL20581",
+  "keynoteSynced": false
  }
 ]
