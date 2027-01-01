@@ -14308,5 +14308,47 @@
   "sourceUrl": "https://finance.yahoo.com/quote/TSLA/",
   "keynoteSynced": false,
   "note": ""
+ },
+ {
+  "date": "2027-01-01",
+  "slide": "m-0155",
+  "id": "c2635",
+  "title": "건보공단 총인건비 인상률과 정부 기준",
+  "category": "복지와 사회 안전망",
+  "mode": "new",
+  "from": "2016",
+  "to": "2023",
+  "n": 8,
+  "sourceUrl": "https://www.bai.go.kr/bai/result/branch/detail?srno=3419",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2027-01-01",
+  "slide": "m-0156",
+  "id": "c2636",
+  "title": "건보공단 총인건비 초과 집행액",
+  "category": "복지와 사회 안전망",
+  "mode": "new",
+  "from": "2016",
+  "to": "2023",
+  "n": 8,
+  "sourceUrl": "https://www.bai.go.kr/bai/result/branch/detail?srno=3419",
+  "note": "",
+  "keynoteSynced": false
+ },
+ {
+  "date": "2027-01-01",
+  "slide": "m-0157",
+  "id": "c2637",
+  "title": "편의점 영업 기간별 한 달 폐업 비율",
+  "category": "기업과 산업",
+  "mode": "new",
+  "from": "4년 9개월",
+  "to": "5년 3개월",
+  "n": 7,
+  "sourceUrl": "https://dongnelog.com/rate/cvs",
+  "note": "",
+  "keynoteSynced": false
  }
 ]
