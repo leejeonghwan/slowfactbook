@@ -1068,6 +1068,11 @@ header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px
 .toc-handle:hover{color:var(--blue);border-color:var(--blue);}
 a.home{font-size:20px;font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:-.4px;}
 a.home span{color:var(--blue);}
+.hsearch{margin-left:auto;flex:0 1 320px;display:flex;}
+.hsearch input{width:100%;padding:8px 13px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none;}
+.hsearch input:focus{border-color:var(--blue);}
+.hsearch input::-webkit-search-cancel-button{cursor:pointer;}
+@media(max-width:640px){header{flex-wrap:wrap;}.hsearch{order:3;flex-basis:100%;margin-left:0;}}
 #toc{position:fixed;top:0;left:0;height:100vh;width:250px;background:#fff;border-right:1px solid var(--line);padding:62px 0 16px;overflow-y:auto;transform:translateX(-100%);transition:transform .2s ease;z-index:40;box-shadow:2px 0 14px rgba(0,0,0,.12);}
 #toc.open{transform:translateX(0);}
 #toc h3{font-size:12px;color:#aaa;margin:4px 22px 8px;font-weight:600;}
@@ -1114,6 +1119,10 @@ h1.title{font-size:54px;font-weight:800;margin:0 0 6px;letter-spacing:-1px;line-
 <header>
   <button class="toc-handle" id="tocBtn">☰ 목차</button>
   <a class="home" href="index.html">슬로우팩트북<span>.</span></a>
+  <form class="hsearch" action="index.html" method="get" role="search">
+    <input name="q" type="search" placeholder="제목이나 출처로 검색"
+           aria-label="차트 검색" autocomplete="off" enterkeyhint="search">
+  </form>
 </header>
 <nav id="toc"><h3>카테고리</h3></nav>
 <div class="scrim" id="scrim"></div>
