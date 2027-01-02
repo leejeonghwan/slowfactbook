@@ -79,6 +79,9 @@ def load_items(data_dir):
                 # 계열이 하나인 막대 그래프에서 특정 라벨의 막대만 색을 바꿀 때
                 # 쓴다(overrides 의 "labelColors": {"KOR": "#c0322f"}).
                 "labelColors": it.get("labelColors"),
+                # 산점도 전용: xLog 는 가로축 로그, trend 는 최소제곱 추세선.
+                "xLog": it.get("xLog"),
+                "trend": it.get("trend"),
                 # 값의 부호로 막대 색을 가른다(overrides 의
                 # "signColors": {"plus":"#2a5ca8","minus":"#c0322f"}).
                 # 증감률처럼 0 을 넘나드는 계열에 쓴다. 계열이 하나일 때만 듣는다.
@@ -927,13 +930,42 @@ function buildChart(canvas,it){
     const pts=labels.map((l,i)=>({x:xs[i],y:ys[i],name:l}))
                     .filter(p=>p.x!=null&&p.y!=null);
     const xn=(it.seriesNames&&it.seriesNames[0])||"", yn=(it.seriesNames&&it.seriesNames[1])||"";
-    return mk(canvas,{type:"scatter",data:{datasets:[{data:pts,
-        backgroundColor:CS[0],borderColor:CS[0],pointRadius:5,pointHoverRadius:8}]},
+    // 점마다 색 — labelColors 에 적은 이름만 그 색으로, 크게 그린다.
+    // 점이 수백 개인 그림에서 한두 곳만 돋보이게 할 때 쓴다.
+    const lc=it.labelColors||null;
+    const pc=p=>(lc&&lc[p.name])||CS[0];
+    const dot={backgroundColor:lc?pts.map(pc):CS[0],borderColor:lc?pts.map(pc):CS[0],
+               pointRadius:lc?pts.map(p=>lc[p.name]?7:3.5):5,
+               pointHoverRadius:lc?pts.map(p=>lc[p.name]?10:6):8};
+    // 가로축 로그 — 소득처럼 자릿수가 다른 값을 늘어놓을 때. xLog 로 켠다.
+    const xlog=!!it.xLog;
+    const dss=[Object.assign({data:pts,order:2},dot)];
+    // 추세선 — trend 를 켜면 최소제곱으로 직접 긋는다. 로그축이면 로그 공간에서 잰다.
+    if(it.trend && pts.length>2){
+      const tx=p=>xlog?Math.log(p.x):p.x;
+      const n=pts.length, mx=pts.reduce((a,p)=>a+tx(p),0)/n, my=pts.reduce((a,p)=>a+p.y,0)/n;
+      let sxy=0,sxx=0; pts.forEach(p=>{const d=tx(p)-mx; sxy+=d*(p.y-my); sxx+=d*d;});
+      if(sxx>0){
+        const b=sxy/sxx, a=my-b*mx;
+        const lo=Math.min(...pts.map(p=>p.x)), hi=Math.max(...pts.map(p=>p.x));
+        const line=[]; const N=40;
+        for(let k=0;k<=N;k++){
+          const x=xlog?Math.exp(Math.log(lo)+(Math.log(hi)-Math.log(lo))*k/N)
+                      :lo+(hi-lo)*k/N;
+          line.push({x:x,y:a+b*(xlog?Math.log(x):x),name:""});
+        }
+        dss.push({type:"line",data:line,order:1,borderColor:"#1a1a1a",borderWidth:1.6,
+                  pointRadius:0,pointHoverRadius:0,fill:false,tension:0});
+      }
+    }
+    return mk(canvas,{type:"scatter",data:{datasets:dss},
       options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{
-          label:c=>`${c.raw.name}: ${xn} ${c.raw.x}, ${yn} ${c.raw.y}`}}},
-        scales:{x:{title:{display:!!xn,text:xn,font:{size:11}},ticks:{font:tickFont}},
-                y:{title:{display:!!yn,text:yn,font:{size:11}},ticks:{font:tickFont}}}}});
+        plugins:{legend:{display:false},tooltip:{filter:c=>!!(c.raw&&c.raw.name),
+          callbacks:{label:c=>`${c.raw.name}: ${xn} ${fmtVal(c.raw.x)}, ${yn} ${fmtVal(c.raw.y)}`}}},
+        scales:{x:Object.assign({title:{display:!!xn,text:xn,font:{size:11}},
+                  ticks:{font:tickFont,callback:v=>fmtVal(v)}},xlog?{type:"logarithmic"}:{}),
+                y:{title:{display:!!yn,text:yn,font:{size:11}},ticks:{font:tickFont},
+                   ...(it.yMin!=null?{min:it.yMin}:{}),...(it.yMax!=null?{max:it.yMax}:{})}}}});
   }
   if(t==="pie"){
     const pieTip={callbacks:{label:c=>`${c.label}: ${fmtVal(c.parsed)} ${unit}`.trim()}};
